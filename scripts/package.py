@@ -7,7 +7,7 @@ import os
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'out'
 OUT.mkdir(exist_ok=True)
-EXCLUDE = {'dist', 'out', '__pycache__', '.git', 'node_modules'}
+EXCLUDE = {'dist', 'out', '__pycache__', '.git', 'node_modules', '.next', '.next-export', 'public'}
 
 def source_files():
     for path in sorted(ROOT.rglob('*')):
@@ -17,7 +17,7 @@ def source_files():
             raise ValueError(f'Symlinked package entry is not permitted: {path}')
         if not path.is_file():
             continue
-        if path.suffix in {'.zip', '.pyc', '.png'}:
+        if path.suffix in {'.zip', '.pyc'} or (path.suffix == '.png' and path.parent != ROOT / 'assets/materials'):
             continue
         yield path
 
@@ -34,7 +34,7 @@ def pack(name, entries):
     return dest
 
 version = json.loads((ROOT / 'package.json').read_text())['version']
-source = [(str(path.relative_to(ROOT)), path.read_bytes()) for path in source_files()]
+source = [(path.relative_to(ROOT).as_posix(), path.read_bytes()) for path in source_files()]
 pack(f'fpe-design-system-source-v{version}.zip', source)
 claude_root = ROOT / 'plugins/claude'
 manifest = json.loads((claude_root / '.claude-plugin/plugin.json').read_text())
@@ -56,9 +56,9 @@ for path in (ROOT / 'plugins/chatgpt').rglob('*'):
     if path.suffix == '.png':
         continue
     if path.is_file():
-        chatgpt.append((str(path.relative_to(ROOT / 'plugins/chatgpt')), path.read_bytes()))
+        chatgpt.append((path.relative_to(ROOT / 'plugins/chatgpt').as_posix(), path.read_bytes()))
 for name, data in source:
-    if name.startswith('plugins/'):
+    if name.startswith(('plugins/', 'app/', 'assets/materials/')) or name in {'package-lock.json', 'next.config.mjs'}:
         continue
     chatgpt.append(('skills/fpe-design/references/source/' + name, data))
 pack(f'fpe-chatgpt-v{version}.zip', sorted(chatgpt))

@@ -8,10 +8,17 @@
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "npm run build && npm test",
-    "package": "python3 scripts/package.py"
+    "package": "python3 scripts/package.py",
+    "site:dev": "npm run build && node scripts/prepare-next.mjs && next dev",
+    "site:build": "npm run build && node scripts/prepare-next.mjs && next build && node scripts/finalize-next.mjs"
   },
   "license": "SEE LICENSES",
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

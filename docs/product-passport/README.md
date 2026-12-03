@@ -11,6 +11,7 @@ See [AGENTS.md](../../AGENTS.md) for the project's DUNE entrypoint and the [comp
 | User outcome | Canonical implementation | Relevant evidence and limits |
 | --- | --- | --- |
 | Apply FPE light/dark colors, gradients, typography and motion | `tokens/fpe.tokens.json` → `scripts/build.mjs` → `css/fpe-theme.css`; motion in `css/fpe-motion.css` | `npm run check` and token parity checks in `tests/system.test.mjs`. A passing build is not contrast/keyboard acceptance. |
+| Explore the FPE website and six material studies | `app/`, `assets/materials/`, `npm run site:build` | Next.js static export and standalone artwork demo in `dist/`. |
 | Browse the responsive HTML design reference | `site/index.html`, `site/styles.css`, `site/app.js` | Generated `dist/` via `npm run build`. Browser/mobile/dark/light and reduced-motion review are separate evidence. |
 | Add shadcn theme and optional brand blocks | `registry.json`, `registry/fpe-logo.tsx`, `registry/fpe-hero.tsx`, generated `dist/r/` | Registry and token tests. Actual Next.js/Vite, Base UI/Radix installation/SSR/keyboard acceptance remains separately tracked in `docs/compatibility.md`. |
 | Reuse approved brand marks | `assets/brand/*.svg`, `LICENSES/BRAND-ASSETS.md` | Validate logo geometry and rights; published MIT code does not grant all brand-asset rights. |

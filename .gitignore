@@ -5,3 +5,8 @@ dist/
 .DS_Store
 .env*
 !.env.example
+
+.next-export/
+public/
+out/
+.next/

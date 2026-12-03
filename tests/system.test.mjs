@@ -65,7 +65,7 @@ test('reduced motion, semantic interaction and security build files exist',()=>{
   assert.match(read('site/styles.css'),/prefers-reduced-motion:\s*reduce/);
   assert.match(read('site/index.html'),/class="skip-link"/);
   assert.match(read('site/index.html'),/aria-live="polite"/);
-  assert.match(read('netlify.toml'),/Content-Security-Policy/);
+  assert.match(read('scripts/finalize-next.mjs'),/Content-Security-Policy/);
   assert.match(read('netlify.toml'),/publish = "dist"/);
 });
 test('ChatGPT and Claude packages expose the same named FPE skill',()=>{
@@ -148,7 +148,7 @@ test('FPE digital identity uses fuchsia, black and white without legacy accent c
 test('IBM Plex loads explicitly and display typography remains readable', () => {
   const html = read('site/index.html');
   const css = read('site/styles.css');
-  const config = read('netlify.toml');
+  const config = read('scripts/finalize-next.mjs');
   assert.match(html, /fonts\.googleapis\.com\/css2\?family=IBM\+Plex\+Mono/);
   assert.match(html, /family=IBM\+Plex\+Sans/);
   assert.match(config, /font-src 'self' https:\/{2}fonts\.gstatic\.com/);
@@ -349,4 +349,22 @@ with zipfile.ZipFile(sys.argv[1]) as z:
 print('ok')`;
   const result=execFileSync('python3',['-c',validator,`out/fpe-design-system-v${version}.zip`,version],{encoding:'utf8'});
   assert.equal(result.trim(),'ok');
+});
+
+test('canonical graphite roles match the FPE website and registry', () => {
+  const { items } = JSON.parse(read('registry.json'));
+  const { dark } = items.find(({ name }) => name === 'fpe-theme').cssVars;
+  const roles = {
+    background: '#101013', card: '#19191D', accent: '#242429',
+    border: '#34343A', input: '#68686F'
+  };
+  const darkCss = read('css/fpe-theme.css').split('[data-theme="dark"]')[1];
+  for (const [role, color] of Object.entries(roles)) {
+    assert.equal(dark[role], color);
+    assert.ok(darkCss.includes(`--${role}: ${color};`));
+  }
+  for (const host of ['claude', 'chatgpt']) {
+    const skill = read(`plugins/${host}/skills/fpe-design/SKILL.md`);
+    for (const color of Object.values(roles)) assert.ok(skill.includes(color));
+  }
 });
