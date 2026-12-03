@@ -72,6 +72,7 @@ export default function Page() {
               alt=""
               decoding="async"
               fetchPriority="high"
+              id="hero-material"
               src="/assets/materials/hero.webp"
             />
           </div>
@@ -80,22 +81,39 @@ export default function Page() {
               <div className="mono">
                 Hypermodern Expressive / FPE Design System
               </div>
-              <h1 id="top-title">Form meets function.</h1>
+              <h1 id="top-title">Shape the interface.</h1>
               <p>
                 Brand, components and motion for interfaces built with
                 shadcn/ui, React and the open web.
               </p>
               <div className="hero-actions">
-                <a className="button-primary" href="#components">
-                  Explore components <span aria-hidden="true">↗</span>
+                <a className="button-primary" href="#foundations">
+                  Explore materials <span aria-hidden="true">↓</span>
                 </a>
                 <a className="textlink" href="#install">
                   Get started →
                 </a>
               </div>
             </div>
-            <div className="hero-foot mono">
-              Fluid Materialism / Prismatic titanium
+            <div className="hero-foot hero-selector">
+              <button
+                type="button"
+                data-hero-step="-1"
+                aria-label="Previous hero material"
+              >
+                ←
+              </button>
+              <span className="mono" aria-live="polite">
+                <strong id="hero-material-name">Prismatic titanium</strong>
+                <span id="hero-material-count">02 / 06</span>
+              </span>
+              <button
+                type="button"
+                data-hero-step="1"
+                aria-label="Next hero material"
+              >
+                →
+              </button>
             </div>
           </div>
         </section>
@@ -120,6 +138,8 @@ export default function Page() {
                 <img
                   alt="Mercury artwork"
                   id="material-image"
+                  loading="lazy"
+                  decoding="async"
                   src="/assets/materials/mercury-artwork.webp"
                 />
                 <div aria-live="polite" className="gallery-caption">
@@ -610,7 +630,7 @@ export default function Page() {
                   loop
                   playsInline
                   poster="/assets/materials/shader-poster.webp"
-                  preload="metadata"
+                  preload="none"
                 >
                   <source
                     src="/assets/materials/fpe-motion-study.mp4"
