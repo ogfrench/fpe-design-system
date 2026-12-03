@@ -16,6 +16,9 @@ Use FPE's identity to create bold, precise and kinetic experiences while maintai
 
 ## Brand and composition
 
+- Use the canonical dark graphite palette across FPE surfaces: canvas `#101013`, panel `#19191D`, raised `#242429`, divider `#34343A` and input border `#68686F`. Use the generated shadcn semantic roles.
+- Fluid Materialism is the artwork layer within Hypermodern Expressive. Use macro diffraction and metallic finishes for expressive brand artwork, and keep the original monogram silhouette intact.
+
 - Identity: angular FPE monogram, black and white interface surfaces, fuchsia-to-violet brand gradients. `#F23D9F` is a **gradient stop**, never a flat fill, headline color, status color, border or button background. Use `--fpe-gradient-brand`, `--fpe-gradient-hero` and theme-specific `--fpe-gradient-text` from the generated theme. Keep monochrome logo variants and footer signature monochrome; do not turn every control into an effect.
 - Typography: IBM Plex Sans for editorial and product text, IBM Plex Mono for code and technical labels. Load the actual font faces on hosted pages; check computed rendering, tracking and line wrapping. Use the shared scale in `tokens/fpe.tokens.json` and `docs/typography.md`, not extreme negative tracking. Respect offline fallbacks; do not bundle font binaries.
 - Direction: Hypermodern Expressive. Strong grids, editorial hierarchy, sharp geometry and decisive typography. Avoid decorative eyebrows, fake metrics, pill badge grids and ornamental glow.
