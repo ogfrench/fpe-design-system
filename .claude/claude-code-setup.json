@@ -3,6 +3,12 @@
   "note": "Written by sync-to-repos.sh. Edit the source repo, not these copies.",
   "copied": [
     ".claude/agents/cheap-reviewer.md",
+    ".claude/route/cases.json",
+    ".claude/route/comments-hook.mjs",
+    ".claude/route/comments.mjs",
+    ".claude/route/hook.mjs",
+    ".claude/route/probe.mjs",
+    ".claude/route/route.mjs",
     ".claude/skills/actions-cost",
     ".claude/skills/architecture-gardener",
     ".claude/skills/best-practices",
@@ -28,12 +34,12 @@
     ".claude/skills/token-efficiency",
     ".claude/skills/visual-loop"
   ],
-  "snapshot_sha256": "db60911bb83aed0475ac8b1ac46c50c8200d75cdf9911d1673b969fbb177c54a",
-  "maintainer_contract_sha256": "c1bace8353ff7f04f7ae0b7d92f47c990d638532bc966ad9d9aa8aa2108737d6",
+  "snapshot_sha256": "e535e73f4d7a0ee279b0c63f28406e1ff6a3f7b0bc50a806cd7031e8a2c0695e",
+  "maintainer_contract_sha256": "a5a9b6d96effd79adaac243902863c95518430f7667ec5e6e0db955571fb072b",
   "maintainer_entrypoints": [
     "AGENTS.md"
   ],
-  "source_revision": "e534433b2ec209fed67b521e46a21e8561ffd085",
+  "source_revision": "388e35ee94da45d7f64b6814c4b52dc93fa11702",
   "knowledge": {
     "stacks": [
       "any"
