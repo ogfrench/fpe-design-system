@@ -15,11 +15,13 @@
 
 ## Quick start
 
-Requires Node.js 20 or later. No application or npm dependencies are required to build the documentation.
+Use Node.js 22 for the Next.js website. `npm run build` generates the shared CSS, registry and legacy HTML reference without application dependencies.
 
 ```sh
-npm run build
-npm test
+npm ci
+npm run site:dev
+# Production export, registry and offline pages in dist/
+npm run site:build
 ```
 
 Open `dist/index.html` with a static server, or open `dist/offline.html` locally for a self-contained preview. The static site is published with the repository's `netlify.toml` configuration.
