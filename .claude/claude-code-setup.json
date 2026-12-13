@@ -40,7 +40,7 @@
   "maintainer_entrypoints": [
     "AGENTS.md"
   ],
-  "source_revision": "eb0a1317b497afaf257c3b79fcd16c5e5880fb6d",
+  "source_revision": "3930796ec490aa0d8b906592124fb7f06a52fa74",
   "knowledge": {
     "stacks": [
       "any"
