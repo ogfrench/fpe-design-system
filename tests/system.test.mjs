@@ -359,3 +359,11 @@ test('always-on instruction files stay within their size cap',()=>{
   assert.ok(agents.length<=4500,`AGENTS.md is ${agents.length} characters, cap is 4500`);
   assert.ok(read('CLAUDE.md').length<=200,'CLAUDE.md must only import AGENTS.md');
 });
+test('generic synced skills that the fpe-design skill replaces are switched off',()=>{
+  const overrides=JSON.parse(read('.claude/settings.json')).skillOverrides;
+  for(const name of ['design-system-adapter','presentation-design']){
+    assert.ok(existsSync(new URL(`../.claude/skills/${name}/SKILL.md`,import.meta.url)),`${name} exists`);
+    assert.equal(overrides[name],'off',name);
+  }
+  assert.equal(overrides['fpe-design'],undefined);
+});
