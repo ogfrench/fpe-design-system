@@ -350,3 +350,12 @@ print('ok')`;
   const result=execFileSync('python3',['-c',validator,`out/fpe-design-system-v${version}.zip`,version],{encoding:'utf8'});
   assert.equal(result.trim(),'ok');
 });
+test('CLAUDE.md imports AGENTS.md so every Claude Code session loads the same instructions',()=>{
+  assert.equal(read('CLAUDE.md').trim(),'@AGENTS.md');
+});
+test('always-on instruction files stay within their size cap',()=>{
+  const agents=read('AGENTS.md');
+  assert.ok(agents.split('\n').length<=200,'AGENTS.md exceeds 200 lines');
+  assert.ok(agents.length<=4500,`AGENTS.md is ${agents.length} characters, cap is 4500`);
+  assert.ok(read('CLAUDE.md').length<=200,'CLAUDE.md must only import AGENTS.md');
+});
