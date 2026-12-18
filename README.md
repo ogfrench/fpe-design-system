@@ -4,7 +4,7 @@
 
 [Quick start](#quick-start) · [Use in a shadcn app](#install-in-an-existing-shadcn-application) · [Download a release](https://github.com/ogfrench/fpe-design-system/releases/latest)
 
-The [v2026.11.7 release](https://github.com/ogfrench/fpe-design-system/releases/tag/v2026.11.7) includes source, Claude and ChatGPT ZIPs with checksums. FPE provides a theme, brand assets, an interactive guide and optional React blocks. It does not replace shadcn/ui. The [compatibility matrix](docs/compatibility.md) distinguishes published archives from verified consumer and host behavior.
+The [latest published release](https://github.com/ogfrench/fpe-design-system/releases/latest) includes source, Claude and ChatGPT ZIPs with checksums. FPE provides a theme, brand assets, an interactive guide and optional React blocks. It does not replace shadcn/ui. The [compatibility matrix](docs/compatibility.md) distinguishes published archives from verified consumer and host behavior.
 
 ## What is included
 

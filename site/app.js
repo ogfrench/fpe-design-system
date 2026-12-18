@@ -8,8 +8,7 @@ const applyTheme = (theme) => {
   const value = theme === 'light' ? 'light' : 'dark';
   doc.dataset.theme = value;
   doc.classList.toggle('dark', value === 'dark');
-  themeLabel.textContent = value === 'dark' ? 'Dark' : 'Light';
-  themeButton.setAttribute('aria-pressed', String(value === 'dark'));
+  themeLabel.textContent = value === 'dark' ? 'Light' : 'Dark';
   themeButton.setAttribute('aria-label', `Switch to ${value === 'dark' ? 'light' : 'dark'} theme`);
 };
 try { applyTheme(localStorage.getItem('fpe-theme') || 'dark'); }
@@ -23,7 +22,11 @@ const setMenu = (open) => {
   menuButton.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('nav-open', open);
 };
-menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+menuButton.addEventListener('click', () => {
+  const opening = menuButton.getAttribute('aria-expanded') !== 'true';
+  setMenu(opening);
+  if (opening) nav.querySelector('a')?.focus();
+});
 nav.addEventListener('click', (e) => {
   const link = e.target.closest('a');
   if (!link || menuButton.getAttribute('aria-expanded') !== 'true') return;
@@ -123,3 +126,6 @@ addEventListener('scroll', () => {
   else if (direction < 0 && travel > 14) header.classList.remove('is-hidden');
 }, { passive: true });
 header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+header.addEventListener('focusout', (event) => {
+  if (!header.contains(event.relatedTarget)) setMenu(false);
+});

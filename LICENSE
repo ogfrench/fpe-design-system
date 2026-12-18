@@ -23,5 +23,6 @@ SOFTWARE.
 This license applies to code, scripts, stylesheets, component implementations,
 token definitions, skill instructions and supporting software unless marked
 otherwise. It expressly excludes FPE brand marks and identity artwork in
-assets/brand/ (see LICENSES/BRAND-ASSETS.md), documentation and editorial prose
+assets/brand/ and assets/materials/ (see LICENSES/BRAND-ASSETS.md),
+documentation and editorial prose
 (see LICENSES/DOCUMENTATION.md), and third-party materials (see THIRD_PARTY_NOTICES.md).
