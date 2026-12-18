@@ -73,10 +73,8 @@ test('ChatGPT and Claude packages expose the same named FPE skill',()=>{
   const b=read('plugins/chatgpt/skills/fpe-design/SKILL.md');
   assert.equal(a,b);
   assert.ok(a.startsWith('---\nname: fpe-design\n'));
-  for(const rule of ['Decorative eyebrows','Decorative colored side borders','Random italicized headline words','Generic fonts','Excessive cards','Redundant blurbs','Blinking status dots','uppercase labels']){
-    assert.ok(a.includes(rule), `Missing standalone visual composition rule: ${rule}`);
-  }
-  assert.ok(a.includes('Preserve the specified 2px FPE gradient edge'));
+  assert.match(a,/Hypermodern Expressive/);
+  assert.match(a,/2px `--fpe-gradient-brand` edge/);
   assert.equal(JSON.parse(read('plugins/chatgpt/plugin.json')).name,'fpe-design-system');
   assert.equal(JSON.parse(read('plugins/claude/.claude-plugin/plugin.json')).name,'fpe-design-system');
 });
@@ -325,11 +323,18 @@ test('routine CI and dependency policy updates do not trigger an immutable FPE r
   assert.match(triggers, /paths-ignore:\s*\n\s*-\s*'\.github\/\*\*'\s*\n\s*-\s*'socket\.yml'\s*\n\s*-\s*'tests\/\*\*'/);
 });
 
-test('Claude upload archive has one manifest, one skill and supported text references',()=>{
+test('Both plugin archives carry the reviewed skill and Claude has supported entries',()=>{
   execFileSync('python3',['scripts/package.py']);
   const version=JSON.parse(read('package.json')).version;
   const validator=`import json,sys,zipfile,re
+from pathlib import Path
+skill='skills/fpe-design/SKILL.md'
+expected=Path('plugins/claude',skill).read_bytes()
+with zipfile.ZipFile(sys.argv[3]) as z:
+ assert z.testzip() is None
+ assert z.read(skill)==expected
 with zipfile.ZipFile(sys.argv[1]) as z:
+ assert z.read(skill)==expected
  names=z.namelist()
  assert z.testzip() is None
  assert len(names)==len(set(names))
@@ -347,7 +352,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  assert 'skills/fpe-design/references/css/fpe-theme.css.txt' in names
  assert 'skills/fpe-design/references/assets/brand/fpe-mark.svg.txt' in names
 print('ok')`;
-  const result=execFileSync('python3',['-c',validator,`out/fpe-design-system-v${version}.zip`,version],{encoding:'utf8'});
+  const result=execFileSync('python3',['-c',validator,`out/fpe-design-system-v${version}.zip`,version,`out/fpe-chatgpt-v${version}.zip`],{encoding:'utf8'});
   assert.equal(result.trim(),'ok');
 });
 test('CLAUDE.md imports AGENTS.md so every Claude Code session loads the same instructions',()=>{
