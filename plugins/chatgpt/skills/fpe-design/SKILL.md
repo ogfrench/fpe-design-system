@@ -18,52 +18,29 @@ Use FPE's identity to create bold, precise and kinetic experiences while maintai
 
 - Identity: angular FPE monogram, black and white interface surfaces, fuchsia-to-violet brand gradients. `#F23D9F` is a **gradient stop**, never a flat fill, headline color, status color, border or button background. Use `--fpe-gradient-brand`, `--fpe-gradient-hero` and theme-specific `--fpe-gradient-text` from the generated theme. Keep monochrome logo variants and footer signature monochrome; do not turn every control into an effect.
 - Typography: IBM Plex Sans for editorial and product text, IBM Plex Mono for code and technical labels. Load the actual font faces on hosted pages; check computed rendering, tracking and line wrapping. Use the shared scale in `tokens/fpe.tokens.json` and `docs/typography.md`, not extreme negative tracking. Respect offline fallbacks; do not bundle font binaries.
-- Direction: Hypermodern Expressive. Strong grids, editorial hierarchy, sharp geometry and decisive typography. Avoid decorative eyebrows, fake metrics, pill badge grids and ornamental glow.
-- Functional UI stays calm; logo reveals, hero graphics and presentation covers may have more expressiveness.
+- Direction: Hypermodern Expressive. Strong grids, editorial hierarchy, sharp geometry and decisive typography. Keep functional UI calm; use stronger expression for brand moments.
 - On FPE-authored pages using the byline “Designed by François”, place a small FPE mark immediately after the name, matching the byline size and inheriting its color (`currentColor`). Keep it inline, not a badge. Use `FpeCredit` from the FPE logo registry where applicable. Do not impose the byline on independent MIT consumers.
 - Preserve FPE brand rights. The MIT source license does not apply to logo artwork.
 
-## Visual composition: avoid reflexive AI defaults
+## Compose for the content
 
-FPE is an authored identity, not a generic UI theme. Build from the content,
-editorial hierarchy, real objects and the FPE type, geometry and motion tokens.
+Compose around the intended reading experience. Use hierarchy, spacing, imagery,
+icons and brand expression deliberately. Simplify what competes with the content,
+not what helps people navigate, compare or understand it. Keep FPE's visual character.
 
-- **Decorative eyebrows and uppercase labels:** default to direct sentence-case
-  headings; add a short chapter, category or technical label only when it
-  contributes orientation. Preserve required acronyms.
-- **Decorative colored side borders:** group with alignment and whitespace.
-  Use semantic state indicators only where they communicate something real.
-  Preserve the specified 2px FPE gradient edge on primary actions.
-- **Random italicized headline words:** create emphasis with the FPE type scale,
-  weight, placement and contrast. Use italics for genuine editorial emphasis,
-  titles or quotations, not a repeated hero formula.
-- **Generic fonts:** use IBM Plex Sans and IBM Plex Mono in their prescribed roles.
-  Do not default to Inter or fashionable display serifs instead of FPE typography;
-  retain the documented offline fallbacks.
-- **Excessive cards and nested containers:** prefer open editorial grids,
-  whitespace, lists and tables. Use cards for independent objects or actions,
-  not every paragraph, statistic or heading. Keep FPE's sharp tokenized geometry.
-- **Redundant blurbs:** do not automatically add explanatory text under each
-  title. Include only information the heading or interaction cannot communicate.
-- **Blinking status dots:** use truthful, labeled, static status by default;
-  communicate real progress and transitions with restrained, accessible motion.
-  Do not use ambient pulses to imply activity.
-- **Decorative badges, fake metrics and ornamental icons:** omit them unless
-  they communicate actual attributes, data or actions. Do not invent evidence
-  to fill a layout.
-- **Formulaic heroes and three-column sections:** select a composition for the
-  actual content. Do not force symmetry, excessive rounded boxes, arbitrary
-  accent colors, glass, glow or decoration into routine product surfaces.
+- Give headings and evidence room to work. Use labels and dividers for orientation,
+  cards for independent objects, and columns for real relationships. Do not invent
+  metrics, imply activity that is not happening, or make up accent colors.
+- Choose images that make the subject more specific. Give optional detail its own
+  place when it interrupts the main story. Make diagrams and numbers legible before
+  decorating them.
+- Compose for each viewport. A mobile stack should not dictate the desktop rhythm;
+  keep meaningful reading order and comparisons across widths.
 
-Protect intentional FPE expression: angular monogram geometry, signature
-fuchsia-to-violet gradients in their specified roles, purposeful kinetic brand
-moments and editorial emphasis. Repetition is justified when it improves
-consistency or comparison. Do not remove useful semantic labels, cards or
-brand signatures merely because similar treatments occur in AI-made designs.
-
-Review the entire actual render for repeated patterns, information hierarchy,
-contrast, responsive behavior and purposeful motion. Fix the specific issue
-and inspect again; distinguish source-only review from visual verification.
+Inspect the actual render with realistic content and assets. Check hierarchy,
+contrast, responsive behavior and purposeful motion; distinguish source review
+from visual verification. When useful, consult a [complete implementation](https://github.com/ogfrench/fpe-design-system/tree/main/implementations)
+that resembles the work, not the whole gallery.
 
 ## Implement with existing components
 

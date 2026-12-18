@@ -4,7 +4,7 @@
 
 [Quick start](#quick-start) · [Use in a shadcn app](#install-in-an-existing-shadcn-application) · [Download a release](https://github.com/ogfrench/fpe-design-system/releases/latest)
 
-The [v2026.11.7 release](https://github.com/ogfrench/fpe-design-system/releases/tag/v2026.11.7) includes source, Claude and ChatGPT ZIPs with checksums. FPE provides a theme, brand assets, an interactive guide and optional React blocks. It does not replace shadcn/ui. The [compatibility matrix](docs/compatibility.md) distinguishes published archives from verified consumer and host behavior.
+The [latest published release](https://github.com/ogfrench/fpe-design-system/releases/latest) includes source, Claude and ChatGPT ZIPs with checksums. FPE provides a theme, brand assets, an interactive guide and optional React blocks. It does not replace shadcn/ui. The [compatibility matrix](docs/compatibility.md) distinguishes published archives from verified consumer and host behavior.
 
 ## What is included
 
@@ -14,6 +14,10 @@ The [v2026.11.7 release](https://github.com/ogfrench/fpe-design-system/releases/
 - Static HTML reference at `site/index.html`, built to `dist/`, plus a generated single-file offline export.
 - Claude and ChatGPT skills with consistent component-selection and accessibility rules.
 - IBM Plex type scale and a small, monochrome “Designed by François” signature integrated into FPE pages; optional `FpeCredit` for shadcn pages. See [typography](docs/typography.md).
+
+## Material studies
+
+The website presents six Fluid Materialism studies from the [material research prototype](https://github.com/ogfrench/fpe-design-system/pull/23). The original artwork, transparent monograms and motion assets are preserved in [assets/materials/](assets/materials/), with a pinned inventory. These are expressive brand artwork, not semantic UI color tokens.
 
 ## Implementation examples
 

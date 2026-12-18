@@ -84,6 +84,9 @@ for (const file of ['fpe-theme.css', 'fpe-motion.css']) {
   cpSync(join(root, 'css', file), join(root, 'dist', 'css', file));
 }
 cpSync(join(root, 'assets', 'brand'), join(root, 'dist', 'assets', 'brand'), { recursive: true });
+cpSync(join(root, 'assets', 'materials'), join(root, 'dist', 'assets', 'materials'), { recursive: true });
+const examplePath = 'implementations/ai-first-design-guide/index.html';
+write('dist/' + examplePath, read(examplePath));
 mkdirSync(join(root, 'dist', 'r'), { recursive: true });
 for (const item of registry.items) {
   const expanded = structuredClone(item);
@@ -114,4 +117,12 @@ for (const variant of ['fpe-mark.svg', 'fpe-mark-gradient.svg', 'fpe-mark-white.
   offline = offline.replaceAll(resource, uri);
 }
 offline = offline.replace('</body>', `<script>\n${escaped(read('site/app.js'))}\n</script>\n</body>`);
+const materialManifest = JSON.parse(read('assets/materials/manifest.json'));
+for (const { path } of materialManifest.assets) {
+  if (!offline.includes(path)) continue;
+  const type = path.endsWith('.webp') ? 'image/webp' : path.endsWith('.png') ? 'image/png' : 'video/mp4';
+  const uri = 'data:' + type + ';base64,' + readFileSync(join(root, path)).toString('base64');
+  offline = offline.replaceAll(path, uri);
+}
+offline = offline.replaceAll(examplePath, 'data:text/html;base64,' + Buffer.from(read(examplePath)).toString('base64'));
 write('dist/offline.html', offline);

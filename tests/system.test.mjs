@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { createHash } from 'node:crypto';
 import { strict as assert } from 'node:assert';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -73,10 +74,8 @@ test('ChatGPT and Claude packages expose the same named FPE skill',()=>{
   const b=read('plugins/chatgpt/skills/fpe-design/SKILL.md');
   assert.equal(a,b);
   assert.ok(a.startsWith('---\nname: fpe-design\n'));
-  for(const rule of ['Decorative eyebrows','Decorative colored side borders','Random italicized headline words','Generic fonts','Excessive cards','Redundant blurbs','Blinking status dots','uppercase labels']){
-    assert.ok(a.includes(rule), `Missing standalone visual composition rule: ${rule}`);
-  }
-  assert.ok(a.includes('Preserve the specified 2px FPE gradient edge'));
+  assert.match(a,/Hypermodern Expressive/);
+  assert.match(a,/2px `--fpe-gradient-brand` edge/);
   assert.equal(JSON.parse(read('plugins/chatgpt/plugin.json')).name,'fpe-design-system');
   assert.equal(JSON.parse(read('plugins/claude/.claude-plugin/plugin.json')).name,'fpe-design-system');
 });
@@ -325,11 +324,18 @@ test('routine CI and dependency policy updates do not trigger an immutable FPE r
   assert.match(triggers, /paths-ignore:\s*\n\s*-\s*'\.github\/\*\*'\s*\n\s*-\s*'socket\.yml'\s*\n\s*-\s*'tests\/\*\*'/);
 });
 
-test('Claude upload archive has one manifest, one skill and supported text references',()=>{
+test('Both plugin archives carry the reviewed skill and Claude has supported entries',()=>{
   execFileSync('python3',['scripts/package.py']);
   const version=JSON.parse(read('package.json')).version;
   const validator=`import json,sys,zipfile,re
+from pathlib import Path
+skill='skills/fpe-design/SKILL.md'
+expected=Path('plugins/claude',skill).read_bytes()
+with zipfile.ZipFile(sys.argv[3]) as z:
+ assert z.testzip() is None
+ assert z.read(skill)==expected
 with zipfile.ZipFile(sys.argv[1]) as z:
+ assert z.read(skill)==expected
  names=z.namelist()
  assert z.testzip() is None
  assert len(names)==len(set(names))
@@ -347,7 +353,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  assert 'skills/fpe-design/references/css/fpe-theme.css.txt' in names
  assert 'skills/fpe-design/references/assets/brand/fpe-mark.svg.txt' in names
 print('ok')`;
-  const result=execFileSync('python3',['-c',validator,`out/fpe-design-system-v${version}.zip`,version],{encoding:'utf8'});
+  const result=execFileSync('python3',['-c',validator,`out/fpe-design-system-v${version}.zip`,version,`out/fpe-chatgpt-v${version}.zip`],{encoding:'utf8'});
   assert.equal(result.trim(),'ok');
 });
 test('CLAUDE.md imports AGENTS.md so every Claude Code session loads the same instructions',()=>{
@@ -398,4 +404,49 @@ test('editorial guide keeps the practice prompt collapsed and uses FPE future ac
   assert.match(html, /<stop class="beam-mid" offset="\.46" stop-color="#F23D9F">/);
   assert.doesNotMatch(html, /GvW4TTJeFUk|photographers sharing/i);
   assert.match(html, /\.resources\{display:block;max-width:820px\}/);
+});
+
+
+test('material research is recovered exactly and the hosted and offline examples have their assets', () => {
+  const manifest = JSON.parse(read('assets/materials/manifest.json'));
+  assert.equal(manifest.researchCommit, 'a3d779f8548e4fe1ca493d1eae55d3e6486a75ef');
+  assert.equal(manifest.assets.length, 26);
+  for (const { path, sha, size } of manifest.assets) {
+    const original = readFileSync(new URL('../' + path, import.meta.url));
+    assert.equal(original.length, size);
+    const digest = createHash('sha1').update('blob ' + size + '\0').update(original).digest('hex');
+    assert.equal(digest, sha, path);
+    assert.deepEqual(readFileSync(new URL('../dist/' + path, import.meta.url)), original);
+  }
+  const page = read('dist/index.html');
+  const offline = read('dist/offline.html');
+  assert.equal([...page.matchAll(/class="material-option" aria-pressed=/g)].length, 6);
+  assert.match(page, /id="material-download"/);
+  assert.match(page, /<video controls preload="none"/);
+  assert.doesNotMatch(offline, /(?:src|href|data-art|data-mark|poster)="assets\/materials\//);
+  assert.match(offline, /data:video\/mp4;base64,/);
+  assert.match(offline, /data:text\/html;base64,/);
+  assert.equal(read('dist/implementations/ai-first-design-guide/index.html'), read('implementations/ai-first-design-guide/index.html'));
+});
+
+
+test('editorial navigation is clear, material frames are filled and motion is opt-in', () => {
+  const page = read('site/index.html');
+  const css = read('site/styles.css');
+  const js = read('site/app.js');
+  const hero = page.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(hero);
+  assert.match(hero, /href="#materials">Explore materials<\/a>/);
+  assert.match(hero, /href="#install">Get started<\/a>/);
+  assert.doesNotMatch(hero, /[↗↘↓→]/);
+  assert.match(css, /\.material-stage img \{[^}]*object-fit: cover/);
+  assert.match(page, /id="theme-toggle" aria-label="Switch to light theme"/);
+  assert.match(js, /if \(opening\) nav\.querySelector\('a'\)\?\.focus\(\)/);
+  assert.match(js, /if \(!header\.contains\(event\.relatedTarget\)\) setMenu\(false\)/);
+  assert.match(read('LICENSE'), /assets\/brand\/ and assets\/materials\//);
+  assert.match(read('LICENSES/BRAND-ASSETS.md'), /`assets\/brand\/` and `assets\/materials\/`/);
+  assert.match(page, /id="play-motion"/);
+  assert.match(js, /motionGrid\.classList\.add\('is-playing'\)/);
+  assert.doesNotMatch(css, /\.motion-(?:one|two|three) \{[^}]*infinite/);
+  assert.match(page, /gradientUnits="userSpaceOnUse" x1="22" y1="80" x2="618" y2="80"/);
 });
