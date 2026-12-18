@@ -46,11 +46,11 @@ document.querySelectorAll('[data-copy-target]').forEach((button) => {
   });
 });
 document.querySelector('#demo-action').addEventListener('click', () => {
-  document.querySelector('#demo-feedback').textContent = 'Action confirmed. This control is interactive.';
+  document.querySelector('#demo-feedback').textContent = 'Action confirmed.';
 });
 
 document.querySelector('#preview-action').addEventListener('click', () => {
-  document.querySelector('#preview-response').textContent = 'Project action confirmed.';
+  document.querySelector('#preview-response').textContent = 'Demo project action confirmed. No data was submitted.';
 });
 
 const materialImage = document.querySelector('#material-image');
