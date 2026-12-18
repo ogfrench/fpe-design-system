@@ -367,3 +367,25 @@ test('generic synced skills that the fpe-design skill replaces are switched off'
   }
   assert.equal(overrides['fpe-design'],undefined);
 });
+
+
+test('editorial implementation is discoverable, generic and self-contained', () => {
+  const path = 'implementations/ai-first-design-guide/index.html';
+  const html = read(path);
+  assert.match(read('README.md'), /\(implementations\/\)/);
+  assert.match(read('implementations/README.md'), /\(ai-first-design-guide\/\)/);
+  assert.match(html, /<html data-theme="dark" lang="en">/);
+  assert.match(html, /<title>Applying in an AI-first design world \| FPE<\/title>/);
+  assert.match(html, /id="theme"/);
+  assert.match(html, /is-scroll-hidden/);
+  assert.match(html, /prefers-reduced-motion/);
+  assert.match(html, /id="checklist"/);
+  assert.match(html, /Interview me first/);
+  assert.match(html, /<summary>Credits<\/summary>/);
+  assert.doesNotMatch(html, /\bZach\b|&lt;3 French|id="gift"|<script[^>]+src=/i);
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+  for (const match of html.matchAll(/href="#([^"]+)"/g)) {
+    assert.ok(ids.has(match[1]), `Unresolved internal link: ${match[1]}`);
+  }
+  assert.match(read('.github/workflows/release.yml'), /- 'implementations\/\*\*'/);
+});
