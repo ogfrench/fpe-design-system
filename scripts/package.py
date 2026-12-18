@@ -17,7 +17,7 @@ def source_files():
             raise ValueError(f'Symlinked package entry is not permitted: {path}')
         if not path.is_file():
             continue
-        if path.suffix in {'.zip', '.pyc', '.png'}:
+        if path.suffix in {'.zip', '.pyc'} or (path.suffix == '.png' and 'assets/materials' not in path.relative_to(ROOT).as_posix()):
             continue
         yield path
 
@@ -58,7 +58,7 @@ for path in (ROOT / 'plugins/chatgpt').rglob('*'):
     if path.is_file():
         chatgpt.append((str(path.relative_to(ROOT / 'plugins/chatgpt')), path.read_bytes()))
 for name, data in source:
-    if name.startswith('plugins/'):
+    if name.startswith('plugins/') or (name.startswith('assets/materials/') and not name.endswith(('.md', '.json'))):
         continue
     chatgpt.append(('skills/fpe-design/references/source/' + name, data))
 pack(f'fpe-chatgpt-v{version}.zip', sorted(chatgpt))

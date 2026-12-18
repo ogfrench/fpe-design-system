@@ -15,6 +15,10 @@ The [v2026.11.7 release](https://github.com/ogfrench/fpe-design-system/releases/
 - Claude and ChatGPT skills with consistent component-selection and accessibility rules.
 - IBM Plex type scale and a small, monochrome “Designed by François” signature integrated into FPE pages; optional `FpeCredit` for shadcn pages. See [typography](docs/typography.md).
 
+## Material studies
+
+The website presents six Fluid Materialism studies from the [material research prototype](https://github.com/ogfrench/fpe-design-system/pull/23). The original artwork, transparent monograms and motion assets are preserved in [assets/materials/](assets/materials/), with a pinned inventory. These are expressive brand artwork, not semantic UI color tokens.
+
 ## Implementation examples
 
 Browse [complete FPE implementations](implementations/) for real-world editorial and interactive layouts. These examples demonstrate applied design decisions rather than introducing new core theme tokens or components.

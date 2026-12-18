@@ -1,0 +1,135 @@
+{
+  "researchCommit": "a3d779f8548e4fe1ca493d1eae55d3e6486a75ef",
+  "assets": [
+    {
+      "path": "assets/materials/chromatic-flux-thumbnail.webp",
+      "sha": "6c313894bc3d3b87c599d46761bf52c944ea2443",
+      "size": 5428
+    },
+    {
+      "path": "assets/materials/chromatic-flux.webp",
+      "sha": "a56e3651e44490a770bb454213b8a8784ad42d1b",
+      "size": 346098
+    },
+    {
+      "path": "assets/materials/diffraction-thumbnail.webp",
+      "sha": "5f97652455913fe0a5777060894043b7ee37e8ba",
+      "size": 5316
+    },
+    {
+      "path": "assets/materials/diffraction.webp",
+      "sha": "047c7b35ecb709aa591b9086e24a65575cc13abe",
+      "size": 223384
+    },
+    {
+      "path": "assets/materials/finish-chromatic-flux.webp",
+      "sha": "f5bb182af460ed00b8afd7aca8f481490592e59a",
+      "size": 32478
+    },
+    {
+      "path": "assets/materials/finish-diffraction.webp",
+      "sha": "898d729dd1ea594d94fef32c162a9d87ec7a6021",
+      "size": 22012
+    },
+    {
+      "path": "assets/materials/finish-liquid-optics.webp",
+      "sha": "c82d0673b20c32c7cc8f0a85510f0fdd63e6e61c",
+      "size": 21514
+    },
+    {
+      "path": "assets/materials/finish-mercury.webp",
+      "sha": "18fc6c8912755930746e71c8ecca2b3343f1d9bc",
+      "size": 9574
+    },
+    {
+      "path": "assets/materials/finish-obsidian.webp",
+      "sha": "e49ea19b42ebf3423be08d1c7fc6e4b4371e806a",
+      "size": 8550
+    },
+    {
+      "path": "assets/materials/finish-prismatic-titanium.webp",
+      "sha": "fa60011bfde1bc6b42a1ae4a46da43ab00ca7f6e",
+      "size": 10422
+    },
+    {
+      "path": "assets/materials/fpe-flux.png",
+      "sha": "ec7bd4aab37ae67546d890c1227841dc90abf671",
+      "size": 764951
+    },
+    {
+      "path": "assets/materials/fpe-foil.png",
+      "sha": "988596ab39e842c48a090810ebab0081efd518f6",
+      "size": 505981
+    },
+    {
+      "path": "assets/materials/fpe-mercury.png",
+      "sha": "c38dbf913ee1a9fa1a02a3a1e0e9494f2e8f82e4",
+      "size": 162763
+    },
+    {
+      "path": "assets/materials/fpe-motion-study.mp4",
+      "sha": "781fd2eb622982354f370e8fed1eda7001492551",
+      "size": 438203
+    },
+    {
+      "path": "assets/materials/fpe-obsidian.png",
+      "sha": "ddd7cd1a6588f4b7b9c875ce14217b7adde19111",
+      "size": 121060
+    },
+    {
+      "path": "assets/materials/fpe-optics.png",
+      "sha": "1c43592864bdf2c8e95d26e1d08f5bc32b87026b",
+      "size": 566965
+    },
+    {
+      "path": "assets/materials/fpe-titanium.png",
+      "sha": "bf87e341400258864980f0c27dafebecb521bf94",
+      "size": 276136
+    },
+    {
+      "path": "assets/materials/hero.webp",
+      "sha": "ab8ecaf4cf258dcd8319180c235f6089ac902b75",
+      "size": 108192
+    },
+    {
+      "path": "assets/materials/liquid-optics-thumbnail.webp",
+      "sha": "05a142df5d61556dd6cf9abc47f5930a6175ec34",
+      "size": 6014
+    },
+    {
+      "path": "assets/materials/liquid-optics.webp",
+      "sha": "37ada007a5ccfb027af54edc9ed3b8db81c44c1c",
+      "size": 164358
+    },
+    {
+      "path": "assets/materials/mercury-artwork.webp",
+      "sha": "6f604099beba7a706993860e261f89c28e00d8f2",
+      "size": 146268
+    },
+    {
+      "path": "assets/materials/mercury-thumbnail.webp",
+      "sha": "986483aa0f09273db6d96c36898d447f7e444867",
+      "size": 4314
+    },
+    {
+      "path": "assets/materials/obsidian-thumbnail.webp",
+      "sha": "81586dd4c13d509565bae05e114fe21e919955e9",
+      "size": 2102
+    },
+    {
+      "path": "assets/materials/obsidian.webp",
+      "sha": "9c5740b3394319d98ffbfddbc8329ea1f8a4a1cd",
+      "size": 53310
+    },
+    {
+      "path": "assets/materials/prismatic-titanium-thumbnail.webp",
+      "sha": "5234de055b4c320db273384647f71d9aa4862943",
+      "size": 4082
+    },
+    {
+      "path": "assets/materials/shader-poster.webp",
+      "sha": "57835744672a42d1bf44f99f34c65615d22fad9c",
+      "size": 20214
+    }
+  ]
+}

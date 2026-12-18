@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { createHash } from 'node:crypto';
 import { strict as assert } from 'node:assert';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -398,4 +399,27 @@ test('editorial guide keeps the practice prompt collapsed and uses FPE future ac
   assert.match(html, /<stop class="beam-mid" offset="\.46" stop-color="#F23D9F">/);
   assert.doesNotMatch(html, /GvW4TTJeFUk|photographers sharing/i);
   assert.match(html, /\.resources\{display:block;max-width:820px\}/);
+});
+
+
+test('material research is recovered exactly and the hosted and offline examples have their assets', () => {
+  const manifest = JSON.parse(read('assets/materials/manifest.json'));
+  assert.equal(manifest.researchCommit, 'a3d779f8548e4fe1ca493d1eae55d3e6486a75ef');
+  assert.equal(manifest.assets.length, 26);
+  for (const { path, sha, size } of manifest.assets) {
+    const original = readFileSync(new URL('../' + path, import.meta.url));
+    assert.equal(original.length, size);
+    const digest = createHash('sha1').update('blob ' + size + '\0').update(original).digest('hex');
+    assert.equal(digest, sha, path);
+    assert.deepEqual(readFileSync(new URL('../dist/' + path, import.meta.url)), original);
+  }
+  const page = read('dist/index.html');
+  const offline = read('dist/offline.html');
+  assert.equal([...page.matchAll(/class="material-option" aria-pressed=/g)].length, 6);
+  assert.match(page, /id="material-download"/);
+  assert.match(page, /<video controls preload="none"/);
+  assert.doesNotMatch(offline, /(?:src|href|data-art|data-mark|poster)="assets\/materials\//);
+  assert.match(offline, /data:video\/mp4;base64,/);
+  assert.match(offline, /data:text\/html;base64,/);
+  assert.equal(read('dist/implementations/ai-first-design-guide/index.html'), read('implementations/ai-first-design-guide/index.html'));
 });
