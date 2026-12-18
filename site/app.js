@@ -19,14 +19,25 @@ themeButton.addEventListener('click', () => {
   applyTheme(next);
   try { localStorage.setItem('fpe-theme', next); } catch {}
 });
-menuButton.addEventListener('click', () => {
-  const expanded = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-expanded', String(!expanded));
-  nav.classList.toggle('nav-open', !expanded);
-});
+const setMenu = (open) => {
+  menuButton.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('nav-open', open);
+};
+menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
 nav.addEventListener('click', (e) => {
-  if (e.target.closest('a')) { nav.classList.remove('nav-open'); menuButton.setAttribute('aria-expanded', 'false'); }
+  const link = e.target.closest('a');
+  if (!link || menuButton.getAttribute('aria-expanded') !== 'true') return;
+  setMenu(false);
+  const target = document.getElementById(link.hash.slice(1));
+  target?.focus({ preventScroll: true });
 });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
 let toastTimer;
 const announce = (message) => {
   toast.hidden = false;
@@ -45,9 +56,11 @@ document.querySelectorAll('[data-copy-target]').forEach((button) => {
     } catch { announce('Clipboard unavailable. Select the command to copy it.'); }
   });
 });
-document.querySelector('#demo-action').addEventListener('click', () => {
-  document.querySelector('#demo-feedback').textContent = 'Action confirmed.';
-});
+for (const [id, label] of [['demo-action', 'Primary action'], ['demo-secondary', 'Secondary action'], ['demo-text', 'Text action']]) {
+  document.getElementById(id).addEventListener('click', () => {
+    document.querySelector('#demo-feedback').textContent = label + ' confirmed.';
+  });
+}
 
 document.querySelector('#preview-action').addEventListener('click', () => {
   document.querySelector('#preview-response').textContent = 'Demo project action confirmed. No data was submitted.';
@@ -59,6 +72,19 @@ const materialDescription = document.querySelector('#material-description');
 const materialDownload = document.querySelector('#material-download');
 const materialOptions = [...document.querySelectorAll('.material-option')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const motionGrid = document.getElementById('motion-examples');
+document.getElementById('play-motion').addEventListener('click', () => {
+  motionGrid.classList.remove('is-playing');
+  if (reducedMotion.matches) {
+    announce('Reduced motion is enabled.');
+    return;
+  }
+  void motionGrid.offsetWidth;
+  motionGrid.classList.add('is-playing');
+});
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) motionGrid.classList.remove('is-playing');
+});
 let materialRequest = 0;
 materialOptions.forEach(button => button.addEventListener('click', async () => {
   const request = ++materialRequest;
@@ -77,6 +103,7 @@ materialOptions.forEach(button => button.addEventListener('click', async () => {
   materialDescription.textContent = button.dataset.description;
   materialDownload.href = button.dataset.mark;
   materialDownload.download = button.dataset.filename;
+  materialDownload.setAttribute('aria-label', 'Download ' + button.dataset.name + ' monogram (PNG)');
   materialOptions.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
   if (!reducedMotion.matches && materialImage.animate) materialImage.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
 }));

@@ -423,3 +423,20 @@ test('material research is recovered exactly and the hosted and offline examples
   assert.match(offline, /data:text\/html;base64,/);
   assert.equal(read('dist/implementations/ai-first-design-guide/index.html'), read('implementations/ai-first-design-guide/index.html'));
 });
+
+
+test('editorial navigation is clear, material frames are filled and motion is opt-in', () => {
+  const page = read('site/index.html');
+  const css = read('site/styles.css');
+  const js = read('site/app.js');
+  const hero = page.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(hero);
+  assert.match(hero, /href="#materials">Explore materials<\/a>/);
+  assert.match(hero, /href="#install">Get started<\/a>/);
+  assert.doesNotMatch(hero, /[↗↘↓→]/);
+  assert.match(css, /\.material-stage img \{[^}]*object-fit: cover/);
+  assert.match(page, /id="play-motion"/);
+  assert.match(js, /motionGrid\.classList\.add\('is-playing'\)/);
+  assert.doesNotMatch(css, /\.motion-(?:one|two|three) \{[^}]*infinite/);
+  assert.match(page, /gradientUnits="userSpaceOnUse" x1="22" y1="80" x2="618" y2="80"/);
+});
