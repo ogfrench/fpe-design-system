@@ -389,3 +389,13 @@ test('editorial implementation is discoverable, generic and self-contained', () 
   }
   assert.match(read('.github/workflows/release.yml'), /- 'implementations\/\*\*'/);
 });
+
+
+test('editorial guide keeps the practice prompt collapsed and uses FPE future accents', () => {
+  const html = read('implementations/ai-first-design-guide/index.html');
+  assert.match(html, /<details class="ai-prompt practice-prompt" id="practice-with-ai"><summary>Practice with AI<\/summary>/);
+  assert.match(html, /<div class="ai-hiring future-thinking"><h3 class="gradient">/);
+  assert.match(html, /<stop class="beam-mid" offset="\.46" stop-color="#F23D9F">/);
+  assert.doesNotMatch(html, /GvW4TTJeFUk|photographers sharing/i);
+  assert.match(html, /\.resources\{display:block;max-width:820px\}/);
+});
