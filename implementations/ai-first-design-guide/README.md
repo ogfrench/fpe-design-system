@@ -6,9 +6,9 @@ Open `index.html` directly in a modern browser, or serve this directory as a sta
 
 ## Design decisions
 
-- Use FPE's monochrome mark, IBM Plex typography and editorial spacing. The example deliberately uses a subdued, cool monochrome palette with a muted green accent instead of the signature pink-violet treatment. Its inline styles are an example-specific snapshot, not canonical tokens.
+- Use FPE's monochrome mark, IBM Plex typography and editorial spacing. The example deliberately uses a subdued, cool monochrome palette with the signature fuchsia-to-violet gradient reserved for the future vision. Its inline styles are an example-specific snapshot, not canonical tokens.
 - Let meaningful photographs and diagrams establish the rhythm; reserve dividers, icons and animation for actual structure or feedback.
-- Provide dark/light modes, a responsive scroll-aware header, method filters, time-boxed case plans, copyable prompts and a presentation checklist. Motion respects reduced-motion preferences.
+- Provide dark/light modes, a responsive scroll-aware header, method filters, time-boxed case plans, expandable copyable prompts and a presentation checklist. Motion respects reduced-motion preferences.
 - The music service, study data and proposed outcomes are fictional teaching material. Associations are not causal proof. No live AI service or user data is collected.
 
 ## Reuse
