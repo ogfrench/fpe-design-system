@@ -15,6 +15,10 @@ The [v2026.11.7 release](https://github.com/ogfrench/fpe-design-system/releases/
 - Claude and ChatGPT skills with consistent component-selection and accessibility rules.
 - IBM Plex type scale and a small, monochrome “Designed by François” signature integrated into FPE pages; optional `FpeCredit` for shadcn pages. See [typography](docs/typography.md).
 
+## Implementation examples
+
+Browse [complete FPE implementations](implementations/) for real-world editorial and interactive layouts. These examples demonstrate applied design decisions rather than introducing new core theme tokens or components.
+
 ## Quick start
 
 Requires Node.js 20 or later. No application or npm dependencies are required to build the documentation.
