@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#000000" />
-  <meta name="fpe-version" content="2026.12.1" />
+  <meta name="fpe-version" content="2026.12.2" />
   <meta name="description" content="FPE is a personal design system with brand assets, design tokens, a shadcn/ui theme and working HTML examples." />
   <title>FPE | Design System</title>
   <link rel="icon" href="assets/brand/fpe-mark-gradient.svg" type="image/svg+xml" />
@@ -34,9 +34,9 @@
         <a href="#install">Get started</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">◐</span><span id="theme-label">Light</span></button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme"><svg class="control-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5Z" fill="currentColor" /></svg><span id="theme-label">Light</span></button>
         <a class="github-link" href="https://github.com/ogfrench/fpe-design-system" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false">☰</button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false"><svg class="control-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 3.5h14M1 8h14M1 12.5h14" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></button>
       </div>
     </header>
 
@@ -68,13 +68,33 @@
         <div class="foundation-grid">
           <div class="foundation-panel colors-panel"><h3>Color</h3><p>Black and white form the base palette. Fuchsia and violet are reserved for brand gradients.</p>
             <div class="swatch-grid">
-              <div class="swatch"><span class="swatch-bright"></span><strong>Signature</strong><small>Fuchsia / violet</small></div>
-              <div class="swatch"><span class="swatch-gradient"></span><strong>Depth</strong><small>Fuchsia / black</small></div>
+              <div class="swatch"><span class="swatch-bright"></span><strong>Signature</strong><small>#FF8FD3</small><small>#F23D9F</small><small>#C34BE5</small></div>
+              <div class="swatch"><span class="swatch-gradient"></span><strong>Depth</strong><small>#C32083</small><small>#941F61</small><small>#2B0D42</small></div>
               <div class="swatch"><span class="swatch-black"></span><strong>Black</strong><small>#000000</small></div>
               <div class="swatch"><span class="swatch-white"></span><strong>White</strong><small>#FFFFFF</small></div>
             </div>
+            <h4 id="roles-title">Semantic roles</h4>
+            <p>Interfaces use these shadcn/ui variables. Switch the theme to see each role change.</p>
+            <ul class="role-grid" aria-labelledby="roles-title">
+              <li><span class="role-chip role-background"></span><code>--background</code></li>
+              <li><span class="role-chip role-foreground"></span><code>--foreground</code></li>
+              <li><span class="role-chip role-card"></span><code>--card</code></li>
+              <li><span class="role-chip role-muted"></span><code>--muted</code></li>
+              <li><span class="role-chip role-muted-foreground"></span><code>--muted-foreground</code></li>
+              <li><span class="role-chip role-border"></span><code>--border</code></li>
+              <li><span class="role-chip role-accent"></span><code>--accent</code></li>
+              <li><span class="role-chip role-destructive"></span><code>--destructive</code></li>
+            </ul>
           </div>
-          <div class="foundation-panel type-panel"><h3>Typography</h3><div class="type-display" aria-label="Typography specimens"><span class="type-big">Aa</span><span class="type-mono">IBM Plex Sans<br />IBM Plex Mono<br />0123456789</span></div><p>IBM Plex Sans for headings and body text; IBM Plex Mono for code, labels and numbers.</p></div>
+          <div class="foundation-panel type-panel"><h3>Typography</h3><p>IBM Plex Sans for headings and body text; IBM Plex Mono for code, labels and numbers. Display and heading sizes are maximums and scale down on smaller screens.</p>
+            <dl class="type-scale">
+            <div class="type-row"><dt>Display</dt><dd class="type-sample type-sample-display">Obsidian</dd><dd class="type-spec">100px / 600 / 1.13</dd></div>
+            <div class="type-row"><dt>Heading</dt><dd class="type-sample type-sample-heading">Prismatic titanium</dd><dd class="type-spec">68px / 600 / 1.17</dd></div>
+            <div class="type-row"><dt>Subheading</dt><dd class="type-sample type-sample-subheading">Polished silver with liquid reflections</dd><dd class="type-spec">22px / 600 / 1.34</dd></div>
+            <div class="type-row"><dt>Body</dt><dd class="type-sample type-sample-body">Black and white form the base palette.</dd><dd class="type-spec">16px / 400 / 1.6</dd></div>
+            <div class="type-row"><dt>Label, Plex Mono</dt><dd class="type-sample type-sample-mono">160 ms · standard</dd><dd class="type-spec">12px / 500</dd></div>
+            </dl>
+          </div>
         </div>
       </section>
 
@@ -85,7 +105,7 @@
             <div class="material-stage"><img id="material-image" src="assets/materials/mercury-artwork.webp" alt="Mercury material artwork" loading="lazy" decoding="async" /></div>
             <div class="material-caption">
               <div aria-live="polite"><h3 id="material-name">Mercury</h3><p id="material-description">Polished silver with liquid reflections.</p></div>
-              <a id="material-download" class="text-link" aria-label="Download Mercury monogram (PNG)" href="assets/materials/fpe-mercury.png" download="fpe-mercury.png">Download monogram <span aria-hidden="true">↓</span></a>
+              <a id="material-download" class="text-link" aria-label="Download monogram: Mercury (PNG)" href="assets/materials/fpe-mercury.png" download="fpe-mercury.png">Download monogram <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div class="material-options" role="group" aria-label="Choose a material study">
@@ -142,8 +162,8 @@
       <section id="implementations" tabindex="-1" class="content-section section-wrap" aria-labelledby="implementations-title">
         <div class="section-heading"><h2 id="implementations-title">Examples</h2></div>
         <article class="implementation-feature">
-          <div class="example-visual" aria-hidden="true"><div class="example-header"><img src="assets/brand/fpe-mark-white.svg" alt="" width="28" height="24" /><span>FPE / Design guide</span></div><div class="example-heading">Applying in an AI-first design world</div><svg viewBox="0 0 640 160" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="example-path" gradientUnits="userSpaceOnUse" x1="22" y1="80" x2="618" y2="80"><stop stop-color="#FF8FD3"/><stop offset=".46" stop-color="#F23D9F"/><stop offset="1" stop-color="#C34BE5"/></linearGradient></defs><g stroke="#73737D" stroke-width="1.5"><path d="M22 80C170 80 165 24 300 24S478 12 618 12"/><path d="M22 80C170 80 165 136 300 136S478 148 618 148"/></g><path d="M22 80H618" stroke="url(#example-path)" stroke-width="3"/><g fill="#F6F6F8"><circle cx="22" cy="80" r="5"/><circle cx="300" cy="80" r="5"/><circle cx="618" cy="80" r="7"/></g></svg></div>
-          <div class="example-copy"><h3>Applying in an AI-first design world</h3><p>A guide to applying for strategic design roles, with a fictional music-streaming case, interview exercises and practical AI prompts. Available as a standalone HTML file.</p><a class="button-primary" href="implementations/ai-first-design-guide/index.html" download="Applying-in-an-AI-first-Design-World.html">Download example <span aria-hidden="true">↓</span></a><p class="example-note">Open the downloaded HTML in a browser. Images and hosted fonts require an internet connection.</p><a class="text-link" href="https://github.com/ogfrench/fpe-design-system/tree/main/implementations/ai-first-design-guide">View source ↗</a></div>
+          <div class="example-visual" aria-hidden="true"><div class="example-header"><img src="assets/brand/fpe-mark-white.svg" alt="" width="28" height="24" /><span>FPE / Design guide</span></div><div class="example-heading">Applying in an <span class="nowrap">AI-first</span> design world</div><svg viewBox="0 0 640 160" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="example-path" gradientUnits="userSpaceOnUse" x1="22" y1="80" x2="618" y2="80"><stop stop-color="#FF8FD3"/><stop offset=".46" stop-color="#F23D9F"/><stop offset="1" stop-color="#C34BE5"/></linearGradient></defs><g stroke="#73737D" stroke-width="1.5"><path d="M22 80C170 80 165 24 300 24S478 12 618 12"/><path d="M22 80C170 80 165 136 300 136S478 148 618 148"/></g><path d="M22 80H618" stroke="url(#example-path)" stroke-width="3"/><g fill="#F6F6F8"><circle cx="22" cy="80" r="5"/><circle cx="300" cy="80" r="5"/><circle cx="618" cy="80" r="7"/></g></svg></div>
+          <div class="example-copy"><h3>Applying in an <span class="nowrap">AI-first</span> design world</h3><p>A guide to applying for strategic design roles, with a fictional music-streaming case, interview exercises and practical AI prompts. Available as a standalone HTML file.</p><a class="button-primary" href="implementations/ai-first-design-guide/index.html" download="Applying-in-an-AI-first-Design-World.html">Download example <span aria-hidden="true">↓</span></a><p class="example-note">Open the downloaded HTML in a browser. Images and hosted fonts require an internet connection.</p><a class="text-link" href="https://github.com/ogfrench/fpe-design-system/tree/main/implementations/ai-first-design-guide">View source ↗</a></div>
         </article>
       </section>
 
@@ -153,8 +173,7 @@
           <article class="terminal"><div class="terminal-header"><strong>FPE theme</strong><button type="button" data-copy-target="install-theme" aria-label="Copy FPE theme command">Copy</button></div><pre><code id="install-theme">npx shadcn@latest add ogfrench/fpe-design-system/fpe-theme</code></pre><p>Inspect the registry item and review its changes before installing.</p></article>
           <article class="terminal"><div class="terminal-header"><strong>FPE hero</strong><button type="button" data-copy-target="install-hero" aria-label="Copy FPE hero command">Copy</button></div><pre><code id="install-hero">npx shadcn@latest add ogfrench/fpe-design-system/fpe-hero</code></pre><p>A React hero component using the FPE theme.</p></article>
         </div>
-        <div class="adoption-links"><a href="https://github.com/ogfrench/fpe-design-system/releases/latest"><strong>Claude and ChatGPT</strong><span>Download versioned plugin packages and checksums ↗</span></a><a href="https://github.com/ogfrench/fpe-design-system#licensing"><strong>Licensing</strong><span>Code, documentation and brand rights ↗</span></a></div>
-        <div class="integration-footer"><p>Source code, design tokens and documentation are on GitHub.</p><a href="https://github.com/ogfrench/fpe-design-system" target="_blank" rel="noopener noreferrer">View source ↗</a></div>
+        <div class="adoption-links"><a href="https://github.com/ogfrench/fpe-design-system/releases/latest"><strong>Claude and ChatGPT</strong><span>Download versioned plugin packages and checksums ↗</span></a><a href="https://github.com/ogfrench/fpe-design-system#licensing"><strong>Licensing</strong><span>Code, documentation and brand rights ↗</span></a><a href="https://github.com/ogfrench/fpe-design-system"><strong>Source</strong><span>Code, design tokens and documentation ↗</span></a></div>
       </section>
     </main>
     <footer class="site-footer section-wrap"><span class="design-credit">Designed by François<svg class="design-credit-mark" viewBox="0 0 293 250" fill="none" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0H293V148H168V205H293V250H124V148H46V102H124V45H0Z M168 45H249V102H168Z" /></svg></span></footer>

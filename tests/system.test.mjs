@@ -450,3 +450,34 @@ test('editorial navigation is clear, material frames are filled and motion is op
   assert.doesNotMatch(css, /\.motion-(?:one|two|three) \{[^}]*infinite/);
   assert.match(page, /gradientUnits="userSpaceOnUse" x1="22" y1="80" x2="618" y2="80"/);
 });
+
+test('the reference page documents the color and type values defined by the tokens', () => {
+  const page = read('site/index.html');
+  const css = read('site/styles.css');
+  const stops = (name) => [...token.gradient[name].$value.matchAll(/\{color\.([\w-]+)\}/g)].map((m) => token.color[m[1]].$value);
+  for (const [swatch, gradient] of [['bright', 'brand'], ['gradient', 'hero']]) {
+    const block = page.match(new RegExp(`<span class="swatch-${swatch}"></span>(.*?)</div>`))?.[1];
+    assert.deepEqual([...block.matchAll(/<small>([^<]+)<\/small>/g)].map((m) => m[1]), stops(gradient), swatch);
+  }
+  const roles = [...page.matchAll(/class="role-chip role-([\w-]+)"><\/span><code>--([\w-]+)<\/code>/g)];
+  assert.equal(roles.length, 8);
+  for (const [, chip, name] of roles) {
+    assert.equal(chip, name);
+    assert.ok(token.semantic.light[name], name);
+    assert.ok(css.includes(`.role-${name} { background: var(--${name}); }`), name);
+  }
+  const { size, weight, leading } = token.typography;
+  for (const type of ['display', 'heading', 'subheading', 'body']) {
+    const spec = `${size[type].$value} / ${weight[type].$value} / ${leading[type].$value}`;
+    assert.match(page, new RegExp(`type-sample-${type}">[^<]+</dd><dd class="type-spec">${spec.replaceAll('.', '\\.')}</dd>`));
+  }
+  assert.ok(page.includes(`<dd class="type-spec">${size.label.$value} / ${weight.label.$value}</dd>`));
+});
+
+test('material previews keep their color, code uses Plex Mono and small text stays at the label size', () => {
+  const css = read('site/styles.css');
+  assert.doesNotMatch(css, /grayscale\(/);
+  assert.match(css, /\.terminal code \{ font: inherit; \}/);
+  const sizes = [...css.matchAll(/font(?:-size)?:[^;]*?\b(\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1]));
+  assert.ok(Math.min(...sizes) >= parseFloat(token.typography.size.label.$value));
+});
