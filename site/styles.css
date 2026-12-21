@@ -156,8 +156,10 @@ h1 { max-width: 890px; font-size: clamp(54px, 6.6vw, var(--fpe-size-display)); l
 .input-row > span { color: var(--foreground); }
 .checkbox-row { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; gap: 8px; font-size: 12px; }
 .checkbox-row input { accent-color: var(--foreground); width: 17px; height: 17px; }
-.badge-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 29px; }
-.pill { display: inline-flex; border: 1px solid var(--border); border-radius: 2px; padding: 7px 9px; font-size: 12px; }
+.badge-row { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 29px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 2px; padding: 7px 9px; font-size: 12px; }
+.pill-strong { background: var(--foreground); border-color: var(--foreground); color: var(--background); }
+.status-icon { width: 14px; height: 14px; flex: none; }
 .pill-pink { border-image: var(--fpe-gradient-brand) 1; }
 .motion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .motion-demo-stage { display: grid; place-items: center; height: 178px; background: #000; border: 1px solid #242424; margin-bottom: 15px; overflow: hidden; }
