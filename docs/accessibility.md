@@ -8,7 +8,7 @@ Acceptance checklist:
 - Sufficient text contrast for actual foreground/background pairings, including primary actions. FPE keyline buttons use standard shadcn surface and foreground semantic colors (`--background`, `--foreground`), with fuchsia-to-violet gradient confined to a 1px perimeter and arrow. Never put normal-size white text on signature pink.
 - 200% text zoom, 320px narrow viewport, and no horizontal page overflow.
 - Descriptive icon alternatives, correct decorative semantics, accurate labels, and live region feedback when needed.
-- Color never carries status alone; status text and shape/icon accompany color.
+- Status uses black and white with a distinct icon and a word per state. Color never carries status alone.
 - Reduced-motion preferences disable decorative and continuous motion.
 - Theme switching respects controlled state and persists only when local storage is available.
 - Native buttons, links and inputs in HTML; do not add simulated controls or nested interactive elements.

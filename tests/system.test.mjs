@@ -481,3 +481,14 @@ test('material previews keep their color, code uses Plex Mono and small text sta
   const sizes = [...css.matchAll(/font(?:-size)?:[^;]*?\b(\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1]));
   assert.ok(Math.min(...sizes) >= parseFloat(token.typography.size.label.$value));
 });
+
+test('each status example has a word and its own icon and uses no status color', () => {
+  const page = read('site/index.html');
+  const css = read('site/styles.css');
+  const list = page.match(/<ul class="badge-row"[^>]*>(.*?)<\/ul>/)?.[1];
+  assert.ok(list);
+  const states = [...list.matchAll(/<li class="pill [\w-]+"><svg class="status-icon"[^>]*aria-hidden="true"[^>]*><path d="([^"]+)" \/><\/svg>([^<]+)<\/li>/g)];
+  assert.deepEqual(states.map((m) => m[2]), ['Draft', 'Published', 'Needs review', 'Failed']);
+  assert.equal(new Set(states.map((m) => m[1])).size, states.length);
+  assert.doesNotMatch(css, /var\(--fpe-(?:success|warning|danger)/);
+});
