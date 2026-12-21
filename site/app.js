@@ -106,7 +106,7 @@ materialOptions.forEach(button => button.addEventListener('click', async () => {
   materialDescription.textContent = button.dataset.description;
   materialDownload.href = button.dataset.mark;
   materialDownload.download = button.dataset.filename;
-  materialDownload.setAttribute('aria-label', 'Download ' + button.dataset.name + ' monogram (PNG)');
+  materialDownload.setAttribute('aria-label', 'Download monogram: ' + button.dataset.name + ' (PNG)');
   materialOptions.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
   if (!reducedMotion.matches && materialImage.animate) materialImage.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
 }));
