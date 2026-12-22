@@ -344,6 +344,13 @@ test('native npm SBOM inventories actual locked source build dependencies', () =
   const sbom = JSON.parse(execFileSync('npm', ['sbom', '--sbom-format=cyclonedx', '--package-lock-only', '--include=dev'], { encoding: 'utf8' }));
   assert.equal(sbom.bomFormat, 'CycloneDX');
   assert.equal(sbom.metadata.component.version, pkg.version);
+  const second = JSON.parse(execFileSync('npm', ['sbom', '--sbom-format=cyclonedx', '--package-lock-only', '--include=dev'], { encoding: 'utf8' }));
+  const normalize = value => {
+    const { serialNumber, metadata: { timestamp, ...metadata }, ...rest } = value;
+    return { ...rest, metadata };
+  };
+  assert.match(read('.github/workflows/release.yml'), /jq -S --arg hash "\$lock_digest" 'del\(\.serialNumber, \.metadata\.timestamp\) \|/);
+  assert.deepEqual(normalize(sbom), normalize(second), 'The native lock inventory must be deterministic after omitting optional generation metadata');
   for (const [name, version] of Object.entries(pkg.devDependencies)) {
     const component = sbom.components.find(item => item.version === version && (item.name === name || decodeURIComponent(item.purl ?? '').startsWith('pkg:npm/' + name + '@' + version)));
     assert.ok(component, `Missing locked source build dependency ${name}@${version}`);

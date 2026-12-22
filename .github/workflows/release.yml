@@ -65,8 +65,10 @@ jobs:
           sbom="out/fpe-build-dependencies-v$VERSION.cdx.json"
           # This is the dependency graph represented by package-lock.json, not a
           # claim that these dependencies are present in any distributed ZIP.
+          # Omit only the optional generation UUID and timestamp. The signed
+          # attestation records the actual issuance time; do not invent a BOM date.
           npm sbom --sbom-format=cyclonedx --package-lock-only --include=dev |
-            jq --arg hash "$lock_digest" '.metadata.properties += [{"name":"fpe:scope","value":"source build dependency lock; not bundled plugin or runtime inventory"},{"name":"fpe:package-lock-sha256","value":$hash}]' > "$sbom"
+            jq -S --arg hash "$lock_digest" 'del(.serialNumber, .metadata.timestamp) | .metadata.properties += [{"name":"fpe:scope","value":"source build dependency lock; not bundled plugin or runtime inventory"},{"name":"fpe:package-lock-sha256","value":$hash}]' > "$sbom"
           test "$(jq -r '.bomFormat' "$sbom")" = CycloneDX
           cp "docs/RELEASE_NOTES-$VERSION.md" out/release-notes.md
           (cd out && sha256sum "fpe-build-dependencies-v$VERSION.cdx.json" >> "SHA256SUMS-$VERSION.txt" && sha256sum -c "SHA256SUMS-$VERSION.txt")
