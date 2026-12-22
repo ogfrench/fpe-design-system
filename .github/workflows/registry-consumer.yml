@@ -1,0 +1,41 @@
+name: Registry consumer smoke
+on:
+  pull_request:
+    paths:
+      - 'registry.json'
+      - 'registry/**'
+      - 'tokens/**'
+      - 'css/**'
+      - 'site/**'
+      - 'scripts/build.mjs'
+      - 'scripts/test-registry-consumer.sh'
+      - 'package*.json'
+      - '.github/workflows/registry-consumer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: registry-consumer-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [vite, next]
+        base: [radix, base]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - name: Install exact-commit FPE registry and build consumer
+        env:
+          FRAMEWORK: ${{ matrix.framework }}
+          BASE: ${{ matrix.base }}
+        run: bash scripts/test-registry-consumer.sh "$FRAMEWORK" "$BASE"
