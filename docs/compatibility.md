@@ -19,7 +19,7 @@
 
 ## 2026.12.4 consumer run (22 December 2026)
 
-Four fresh apps from `shadcn@4.24.1 init` (Vite 8 and Next.js 16.5.1, each with Radix and Base UI; React 19.3; Tailwind CSS 4) installed `fpe-theme`, `fpe-logo`, `fpe-hero`, Input and Checkbox from the candidate build served locally. Each production build passed, and a Chromium check found the gradient tokens, the hero and logo, working controls, a light/dark switch, no overflow at 390px and no console or hydration errors. The `fpe-hero` dependency URL was pointed at the local build for this run. The fixtures are not kept in the repository. Not covered: dialogs, selects, tabs, tables, toasts, navigation, other browsers.
+Four fresh apps from `shadcn@4.24.1 init` (Vite 8 and Next.js 16.5.1, each with Radix and Base UI; React 19.3; Tailwind CSS 4) installed `fpe-theme`, `fpe-logo`, `fpe-hero`, Input and Checkbox from the candidate build served locally. Each production build passed, and a Chromium check found the gradient tokens, the hero and logo, working controls, a light/dark switch, no overflow at 390px and no console or hydration errors. The `fpe-hero` dependency URL was pointed at the local build for this run. That run's fixtures are not kept. The `Registry consumer smoke` workflow repeats install and production build for the same four combinations from the exact commit, without a browser check. Not covered: dialogs, selects, tabs, tables, toasts, navigation, other browsers.
 
 ## Planned consumer test fixtures
 
