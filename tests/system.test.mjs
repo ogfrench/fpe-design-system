@@ -287,26 +287,34 @@ test('code-first check accepts legal identifiers but still rejects ordinary expl
 });
 
 
-test('release tag lookup uses the command exit status, not a 404 response body', () => {
+test('release lookup treats only an explicit HTTP 404 as absent', () => {
   const source = read('.github/workflows/release.yml');
-  const start = source.indexOf('          if existing_tag_sha=$(');
-  const end = source.indexOf('          if [ -n "$existing_tag_sha" ]', start);
+  const start = source.indexOf('          api_lookup() {');
+  const end = source.indexOf('          if release_record=', start);
   assert.ok(start >= 0 && end > start);
   const lookup = source.slice(start, end);
-  for (const { status, response, expected } of [
-    { status: 1, response: '{"message":"Not Found"}', expected: '' },
-    { status: 0, response: '0123456789abcdef0123456789abcdef01234567', expected: '0123456789abcdef0123456789abcdef01234567' }
+  for (const { status, transport, response, expected } of [
+    { status: 200, transport: 0, response: '{"object":{"sha":"abc"}}', expected: 0 },
+    { status: 404, transport: 0, response: '{"message":"Not Found"}', expected: 4 },
+    { status: 401, transport: 0, response: '{"message":"Unauthorized"}', expected: 1 },
+    { status: 403, transport: 0, response: '{"message":"Forbidden"}', expected: 1 },
+    { status: 429, transport: 0, response: '{"message":"Rate limited"}', expected: 1 },
+    { status: 500, transport: 0, response: '{"message":"Not Found"}', expected: 1 },
+    { status: 0, transport: 28, response: '', expected: 1 },
   ]) {
     const script = [
       'set -euo pipefail',
-      'GITHUB_REPOSITORY=test/repo',
-      'tag=v2026.11.5',
-      `gh() { printf '%s\\n' '${response}'; return ${status}; }`,
+      'GITHUB_REPOSITORY=test/repo GITHUB_API_URL=https://example.invalid GH_TOKEN=synthetic',
+      `curl() { printf '%s\\n%s' '${response}' '${status}'; return ${transport}; }`,
       lookup,
-      `test "$existing_tag_sha" = '${expected}'`
+      'if result=$(api_lookup git/ref/tags/v2026.11.5); then code=0; else code=$?; fi',
+      `test "$code" = '${expected}'`,
+      ...(expected === 0 ? [`test "$result" = '${response}'`] : ['test -z "$result"'])
     ].join(String.fromCharCode(10));
     execFileSync('bash', ['-c', script], { stdio: 'pipe' });
   }
+  assert.match(source, /TAG_EXISTS: \$\{\{ steps\.due\.outputs\.tag_exists \}\}/);
+  assert.match(source, /if \[\[ "\$TAG_EXISTS" == false \]\]; then/);
 });
 
 
@@ -315,6 +323,46 @@ test('routine CI and dependency policy updates do not trigger an immutable FPE r
   const triggers = workflow.split('\npermissions:')[0];
   assert.match(triggers, /push:\s*\n\s*branches:\s*\[main\]/);
   assert.match(triggers, /paths-ignore:\s*\n\s*-\s*'\.github\/\*\*'\s*\n\s*-\s*'socket\.yml'\s*\n\s*-\s*'tests\/\*\*'/);
+});
+
+test('FPE provenance uses the exact verified artifact and scopes the dependency SBOM to source only', () => {
+  const workflow = read('.github/workflows/release.yml');
+  const [build, publish] = workflow.split(/^  publish:\s*$/m);
+  assert.match(build, /npm sbom --sbom-format=cyclonedx --package-lock-only --include=dev/);
+  assert.match(build, /source build dependency lock; not bundled plugin or runtime inventory/);
+  assert.doesNotMatch(build, /contents: write|id-token: write|attestations: write/);
+  assert.match(publish, /^      id-token: write$/m);
+  assert.match(publish, /^      attestations: write$/m);
+  assert.match(publish, /artifact-ids: \$\{\{ needs\.verify\.outputs\.artifact_id \}\}/);
+  assert.match(publish, /digest-mismatch: error/);
+  assert.match(publish, /\.workflow_run\.head_sha == \$sha/);
+  assert.doesNotMatch(publish, /actions\/checkout|setup-node|\bnpm (?:ci|install)\b|\bnpx\b|scripts\//);
+  assert.equal((publish.match(/uses: actions\/attest@[a-f0-9]{40}/g) ?? []).length, 2);
+  assert.equal((publish.match(/sbom-path:/g) ?? []).length, 1);
+  assert.match(publish, /subject-path: verified\/out\/fpe-design-system-source-v[^\n]+\.zip\n\s+sbom-path: verified\/out\/fpe-build-dependencies-v[^\n]+\.cdx\.json/);
+  assert.match(publish, /--source-ref refs\/heads\/main --source-digest "\$GITHUB_SHA"/);
+  assert.match(publish, /--predicate-type https:\/\/cyclonedx\.org\/bom/);
+  assert.ok(publish.indexOf('Verify the publication bundle and inventory scope') < publish.indexOf('Attest the three verified archive bytes'));
+  assert.ok(publish.indexOf('Verify signed archive provenance and source SBOM predicate') < publish.indexOf('gh release create'));
+  assert.ok(publish.includes('verify_download\n          gh release edit "$tag"'));
+});
+
+test('native npm SBOM inventories actual locked source build dependencies', () => {
+  const pkg = JSON.parse(read('package.json'));
+  const sbom = JSON.parse(execFileSync('npm', ['sbom', '--sbom-format=cyclonedx', '--package-lock-only', '--include=dev'], { encoding: 'utf8' }));
+  assert.equal(sbom.bomFormat, 'CycloneDX');
+  assert.equal(sbom.metadata.component.version, pkg.version);
+  const second = JSON.parse(execFileSync('npm', ['sbom', '--sbom-format=cyclonedx', '--package-lock-only', '--include=dev'], { encoding: 'utf8' }));
+  const normalize = value => {
+    const { serialNumber, metadata: { timestamp, ...metadata }, ...rest } = value;
+    return { ...rest, metadata };
+  };
+  assert.match(read('.github/workflows/release.yml'), /jq -S --arg hash "\$lock_digest" 'del\(\.serialNumber, \.metadata\.timestamp\) \|/);
+  assert.deepEqual(normalize(sbom), normalize(second), 'The native lock inventory must be deterministic after omitting optional generation metadata');
+  for (const [name, version] of Object.entries(pkg.devDependencies)) {
+    const component = sbom.components.find(item => item.version === version && (item.name === name || decodeURIComponent(item.purl ?? '').startsWith('pkg:npm/' + name + '@' + version)));
+    assert.ok(component, `Missing locked source build dependency ${name}@${version}`);
+  }
 });
 
 test('Both plugin archives carry the reviewed skill and Claude has supported entries',()=>{
