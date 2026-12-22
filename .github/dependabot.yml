@@ -1,4 +1,4 @@
-# Keep GitHub Actions current without creating a PR on every new tag.
+# Group routine updates to limit PR churn.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
@@ -12,3 +12,14 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 1
+    groups:
+      npm:
+        update-types: ["minor", "patch"]
