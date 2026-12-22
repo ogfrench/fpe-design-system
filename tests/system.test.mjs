@@ -317,6 +317,39 @@ test('routine CI and dependency policy updates do not trigger an immutable FPE r
   assert.match(triggers, /paths-ignore:\s*\n\s*-\s*'\.github\/\*\*'\s*\n\s*-\s*'socket\.yml'\s*\n\s*-\s*'tests\/\*\*'/);
 });
 
+test('FPE provenance uses the exact verified artifact and scopes the dependency SBOM to source only', () => {
+  const workflow = read('.github/workflows/release.yml');
+  const [build, publish] = workflow.split(/^  publish:\s*$/m);
+  assert.match(build, /npm sbom --sbom-format=cyclonedx --package-lock-only --include=dev/);
+  assert.match(build, /source build dependency lock; not bundled plugin or runtime inventory/);
+  assert.doesNotMatch(build, /contents: write|id-token: write|attestations: write/);
+  assert.match(publish, /^      id-token: write$/m);
+  assert.match(publish, /^      attestations: write$/m);
+  assert.match(publish, /artifact-ids: \$\{\{ needs\.verify\.outputs\.artifact_id \}\}/);
+  assert.match(publish, /digest-mismatch: error/);
+  assert.match(publish, /\.workflow_run\.head_sha == \$sha/);
+  assert.doesNotMatch(publish, /actions\/checkout|setup-node|\bnpm (?:ci|install)\b|\bnpx\b|scripts\//);
+  assert.equal((publish.match(/uses: actions\/attest@[a-f0-9]{40}/g) ?? []).length, 2);
+  assert.equal((publish.match(/sbom-path:/g) ?? []).length, 1);
+  assert.match(publish, /subject-path: verified\/out\/fpe-design-system-source-v[^\n]+\.zip\n\s+sbom-path: verified\/out\/fpe-build-dependencies-v[^\n]+\.cdx\.json/);
+  assert.match(publish, /--source-ref refs\/heads\/main --source-digest "\$GITHUB_SHA"/);
+  assert.match(publish, /--predicate-type https:\/\/cyclonedx\.org\/bom/);
+  assert.ok(publish.indexOf('Verify the publication bundle and inventory scope') < publish.indexOf('Attest the three verified archive bytes'));
+  assert.ok(publish.indexOf('Verify signed archive provenance and source SBOM predicate') < publish.indexOf('gh release create'));
+  assert.ok(publish.includes('verify_download\n          gh release edit "$tag"'));
+});
+
+test('native npm SBOM inventories actual locked source build dependencies', () => {
+  const pkg = JSON.parse(read('package.json'));
+  const sbom = JSON.parse(execFileSync('npm', ['sbom', '--sbom-format=cyclonedx', '--package-lock-only', '--include=dev'], { encoding: 'utf8' }));
+  assert.equal(sbom.bomFormat, 'CycloneDX');
+  assert.equal(sbom.metadata.component.version, pkg.version);
+  for (const [name, version] of Object.entries(pkg.devDependencies)) {
+    const component = sbom.components.find(item => item.version === version && (item.name === name || decodeURIComponent(item.purl ?? '').startsWith('pkg:npm/' + name + '@' + version)));
+    assert.ok(component, `Missing locked source build dependency ${name}@${version}`);
+  }
+});
+
 test('Both plugin archives carry the reviewed skill and Claude has supported entries',()=>{
   execFileSync('python3',['scripts/package.py']);
   const version=JSON.parse(read('package.json')).version;
