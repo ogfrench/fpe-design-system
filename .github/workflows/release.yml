@@ -157,14 +157,27 @@ jobs:
           version="$VERSION"
           tag="v$version"
           assets=("fpe-design-system-source-v$version.zip" "fpe-design-system-v$version.zip" "fpe-chatgpt-v$version.zip" "fpe-build-dependencies-v$version.cdx.json" "SHA256SUMS-$version.txt")
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            [[ "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" == false ]] || { echo "::error::$tag is still a draft; review interrupted release before retrying."; exit 1; }
+          # Only an explicit 404 establishes absence; other failures stop publication.
+          api_lookup() {
+            local response status
+            response=$(curl --silent --show-error --max-time 30 --write-out '\n%{http_code}' \
+              -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/$1") || { echo "::error::Release lookup transport failed." >&2; return 1; }
+            status="${response##*$'\n'}"
+            case "$status" in
+              200) printf '%s\n' "${response%$'\n'*}" ;;
+              404) return 4 ;;
+              *) echo "::error::Release lookup failed (HTTP $status)." >&2; return 1 ;;
+            esac
+          }
+          if release_record=$(api_lookup "releases/tags/$tag"); then
+            [[ "$(jq -r '.draft' <<< "$release_record")" == false ]] || { echo "::error::$tag is still a draft; review interrupted release before retrying."; exit 1; }
             published_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq '.object.sha')
             if [ "$published_sha" != "$GITHUB_SHA" ]; then
               echo "::error::$tag already belongs to $published_sha; this source is $GITHUB_SHA. Bump package.json and both plugin versions before merging."
               exit 1
             fi
-            existing_assets=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+            existing_assets=$(jq -er '.assets[].name' <<< "$release_record")
             for asset in "${assets[@]}"; do
               if ! grep -Fxq "$asset" <<< "$existing_assets"; then
                 echo "::error::$tag points at this commit but is missing $asset."
@@ -179,11 +192,23 @@ jobs:
             echo "$tag is already published for this exact commit with matching verified assets. No overwrite."
             echo "go=false" >> "$GITHUB_OUTPUT"
             exit 0
-          fi
-          if existing_tag_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq '.object.sha' 2>/dev/null); then
-            test -n "$existing_tag_sha" || { echo "::error::Tag lookup returned no SHA."; exit 1; }
           else
+            status=$?
+            [[ "$status" == 4 ]] || exit 1
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "::error::$tag exists as a draft or changed during lookup; review before retrying."
+              exit 1
+            fi
+          fi
+          if tag_record=$(api_lookup "git/ref/tags/$tag"); then
+            existing_tag_sha=$(jq -er '.object.sha' <<< "$tag_record")
+            [[ "$existing_tag_sha" =~ ^[0-9a-f]{40}$ ]]
+            echo "tag_exists=true" >> "$GITHUB_OUTPUT"
+          else
+            status=$?
+            [[ "$status" == 4 ]] || exit 1
             existing_tag_sha=''
+            echo "tag_exists=false" >> "$GITHUB_OUTPUT"
           fi
           if [ -n "$existing_tag_sha" ] && [ "$existing_tag_sha" != "$GITHUB_SHA" ]; then
             echo "::error::$tag already belongs to $existing_tag_sha; this source is $GITHUB_SHA."
@@ -221,10 +246,12 @@ jobs:
         if: steps.due.outputs.go == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG_EXISTS: ${{ steps.due.outputs.tag_exists }}
         run: |
           set -euo pipefail
           tag="v$VERSION"
-          if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq '.object.sha' > /dev/null 2>&1; then
+          [[ "$TAG_EXISTS" == true || "$TAG_EXISTS" == false ]]
+          if [[ "$TAG_EXISTS" == false ]]; then
             gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" --silent
           fi
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq '.object.sha')" == "$GITHUB_SHA" ]]
