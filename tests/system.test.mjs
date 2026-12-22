@@ -58,14 +58,14 @@ test('offline HTML embeds styles, behavior and three SVG colors',()=>{
   assert.ok(html.includes('id="main"'));
   assert.ok(html.includes('data:image/svg+xml;base64,'));
   assert.ok(html.includes('navigator.clipboard.writeText'));
-  assert.ok(!html.includes('src="app.js"'));
-  assert.ok(!html.includes('href="styles.css"'));
+  assert.ok(!html.includes('src="./app.js"'));
+  assert.ok(!html.includes('href="./styles.css"'));
 });
 test('reduced motion, semantic interaction and security build files exist',()=>{
   assert.match(read('css/fpe-motion.css'),/prefers-reduced-motion:\s*reduce/);
   assert.match(read('site/styles.css'),/prefers-reduced-motion:\s*reduce/);
-  assert.match(read('site/index.html'),/class="skip-link"/);
-  assert.match(read('site/index.html'),/aria-live="polite"/);
+  assert.match(read('dist/index.html'),/class="skip-link"/);
+  assert.match(read('dist/index.html'),/aria-live="polite"/);
   assert.match(read('netlify.toml'),/Content-Security-Policy/);
   assert.match(read('netlify.toml'),/publish = "dist"/);
 });
@@ -122,7 +122,7 @@ test('CalVer is synchronized across root, tokens and both plugin manifests',()=>
 });
 
 test('FPE digital identity uses fuchsia, black and white without legacy accent colors', () => {
-  const html = read('site/index.html');
+  const html = read('dist/index.html');
   const styles = read('site/styles.css');
   const theme = read('css/fpe-theme.css');
   const skill = read('plugins/chatgpt/skills/fpe-design/SKILL.md');
@@ -145,7 +145,7 @@ test('FPE digital identity uses fuchsia, black and white without legacy accent c
 
 
 test('IBM Plex loads explicitly and display typography remains readable', () => {
-  const html = read('site/index.html');
+  const html = read('dist/index.html');
   const css = read('site/styles.css');
   const config = read('netlify.toml');
   assert.match(html, /fonts\.googleapis\.com\/css2\?family=IBM\+Plex\+Mono/);
@@ -181,25 +181,18 @@ test('FPE typography tokens are applied consistently to HTML and shadcn React sp
 
 test('every generated FPE page carries the correctly matched monochrome François credit', () => {
   const master = read('assets/brand/fpe-mark.svg').match(/ d="([^"]+)"\s*\/>/)?.[1];
-  const page = read('site/index.html');
-  const offline = read('dist/offline.html');
   const component = read('registry/fpe-logo.tsx');
-  for (const html of [page, read('dist/index.html'), offline]) {
-    assert.match(html, /<footer class="site-footer section-wrap"><span class="design-credit">Designed by François<svg/);
-    assert.doesNotMatch(html, /class="footer-brand"|DESIGN SYSTEM 2026\.11\.1<\/span>/);
-    assert.match(html, /class="design-credit-mark"/);
-    assert.ok(html.includes(`d="${master}"`), 'Credit uses the canonical brand geometry');
-    assert.match(html, /fill="currentColor"/);
+  for (const html of [read('dist/index.html'), read('dist/offline.html')]) {
+    const footer = html.match(/<footer class="site-footer section-wrap">(.*?)<\/footer>/)?.[1];
+    assert.ok(footer);
+    assert.match(footer, /^<span class="inline-flex items-baseline[^"]*">Designed by François<svg/);
+    assert.match(footer, /class="h-\[9px\] w-auto shrink-0"/);
+    assert.ok(footer.includes(`d="${master}"`), 'Credit uses the canonical brand geometry');
+    assert.match(footer, /fill="currentColor"/);
   }
-  const footerStyles = read('site/styles.css');
-  assert.match(footerStyles, /\.design-credit \{[^}]*align-items: baseline;/);
-  assert.match(footerStyles, /\.design-credit-mark \{[^}]*height: 9px;/);
-  assert.match(footerStyles, /\.design-credit-mark \{[^}]*fill: currentColor;/);
-  assert.match(component, /inline-flex items-baseline/);
-  assert.match(component, /h-\[9px\]/);
+  assert.match(read('site/styles.css'), /\.site-footer \{ color: var\(--muted-foreground\);/);
   assert.match(component, /export function FpeCredit/);
   assert.match(component, /variant === "inherit" \? "currentColor"/);
-  assert.match(component, /Designed by François/);
   assert.doesNotMatch(component, /<span[^>]*>\s*François\s*<\/span>/);
   assert.match(read('docs/typography.md'), /Designed by François/);
 });
@@ -217,7 +210,7 @@ test('Claude and ChatGPT design guidance includes consistent IBM Plex and FPE cr
 
 test('FPE branding uses accessible gradients, never a flat fuchsia fill',()=>{
   const source = read('site/styles.css');
-  const html = read('site/index.html');
+  const html = read('dist/index.html');
   const built = read('css/fpe-theme.css');
   const react = read('registry/fpe-hero.tsx');
   const logo = read('assets/brand/fpe-mark-gradient.svg');
@@ -420,9 +413,11 @@ test('material research is recovered exactly and the hosted and offline examples
   }
   const page = read('dist/index.html');
   const offline = read('dist/offline.html');
-  assert.equal([...page.matchAll(/class="material-option" aria-pressed=/g)].length, 6);
+  const options = [...page.matchAll(/<button[^>]*\bmaterial-option\b[^>]*>/g)].map((m) => m[0]);
+  assert.equal(options.length, 6);
+  assert.equal(options.filter((tag) => tag.includes('aria-pressed="true"')).length, 1);
   assert.match(page, /id="material-download"/);
-  assert.match(page, /<video controls preload="none"/);
+  assert.match(page, /<video controls="" preload="none"/);
   assert.doesNotMatch(offline, /(?:src|href|data-art|data-mark|poster)="assets\/materials\//);
   assert.match(offline, /data:video\/mp4;base64,/);
   assert.match(offline, /data:text\/html;base64,/);
@@ -431,28 +426,41 @@ test('material research is recovered exactly and the hosted and offline examples
 
 
 test('editorial navigation is clear, material frames are filled and motion is opt-in', () => {
-  const page = read('site/index.html');
+  const page = read('dist/index.html');
   const css = read('site/styles.css');
-  const js = read('site/app.js');
   const hero = page.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)?.[1];
   assert.ok(hero);
   assert.match(hero, /href="#materials">Explore materials<\/a>/);
   assert.match(hero, /href="#install">Get started<\/a>/);
   assert.doesNotMatch(hero, /[↗↘↓→]/);
   assert.match(css, /\.material-stage img \{[^}]*object-fit: cover/);
-  assert.match(page, /id="theme-toggle" aria-label="Switch to light theme"/);
-  assert.match(js, /if \(opening\) nav\.querySelector\('a'\)\?\.focus\(\)/);
-  assert.match(js, /if \(!header\.contains\(event\.relatedTarget\)\) setMenu\(false\)/);
+  assert.match(page, /id="theme-toggle"[^>]*aria-label="Switch to light theme"|aria-label="Switch to light theme"[^>]*id="theme-toggle"/);
+  assert.match(page, /id="menu-toggle"/);
+  for (const id of ['top', 'main', 'foundations', 'materials', 'components', 'motion', 'implementations', 'install']) {
+    assert.ok(page.includes(`id="${id}"`), `anchor #${id}`);
+  }
   assert.match(read('LICENSE'), /assets\/brand\/ and assets\/materials\//);
   assert.match(read('LICENSES/BRAND-ASSETS.md'), /`assets\/brand\/` and `assets\/materials\/`/);
   assert.match(page, /id="play-motion"/);
-  assert.match(js, /motionGrid\.classList\.add\('is-playing'\)/);
+  assert.doesNotMatch(page, /motion-grid is-playing/);
   assert.doesNotMatch(css, /\.motion-(?:one|two|three) \{[^}]*infinite/);
   assert.match(page, /gradientUnits="userSpaceOnUse" x1="22" y1="80" x2="618" y2="80"/);
 });
 
+test('the built reference satisfies the style policy and keeps its public script and style paths', () => {
+  const page = read('dist/index.html');
+  assert.doesNotMatch(page, /<[^>]+\sstyle="/);
+  assert.doesNotMatch(page, /<style|<!--app-->/);
+  assert.match(page, /<script type="module" crossorigin src="\.\/app\.js"><\/script>/);
+  assert.match(page, /<link rel="stylesheet" crossorigin href="\.\/styles\.css">/);
+  assert.doesNotMatch(read('netlify.toml'), /unsafe-inline|unsafe-eval/);
+  const offline = read('dist/offline.html');
+  assert.doesNotMatch(offline, /src="\.\/app\.js"|href="\.\/styles\.css"/);
+  assert.match(offline, /<script type="module">/);
+});
+
 test('the reference page documents the color and type values defined by the tokens', () => {
-  const page = read('site/index.html');
+  const page = read('dist/index.html');
   const css = read('site/styles.css');
   const stops = (name) => [...token.gradient[name].$value.matchAll(/\{color\.([\w-]+)\}/g)].map((m) => token.color[m[1]].$value);
   for (const [swatch, gradient] of [['bright', 'brand'], ['gradient', 'hero']]) {
@@ -483,11 +491,11 @@ test('material previews keep their color, code uses Plex Mono and small text sta
 });
 
 test('each status example has a word and its own icon and uses no status color', () => {
-  const page = read('site/index.html');
+  const page = read('dist/index.html');
   const css = read('site/styles.css');
   const list = page.match(/<ul class="badge-row"[^>]*>(.*?)<\/ul>/)?.[1];
   assert.ok(list);
-  const states = [...list.matchAll(/<li class="pill [\w-]+"><svg class="status-icon"[^>]*aria-hidden="true"[^>]*><path d="([^"]+)" \/><\/svg>([^<]+)<\/li>/g)];
+  const states = [...list.matchAll(/<li[^>]*class="[^"]*\bpill\b[^"]*"[^>]*><svg class="status-icon"[^>]*aria-hidden="true"[^>]*><path d="([^"]+)"(?:\/>|><\/path>)<\/svg>([^<]+)<\/li>/g)];
   assert.deepEqual(states.map((m) => m[2]), ['Draft', 'Published', 'Needs review', 'Failed']);
   assert.equal(new Set(states.map((m) => m[1])).size, states.length);
   assert.doesNotMatch(css, /var\(--fpe-(?:success|warning|danger)/);
