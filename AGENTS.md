@@ -1,18 +1,12 @@
 # Agent engineering entrypoint
 
-Start at the [FPE Product Passport](docs/product-passport/README.md). Verify all pointers against the actual source, generated outputs, tests and current release configuration.
+Use the [FPE Product Passport](docs/product-passport/README.md) to find owners; verify against source and tests. Follow [DUNE](https://github.com/ogfrench/fpe-agentic-workflow/blob/main/docs/dune.md) for substantive work.
 
-The [DUNE Engineering handbook](https://github.com/ogfrench/agentic-coding-setup/blob/main/docs/dune.md) and [Agentic Workflow plugin](https://github.com/ogfrench/agentic-coding-setup/tree/main/plugins/agent-workflow) provide the engineering method, not installed privileges or a second architecture.
-
-**Code-first default:** do not write explanatory comments. When modifying code, remove redundant/stale nearby comments; preserve legally required notices, tool directives and indispensable external constraints. Fix behavior and tests first. Keep internal documentation to short, code-verified entrypoints and contracts; write user-facing documentation when requested.
-
-## FPE paved path
-
-1. Choose the owning capability: token generation, static reference UI, shadcn registry, branded React compositions, plugin packaging or release.
-2. Inspect source and consumers before modifying. Tokens are canonical in `tokens/fpe.tokens.json`; `scripts/build.mjs` generates derived assets. shadcn/ui owns interactive primitives, not this library.
-3. Make the narrowest correct change. Add or update relevant coverage in `tests/system.test.mjs`. Run `npm run check`; for package changes run `npm run package` and verify archives/checksums.
-4. Review the real browser output for HTML, mobile, dark/light, keyboard and motion changes. Consumer Next.js/Vite and Claude/ChatGPT host acceptance are separate; report them as `not_run` unless performed.
-5. Reconcile the relevant passport record with actual source, exact SHA and evidence, or state `map unchanged` with reason. The PR is the sole live checklist. Report implemented, tested, deployed and released as separate states.
+- Tokens are canonical in `tokens/fpe.tokens.json`; `scripts/build.mjs` generates derived assets. shadcn/ui owns interactive primitives. Preserve source/consumer parity.
+- Add relevant coverage in `tests/system.test.mjs`. Run `npm run check`; for package changes run `npm run package` and verify archives/checksums.
+- Inspect actual browser output for affected HTML, mobile, themes, keyboard and motion. Consumer Next.js/Vite and Claude/ChatGPT acceptance require separate evidence.
+- Keep the affected passport and exact-head evidence in the owning PR, or record `map unchanged` with a reason.
+- No explanatory code comments by default; remove redundant comments in touched code, preserving licenses, tool directives and essential external constraints.
 
 ## Non-negotiable boundaries
 
