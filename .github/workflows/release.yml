@@ -34,6 +34,8 @@ jobs:
       - name: Read release version
         id: version
         run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Audit locked dependencies
+        run: npm audit --audit-level=high
       - name: Install pinned dependencies and typecheck
         run: npm ci && npm run typecheck
       - name: Generate site and registry

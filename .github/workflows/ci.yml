@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
+      - name: Audit locked dependencies
+        run: npm audit --audit-level=high
       - name: Install pinned dependencies and typecheck
         run: npm ci && npm run typecheck
       - name: Build reference, CSS and registry
