@@ -1,5 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { build } from 'vite';
 import assert from 'node:assert/strict';
 
 const root = resolve(import.meta.dirname, '..');
@@ -79,7 +81,16 @@ for (const mode of modes) {
 }
 rmSync(join(root, 'dist'), { recursive: true, force: true });
 mkdirSync(join(root, 'dist'), { recursive: true });
-for (const file of ['index.html', 'styles.css', 'app.js']) cpSync(join(root, 'site', file), join(root, 'dist', file));
+const configFile = join(root, 'vite.config.ts');
+await build({ configFile, logLevel: 'warn' });
+const ssrDir = join(root, 'node_modules', '.fpe-ssr');
+rmSync(ssrDir, { recursive: true, force: true });
+await build({ configFile, logLevel: 'warn', build: { ssr: 'entry-server.tsx', outDir: ssrDir, rollupOptions: { output: { entryFileNames: 'entry-server.mjs' } } } });
+const { render } = await import(pathToFileURL(join(ssrDir, 'entry-server.mjs')).href);
+const markup = render().replace(/ style="[^"]*"/g, '');
+const page = read('dist/index.html');
+assert(page.includes('<!--app-->'), 'Missing prerender marker');
+write('dist/index.html', page.replace('<!--app-->', () => markup));
 for (const file of ['fpe-theme.css', 'fpe-motion.css']) {
   cpSync(join(root, 'css', file), join(root, 'dist', 'css', file));
 }
@@ -100,23 +111,19 @@ write('dist/r/registry.json', JSON.stringify(registry, null, 2) + '\n');
 console.log(`FPE build: ${shadcnKeys.length} semantic tokens/mode, ${registry.items.length} registry items, static docs ready`);
 
 const escaped = (value) => value.replaceAll('</style', '<\\/style').replaceAll('</script', '<\\/script');
-let offline = read('site/index.html');
-for (const stylesheet of ['css/fpe-theme.css', 'css/fpe-motion.css', 'styles.css']) {
-  const original = `<link rel="stylesheet" href="${stylesheet}" />`;
-  const source = stylesheet === 'styles.css' ? read('site/styles.css') : read(stylesheet);
-  if (!offline.includes(original)) throw new Error(`Missing stylesheet link: ${stylesheet}`);
-  offline = offline.replace(original, `<style>\n${escaped(source)}\n</style>`);
-}
-const scriptTag = '<script type="module" src="app.js"></script>';
-if (!offline.includes(scriptTag)) throw new Error('Missing module script tag');
-offline = offline.replace(scriptTag, '');
+const linkTag = /<link rel="stylesheet" crossorigin href="\.\/styles\.css">/;
+const scriptTag = /<script type="module" crossorigin src="\.\/app\.js"><\/script>/;
+let offline = read('dist/index.html');
+assert(linkTag.test(offline), 'Missing stylesheet link');
+assert(scriptTag.test(offline), 'Missing module script tag');
+offline = offline.replace(linkTag, () => `<style>\n${escaped(read('dist/styles.css'))}\n</style>`).replace(scriptTag, '');
+offline = offline.replace('</body>', () => `<script type="module">\n${escaped(read('dist/app.js'))}\n</script>\n</body>`);
 for (const variant of ['fpe-mark.svg', 'fpe-mark-gradient.svg', 'fpe-mark-white.svg', 'fpe-mark-black.svg']) {
   const resource = `assets/brand/${variant}`;
   const content = read(`assets/brand/${variant}`);
   const uri = `data:image/svg+xml;base64,${Buffer.from(content).toString('base64')}`;
   offline = offline.replaceAll(resource, uri);
 }
-offline = offline.replace('</body>', `<script>\n${escaped(read('site/app.js'))}\n</script>\n</body>`);
 const materialManifest = JSON.parse(read('assets/materials/manifest.json'));
 for (const { path } of materialManifest.assets) {
   if (!offline.includes(path)) continue;

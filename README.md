@@ -11,7 +11,7 @@ The [latest published release](https://github.com/ogfrench/fpe-design-system/rel
 - Three original corrected monogram variants (pink, white, black), plus a gradient brand expression. UI uses gradients rather than solid fuchsia. Monochrome marks remain unchanged for contrast and bylines.
 - A structured, mode-aware token file at `tokens/fpe.tokens.json`, generated CSS in `css/fpe-theme.css`, and reduced-motion-safe animations in `css/fpe-motion.css`.
 - A public [shadcn-compatible registry](registry.json) with `fpe-theme`, `fpe-logo`, and `fpe-hero` entries.
-- Static HTML reference at `site/index.html`, built to `dist/`, plus a generated single-file offline export.
+- A React reference site in `site/` built with Vite, Tailwind CSS v4 and shadcn/ui (Base UI), prerendered to `dist/`, plus a generated single-file offline export.
 - Claude and ChatGPT skills with consistent component-selection and accessibility rules.
 - IBM Plex type scale and a small, monochrome “Designed by François” signature integrated into FPE pages; optional `FpeCredit` for shadcn pages. See [typography](docs/typography.md).
 
@@ -25,12 +25,14 @@ Browse [complete FPE implementations](implementations/) for real-world editorial
 
 ## Quick start
 
-Requires Node.js 20 or later. No application or npm dependencies are required to build the documentation.
+Requires Node.js 20.19+ or 22.12+.
 
 ```sh
-npm run build
-npm test
+npm ci
+npm run check
 ```
+
+Use `npm run dev` to work on the reference site.
 
 Open `dist/index.html` with a static server, or open `dist/offline.html` locally for a self-contained preview. The static site is published with the repository's `netlify.toml` configuration.
 
@@ -51,16 +53,16 @@ npx shadcn@latest add ogfrench/fpe-design-system/fpe-logo
 npx shadcn@latest add ogfrench/fpe-design-system/fpe-hero
 ```
 
-**The registry metadata and item sources are on `main`, but cross-framework installation has not been independently proven.** For reproducible deployments, pin the registry item to a release tag or full commit SHA. FPE does not replace shadcn's Button, Dialog, Input, or other established primitives. Use shadcn components as-is and let semantic CSS tokens theme them.
+For reproducible deployments, pin the registry item to a release tag or full commit SHA. FPE does not replace shadcn's Button, Dialog, Input, or other established primitives. Use shadcn components as-is and let semantic CSS tokens theme them.
 
-**Framework target:** Next.js App Router and Vite + React using either Base UI or Radix shadcn components. The reference HTML is framework-free. These targets require consumer-level smoke tests before claiming full compatibility.
+**Framework target:** Next.js App Router and Vite + React using either Base UI or Radix shadcn components. The tested versions and their limits are in [compatibility](docs/compatibility.md). The theme does not load IBM Plex, so add the fonts in your app.
 
 ## Project structure
 
 ```text
 assets/brand/           SVG identity marks, separate brand rights
 css/                    Generated shadcn theme, reusable motion CSS
-site/                   Responsive static documentation source
+site/                   React reference site and its shadcn/ui components
 tokens/                 Mode-aware structured design tokens
 registry/               Optional React brand components
 registry.json           shadcn public GitHub registry root

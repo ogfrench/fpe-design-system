@@ -7,6 +7,8 @@ const dist = new URL('../dist/', import.meta.url);
 const publicFiles = [
   'index.html',
   'offline.html',
+  'app.js',
+  'styles.css',
   'implementations/ai-first-design-guide/index.html',
   'css/fpe-theme.css',
   'css/fpe-motion.css',

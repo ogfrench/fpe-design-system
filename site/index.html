@@ -1,183 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" class="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#000000" />
-  <meta name="fpe-version" content="2026.12.3" />
+  <meta name="fpe-version" content="2026.12.4" />
   <meta name="description" content="FPE is a personal design system with brand assets, design tokens, a shadcn/ui theme and working HTML examples." />
   <title>FPE | Design System</title>
-  <link rel="icon" href="assets/brand/fpe-mark-gradient.svg" type="image/svg+xml" />
+  <link vite-ignore rel="icon" href="assets/brand/fpe-mark-gradient.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/fpe-theme.css" />
-  <link rel="stylesheet" href="css/fpe-motion.css" />
-  <link rel="stylesheet" href="styles.css" />
-  <script type="module" src="app.js"></script>
+  <link vite-ignore href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="site-shell">
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="FPE Design System, home">
-        <img class="brand-mark" src="assets/brand/fpe-mark-white.svg" alt="" width="31" height="26" />
-        <span>FPE</span>
-      </a>
-      <span class="brand-context">Design system</span>
-      <nav class="main-nav" aria-label="Main navigation" id="main-nav">
-        <a href="#foundations">Identity</a>
-        <a href="#materials">Materials</a>
-        <a href="#components">Components</a>
-        <a href="#motion">Motion</a>
-        <a href="#implementations">Examples</a>
-        <a href="#install">Get started</a>
-      </nav>
-      <div class="header-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme"><svg class="control-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5Z" fill="currentColor" /></svg><span id="theme-label">Light</span></button>
-        <a class="github-link" href="https://github.com/ogfrench/fpe-design-system" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false"><svg class="control-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 3.5h14M1 8h14M1 12.5h14" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></button>
-      </div>
-    </header>
-
-    <main id="main" tabindex="-1">
-      <section class="hero section-wrap" id="top" tabindex="-1" aria-labelledby="hero-title">
-        <div class="editorial-hero">
-          <div class="hero-story fpe-enter">
-            <h1 id="hero-title">FPE design system</h1>
-            <p class="hero-lead">I built FPE for my own websites and prototypes. This site brings together the visual identity, design tokens, shadcn/ui theme and examples of how I use them.</p>
-            <div class="hero-actions">
-              <a class="button-primary" href="#materials">Explore materials</a>
-              <a class="button-outline" href="#install">Get started</a>
-            </div>
-          </div>
-          <figure class="hero-art">
-            <img src="assets/materials/obsidian.webp" alt="A sculptural black form with polished, reflective surfaces" width="1086" height="1448" fetchpriority="high" decoding="async" />
-            <figcaption><span>Obsidian</span><span>Fluid Materialism</span></figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section id="foundations" tabindex="-1" class="content-section section-wrap" aria-labelledby="foundations-title">
-        <div class="section-heading"><h2 id="foundations-title">Visual identity</h2><p>The FPE monogram is available in three versions. Download the SVG files for the original geometry.</p></div>
-        <div class="logo-gallery">
-          <article class="logo-tile logo-tile-primary"><img src="assets/brand/fpe-mark-gradient.svg" alt="Signature FPE monogram in a fuchsia-to-violet gradient" width="117" height="100" /><span>Signature gradient</span><a class="logo-download" href="assets/brand/fpe-mark-gradient.svg" download="fpe-mark-gradient.svg" aria-label="Download Signature gradient SVG">SVG ↓</a></article>
-          <article class="logo-tile logo-tile-black"><img src="assets/brand/fpe-mark-white.svg" alt="White FPE monogram on black" width="117" height="100" /><span>White on black</span><a class="logo-download" href="assets/brand/fpe-mark-white.svg" download="fpe-mark-white.svg" aria-label="Download White on black SVG">SVG ↓</a></article>
-          <article class="logo-tile logo-tile-white"><img src="assets/brand/fpe-mark-black.svg" alt="Black FPE monogram on white" width="117" height="100" /><span>Black on white</span><a class="logo-download" href="assets/brand/fpe-mark-black.svg" download="fpe-mark-black.svg" aria-label="Download Black on white SVG">SVG ↓</a></article>
-        </div>
-        <div class="foundation-grid">
-          <div class="foundation-panel colors-panel"><h3>Color</h3><p>Black and white form the base palette. Fuchsia and violet are reserved for brand gradients.</p>
-            <div class="swatch-grid">
-              <div class="swatch"><span class="swatch-bright"></span><strong>Signature</strong><small>#FF8FD3</small><small>#F23D9F</small><small>#C34BE5</small></div>
-              <div class="swatch"><span class="swatch-gradient"></span><strong>Depth</strong><small>#C32083</small><small>#941F61</small><small>#2B0D42</small></div>
-              <div class="swatch"><span class="swatch-black"></span><strong>Black</strong><small>#000000</small></div>
-              <div class="swatch"><span class="swatch-white"></span><strong>White</strong><small>#FFFFFF</small></div>
-            </div>
-            <h4 id="roles-title">Semantic roles</h4>
-            <p>Interfaces use these shadcn/ui variables. Switch the theme to see each role change.</p>
-            <ul class="role-grid" aria-labelledby="roles-title">
-              <li><span class="role-chip role-background"></span><code>--background</code></li>
-              <li><span class="role-chip role-foreground"></span><code>--foreground</code></li>
-              <li><span class="role-chip role-card"></span><code>--card</code></li>
-              <li><span class="role-chip role-muted"></span><code>--muted</code></li>
-              <li><span class="role-chip role-muted-foreground"></span><code>--muted-foreground</code></li>
-              <li><span class="role-chip role-border"></span><code>--border</code></li>
-              <li><span class="role-chip role-accent"></span><code>--accent</code></li>
-              <li><span class="role-chip role-destructive"></span><code>--destructive</code></li>
-            </ul>
-          </div>
-          <div class="foundation-panel type-panel"><h3>Typography</h3><p>IBM Plex Sans for headings and body text; IBM Plex Mono for code, labels and numbers. Display and heading sizes are maximums and scale down on smaller screens.</p>
-            <dl class="type-scale">
-            <div class="type-row"><dt>Display</dt><dd class="type-sample type-sample-display">Obsidian</dd><dd class="type-spec">100px / 600 / 1.13</dd></div>
-            <div class="type-row"><dt>Heading</dt><dd class="type-sample type-sample-heading">Prismatic titanium</dd><dd class="type-spec">68px / 600 / 1.17</dd></div>
-            <div class="type-row"><dt>Subheading</dt><dd class="type-sample type-sample-subheading">Polished silver with liquid reflections</dd><dd class="type-spec">22px / 600 / 1.34</dd></div>
-            <div class="type-row"><dt>Body</dt><dd class="type-sample type-sample-body">Black and white form the base palette.</dd><dd class="type-spec">16px / 400 / 1.6</dd></div>
-            <div class="type-row"><dt>Label, Plex Mono</dt><dd class="type-sample type-sample-mono">160 ms · standard</dd><dd class="type-spec">12px / 500</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <section id="materials" tabindex="-1" class="content-section section-wrap" aria-labelledby="materials-title">
-        <div class="section-heading"><h2 id="materials-title">Material studies</h2><p>Six studies of reflective and translucent materials, with a matching FPE monogram for each. Select a material to see the artwork and download its transparent PNG.</p></div>
-        <div class="material-explorer">
-          <div class="material-main">
-            <div class="material-stage"><img id="material-image" src="assets/materials/mercury-artwork.webp" alt="Mercury material artwork" loading="lazy" decoding="async" /></div>
-            <div class="material-caption">
-              <div aria-live="polite"><h3 id="material-name">Mercury</h3><p id="material-description">Polished silver with liquid reflections.</p></div>
-              <a id="material-download" class="text-link" aria-label="Download monogram: Mercury (PNG)" href="assets/materials/fpe-mercury.png" download="fpe-mercury.png">Download monogram <span aria-hidden="true">↓</span></a>
-            </div>
-          </div>
-          <div class="material-options" role="group" aria-label="Choose a material study">
-          <button type="button" class="material-option" aria-pressed="true" aria-controls="material-image material-name material-description" data-art="assets/materials/mercury-artwork.webp" data-name="Mercury" data-description="Polished silver with liquid reflections." data-mark="assets/materials/fpe-mercury.png" data-filename="fpe-mercury.png"><img src="assets/materials/mercury-thumbnail.webp" alt="" loading="lazy" decoding="async" /><span>Mercury</span><span class="material-indicator" aria-hidden="true">✓</span></button>
-          <button type="button" class="material-option" aria-pressed="false" aria-controls="material-image material-name material-description" data-art="assets/materials/hero.webp" data-name="Prismatic titanium" data-description="Folded titanium with iridescent reflections." data-mark="assets/materials/fpe-titanium.png" data-filename="fpe-titanium.png"><img src="assets/materials/prismatic-titanium-thumbnail.webp" alt="" loading="lazy" decoding="async" /><span>Prismatic titanium</span><span class="material-indicator" aria-hidden="true">✓</span></button>
-          <button type="button" class="material-option" aria-pressed="false" aria-controls="material-image material-name material-description" data-art="assets/materials/chromatic-flux.webp" data-name="Chromatic flux" data-description="Saturated color across curved surfaces." data-mark="assets/materials/fpe-flux.png" data-filename="fpe-flux.png"><img src="assets/materials/chromatic-flux-thumbnail.webp" alt="" loading="lazy" decoding="async" /><span>Chromatic flux</span><span class="material-indicator" aria-hidden="true">✓</span></button>
-          <button type="button" class="material-option" aria-pressed="false" aria-controls="material-image material-name material-description" data-art="assets/materials/obsidian.webp" data-name="Obsidian" data-description="Polished black surfaces with sharp highlights." data-mark="assets/materials/fpe-obsidian.png" data-filename="fpe-obsidian.png"><img src="assets/materials/obsidian-thumbnail.webp" alt="" loading="lazy" decoding="async" /><span>Obsidian</span><span class="material-indicator" aria-hidden="true">✓</span></button>
-          <button type="button" class="material-option" aria-pressed="false" aria-controls="material-image material-name material-description" data-art="assets/materials/diffraction.webp" data-name="Diffraction" data-description="Spectral reflections on textured foil." data-mark="assets/materials/fpe-foil.png" data-filename="fpe-foil.png"><img src="assets/materials/diffraction-thumbnail.webp" alt="" loading="lazy" decoding="async" /><span>Diffraction</span><span class="material-indicator" aria-hidden="true">✓</span></button>
-          <button type="button" class="material-option" aria-pressed="false" aria-controls="material-image material-name material-description" data-art="assets/materials/liquid-optics.webp" data-name="Liquid optics" data-description="Transparent forms that refract light." data-mark="assets/materials/fpe-optics.png" data-filename="fpe-optics.png"><img src="assets/materials/liquid-optics-thumbnail.webp" alt="" loading="lazy" decoding="async" /><span>Liquid optics</span><span class="material-indicator" aria-hidden="true">✓</span></button>
-          </div>
-        </div>
-        <p class="material-note"><a href="https://github.com/ogfrench/fpe-design-system/tree/a3d779f8548e4fe1ca493d1eae55d3e6486a75ef/assets/materials">Browse the original artwork ↗</a></p>
-      </section>
-
-      <section id="components" tabindex="-1" class="content-section section-wrap" aria-labelledby="components-title">
-        <div class="section-heading"><h2 id="components-title">Components</h2><p>These HTML examples demonstrate the FPE theme. In React, use the theme with the existing shadcn/ui components.</p></div>
-        <div class="component-grid">
-          <article class="specimen specimen-controls"><h3>Actions</h3><div class="demo-buttons"><button type="button" class="button-primary sample-button" id="demo-action">Primary action</button><button type="button" class="button-outline sample-button" id="demo-secondary">Secondary</button><button type="button" class="button-ghost sample-button" id="demo-text">Text action</button></div><p class="specimen-caption" id="demo-feedback" role="status" aria-live="polite">Select an action to see its feedback.</p></article>
-          <article class="specimen specimen-forms"><h3>Inputs</h3><label for="sample-email" class="field-label">Email address</label><div class="input-row"><input id="sample-email" type="email" placeholder="name@example.com" autocomplete="off"/></div><label class="checkbox-row"><input type="checkbox" checked /> <span>Receive product updates</span></label></article>
-          <article class="specimen specimen-states"><h3>States</h3><ul class="badge-row" aria-label="Status examples"><li class="pill pill-neutral"><svg class="status-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M3 8h10" /></svg>Draft</li><li class="pill pill-neutral"><svg class="status-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M8 1.75a6.25 6.25 0 1 1 0 12.5a6.25 6.25 0 0 1 0-12.5ZM5.2 8.2l2 2l3.8-4.2" /></svg>Published</li><li class="pill pill-neutral"><svg class="status-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M8 2L14.5 13.5H1.5ZM8 6.5v3.2M8 11v1.1" /></svg>Needs review</li><li class="pill pill-strong"><svg class="status-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M8 1.75a6.25 6.25 0 1 1 0 12.5a6.25 6.25 0 0 1 0-12.5ZM5.75 5.75l4.5 4.5M10.25 5.75l-4.5 4.5" /></svg>Failed</li></ul><p class="specimen-caption">Each status has its own icon and word, so it reads without color. Failed is inverted to stand out.</p></article>
-        </div>
-        <details class="component-detail"><summary>Try an interface example</summary>
-        <div class="hero-preview" aria-label="FPE brand and component preview">
-          <div class="preview-brand">
-            <img src="assets/brand/fpe-mark-white.svg" width="293" height="250" alt="FPE geometric monogram in white" />
-
-          </div>
-          <div class="preview-interface">
-            <div class="preview-toolbar"><strong>Component preview</strong><span>Theme: FPE</span></div>
-            <div class="preview-body">
-              <p class="preview-heading">Create a project</p>
-              <p class="preview-description">Enter an email address and try the project action.</p>
-              <div class="preview-buttons"><button type="button" class="button-primary" id="preview-action">Create project</button><a class="button-outline" href="#components">View components</a></div>
-              <div class="preview-control"><label for="preview-email">Email address</label><input type="email" id="preview-email" placeholder="you@company.com" /></div>
-              <p class="preview-response" id="preview-response" role="status" aria-live="polite">This is a demo. No data is submitted.</p>
-            </div>
-          </div>
-        </div>
-        </details>
-      </section>
-
-      <section id="motion" tabindex="-1" class="content-section section-wrap" aria-labelledby="motion-title">
-        <div class="section-heading"><h2 id="motion-title">Motion</h2><p>The motion tokens define timings and easing for controls, transitions and longer brand animations.</p></div>
-        <button type="button" id="play-motion" class="button-outline motion-play" aria-controls="motion-examples">Play motion examples</button>
-        <div class="motion-grid" id="motion-examples">
-          <div class="motion-demo"><div class="motion-demo-stage"><div class="motion-object motion-one"></div></div><strong>Interaction</strong><span>160 ms · standard</span></div>
-          <div class="motion-demo"><div class="motion-demo-stage"><div class="motion-object motion-two"></div></div><strong>Transition</strong><span>380 ms · emphasized</span></div>
-          <div class="motion-demo"><div class="motion-demo-stage"><div class="motion-object motion-three"></div></div><strong>Brand expression</strong><span>720 ms · emphasized</span></div>
-        </div>
-        <p class="motion-note">Animations play on request and respect reduced-motion settings.</p>
-        <figure class="motion-feature"><video controls preload="none" playsinline poster="assets/materials/shader-poster.webp" aria-label="FPE material motion study"><source src="assets/materials/fpe-motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Motion study</h3><p>A silent study of light and reflections moving across a material surface.</p><a class="text-link" href="assets/materials/fpe-motion-study.mp4" download="fpe-motion-study.mp4">Download MP4 ↓</a></figcaption></figure>
-      </section>
-
-      <section id="implementations" tabindex="-1" class="content-section section-wrap" aria-labelledby="implementations-title">
-        <div class="section-heading"><h2 id="implementations-title">Examples</h2></div>
-        <article class="implementation-feature">
-          <div class="example-visual" aria-hidden="true"><div class="example-header"><img src="assets/brand/fpe-mark-white.svg" alt="" width="28" height="24" /><span>FPE / Design guide</span></div><div class="example-heading">Applying in an <span class="nowrap">AI-first</span> design world</div><svg viewBox="0 0 640 160" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="example-path" gradientUnits="userSpaceOnUse" x1="22" y1="80" x2="618" y2="80"><stop stop-color="#FF8FD3"/><stop offset=".46" stop-color="#F23D9F"/><stop offset="1" stop-color="#C34BE5"/></linearGradient></defs><g stroke="#73737D" stroke-width="1.5"><path d="M22 80C170 80 165 24 300 24S478 12 618 12"/><path d="M22 80C170 80 165 136 300 136S478 148 618 148"/></g><path d="M22 80H618" stroke="url(#example-path)" stroke-width="3"/><g fill="#F6F6F8"><circle cx="22" cy="80" r="5"/><circle cx="300" cy="80" r="5"/><circle cx="618" cy="80" r="7"/></g></svg></div>
-          <div class="example-copy"><h3>Applying in an <span class="nowrap">AI-first</span> design world</h3><p>A guide to applying for strategic design roles, with a fictional music-streaming case, interview exercises and practical AI prompts. Available as a standalone HTML file.</p><a class="button-primary" href="implementations/ai-first-design-guide/index.html" download="Applying-in-an-AI-first-Design-World.html">Download example <span aria-hidden="true">↓</span></a><p class="example-note">Open the downloaded HTML in a browser. Images and hosted fonts require an internet connection.</p><a class="text-link" href="https://github.com/ogfrench/fpe-design-system/tree/main/implementations/ai-first-design-guide">View source ↗</a></div>
-        </article>
-      </section>
-
-      <section id="install" tabindex="-1" class="content-section section-wrap" aria-labelledby="install-title">
-        <div class="section-heading"><h2 id="install-title">Installation</h2><p>Add the theme to a shadcn/ui project. The hero block is optional.</p></div>
-        <div class="install-grid">
-          <article class="terminal"><div class="terminal-header"><strong>FPE theme</strong><button type="button" data-copy-target="install-theme" aria-label="Copy FPE theme command">Copy</button></div><pre><code id="install-theme">npx shadcn@latest add ogfrench/fpe-design-system/fpe-theme</code></pre><p>Inspect the registry item and review its changes before installing.</p></article>
-          <article class="terminal"><div class="terminal-header"><strong>FPE hero</strong><button type="button" data-copy-target="install-hero" aria-label="Copy FPE hero command">Copy</button></div><pre><code id="install-hero">npx shadcn@latest add ogfrench/fpe-design-system/fpe-hero</code></pre><p>A React hero component using the FPE theme.</p></article>
-        </div>
-        <div class="adoption-links"><a href="https://github.com/ogfrench/fpe-design-system/releases/latest"><strong>Claude and ChatGPT</strong><span>Download versioned plugin packages and checksums ↗</span></a><a href="https://github.com/ogfrench/fpe-design-system#licensing"><strong>Licensing</strong><span>Code, documentation and brand rights ↗</span></a><a href="https://github.com/ogfrench/fpe-design-system"><strong>Source</strong><span>Code, design tokens and documentation ↗</span></a></div>
-      </section>
-    </main>
-    <footer class="site-footer section-wrap"><span class="design-credit">Designed by François<svg class="design-credit-mark" viewBox="0 0 293 250" fill="none" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0H293V148H168V205H293V250H124V148H46V102H124V45H0Z M168 45H249V102H168Z" /></svg></span></footer>
-  </div>
-  <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+  <div id="root"><!--app--></div>
+  <script type="module" src="./main.tsx"></script>
 </body>
 </html>

@@ -34,6 +34,8 @@ jobs:
       - name: Read release version
         id: version
         run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Install pinned dependencies and typecheck
+        run: npm ci && npm run typecheck
       - name: Generate site and registry
         run: npm run build
       - name: Run release candidate tests

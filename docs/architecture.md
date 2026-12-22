@@ -7,7 +7,8 @@
 - Motion: token values + composable CSS classes and keyframes in `css/fpe-motion.css`.
 - Branding: three original compound-path SVGs plus an optional fuchsia-to-violet gradient SVG in `assets/brand`, with independent rights.
 - Registry: `registry.json` at repository root, optional UI items in `registry/`, resolved static JSON under `/r` during site builds.
-- Reference UI: independent HTML/CSS/JS at `site/`, without a component runtime or application server.
+- Reference UI: React and TypeScript at `site/`, built by Vite with shadcn/ui components on Base UI, prerendered to static HTML with no application server. It imports `registry/fpe-logo.tsx` directly. The offline file inlines the same build output.
+- Content Security Policy: no inline style attributes in the built HTML and no runtime `<style>` injection, so `style-src` needs no `unsafe-inline`.
 - Agent workflows: Claude and ChatGPT consume the same source files, but neither is required to use the theme.
 
 ## What FPE must not do

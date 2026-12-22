@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "../css/fpe-theme.css";
+@import "../css/fpe-motion.css";
+@import "./styles.css";
+@source "../registry";
+@custom-variant dark (&:is(.dark *));
+@layer base { h3, h4 { font-weight: 700; } }
