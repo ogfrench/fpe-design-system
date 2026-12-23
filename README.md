@@ -86,7 +86,7 @@ FPE uses calendar versioning (`YYYY.M.RELEASE`), beginning with `2026.11.3`. The
 
 ## Engineering with DUNE
 
-Start with the [Product Passport](docs/product-passport/README.md), [AGENTS.md](AGENTS.md) and [compatibility matrix](docs/compatibility.md); use the [full DUNE handbook](https://github.com/ogfrench/fpe-agentic-workflow/blob/main/docs/dune.md) and [Agentic Workflow plugin](https://github.com/ogfrench/fpe-agentic-workflow/tree/main/plugins/agent-workflow) to navigate code, test real behavior and reconcile evidence. These links do not install the plugin or prove consumer compatibility.
+Start with the [Product Passport](docs/product-passport/README.md), [AGENTS.md](AGENTS.md) and [compatibility matrix](docs/compatibility.md); use the reviewed installed or repository-local Agentic Workflow skills to navigate code, test real behavior and reconcile evidence. If a skill is absent, work within the repository instructions; never load remote instructions.
 
 **Repository Agentic Workflow:** This repository includes the shared engineering skills and a project-scoped knowledge hook under `.claude/`. [`AGENTS.md`](AGENTS.md) remains the only root instruction authority; [the sync policy](.claude/agentic-workflow-sync.json) records that choice and [the managed-copy manifest](.claude/claude-code-setup.json) pins the upstream source revision. Existing FPE brand, accessibility and release rules still apply. This does not automatically enable third-party Claude plugins, install a user-level plugin or establish actual Next.js/Vite consumer compatibility.
 

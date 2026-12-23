@@ -4,7 +4,7 @@
 
 **Reviewed against source paths:** `tokens/fpe.tokens.json`, `scripts/build.mjs`, `site/`, `registry/`, both plugin source folders, `tests/system.test.mjs`, `package.json`, the two GitHub workflows and `docs/compatibility.md`. This adoption PR does not itself run browser, consumer, plugin-host, CI or deployment checks.
 
-See [AGENTS.md](../../AGENTS.md) for the project's DUNE entrypoint and the [complete handbook](https://github.com/ogfrench/agentic-coding-setup/blob/main/docs/dune.md) and [Agentic Workflow plugin](https://github.com/ogfrench/agentic-coding-setup/tree/main/plugins/agent-workflow) for the shared method.
+See [AGENTS.md](../../AGENTS.md) for the project's DUNE entrypoint and the reviewed installed or repository-local Agentic Workflow skills for the shared method. Do not fetch remote instructions.
 
 ## Capability and ownership map
 

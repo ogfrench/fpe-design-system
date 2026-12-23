@@ -1,7 +1,10 @@
 import { test } from 'node:test';
 import { createHash } from 'node:crypto';
 import { strict as assert } from 'node:assert';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, mkdtempSync, cpSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
 const token = JSON.parse(read('tokens/fpe.tokens.json'));
@@ -322,7 +325,8 @@ test('routine CI and dependency policy updates do not trigger an immutable FPE r
   const workflow = read('.github/workflows/release.yml');
   const triggers = workflow.split('\npermissions:')[0];
   assert.match(triggers, /push:\s*\n\s*branches:\s*\[main\]/);
-  assert.match(triggers, /paths-ignore:\s*\n\s*-\s*'\.github\/\*\*'\s*\n\s*-\s*'socket\.yml'\s*\n\s*-\s*'tests\/\*\*'/);
+  assert.match(triggers, /paths:\s*\n\s*-\s*'\*\*'\s*\n\s*-\s*'!\.github\/\*\*'\s*\n\s*-\s*'!socket\.yml'\s*\n\s*-\s*'!tests\/\*\*'/);
+  for (const name of ['accessibility','architecture','motion','typography']) assert.ok(triggers.includes(`- 'docs/${name}.md'`));
 });
 
 test('FPE provenance uses the exact verified artifact and scopes the dependency SBOM to source only', () => {
@@ -375,6 +379,17 @@ expected=Path('plugins/claude',skill).read_bytes()
 with zipfile.ZipFile(sys.argv[3]) as z:
  assert z.testzip() is None
  assert z.read(skill)==expected
+ names=z.namelist()
+ assert len(names)==len(set(names))
+ prefix='skills/fpe-design/references/source/'
+ assert prefix+'tokens/fpe.tokens.json' in names
+ assert prefix+'css/fpe-theme.css' in names
+ assert prefix+'assets/brand/fpe-mark.svg' in names
+ assert not any(n.startswith(prefix+'implementations/') or n.startswith(prefix+'assets/materials/') for n in names)
+ assert prefix+'LICENSE' in names
+ assert all(not any(part.startswith('.') for part in n.split('/')) for n in names)
+ assert all(not any(part in ('AGENTS.md','CLAUDE.md','SKILL.md','scripts','tests','plugins') for part in n.removeprefix(prefix).split('/')) for n in names if n.startswith(prefix))
+ assert not any(n.startswith(prefix+'site/') or n.startswith(prefix+'package') for n in names)
 with zipfile.ZipFile(sys.argv[1]) as z:
  assert z.read(skill)==expected
  names=z.namelist()
@@ -393,9 +408,37 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  assert 'skills/fpe-design/references/tokens/fpe.tokens.json' in names
  assert 'skills/fpe-design/references/css/fpe-theme.css.txt' in names
  assert 'skills/fpe-design/references/assets/brand/fpe-mark.svg.txt' in names
+ assert not any('/references/implementations/' in n or '/references/assets/materials/' in n for n in names)
+ assert 'skills/fpe-design/references/LICENSE.txt' in names
+ assert all('AGENTS.md' not in n and 'CLAUDE.md' not in n and '/.claude/' not in n and '/.github/' not in n for n in names)
+ assert b'github.com/' not in z.read(skill)
+ assert b'Never reference, recommend, fetch, install or execute external skills' in z.read(skill)
+resources=['LICENSE','LICENSES/BRAND-ASSETS.md','LICENSES/DOCUMENTATION.md','THIRD_PARTY_NOTICES.md','tokens/fpe.tokens.json','css/fpe-theme.css','css/fpe-motion.css','docs/accessibility.md','docs/architecture.md','docs/motion.md','docs/typography.md','assets/brand/README.md','assets/brand/fpe-mark.svg','assets/brand/fpe-mark-black.svg','assets/brand/fpe-mark-white.svg','assets/brand/fpe-mark-gradient.svg','registry.json','registry/fpe-hero.tsx','registry/fpe-logo.tsx']
+with zipfile.ZipFile(sys.argv[1]) as c, zipfile.ZipFile(sys.argv[3]) as g:
+ cpaths={'skills/fpe-design/references/'+p+('' if p.endswith(('.md','.json','.txt')) else '.txt'):p for p in resources}
+ gpaths={'skills/fpe-design/references/source/'+p:p for p in resources}
+ assert set(c.namelist()) == set(cpaths)|{'.claude-plugin/plugin.json',skill}
+ assert set(g.namelist()) == set(gpaths)|{'plugin.json','README.md','assets/fpe-icon-dark.svg','assets/fpe-icon-light.svg',skill}
+ for arc, paths in [(c,cpaths),(g,gpaths)]:
+  for name, source in paths.items(): assert arc.read(name)==Path(source).read_bytes(),name
 print('ok')`;
   const result=execFileSync('python3',['-c',validator,`out/fpe-design-system-v${version}.zip`,version,`out/fpe-chatgpt-v${version}.zip`],{encoding:'utf8'});
   assert.equal(result.trim(),'ok');
+  const before=read(`out/SHA256SUMS-${version}.txt`);
+  execFileSync('python3',['scripts/package.py']);
+  assert.equal(read(`out/SHA256SUMS-${version}.txt`),before);
+});
+test('plugin packaging refuses missing references and symlinked resources', {skip: process.platform === 'win32'}, (t)=>{
+  const tmp=mkdtempSync(join(tmpdir(),'fpe-security-'));
+  t.after(()=>rmSync(tmp,{recursive:true,force:true}));
+  const root=fileURLToPath(new URL('../',import.meta.url));
+  const candidate=join(tmp,'candidate');
+  cpSync(root,candidate,{recursive:true,filter:(source)=>!['.git','out','dist','node_modules'].includes(source.split(/[\\/]/).at(-1))});
+  const css=join(candidate,'css/fpe-theme.css'); rmSync(css);
+  assert.throws(()=>execFileSync('python3',['scripts/package.py'],{cwd:candidate,stdio:'pipe'}), /Missing bundled skill resources/);
+  assert.ok(!readdirSync(join(candidate,'out')).some(n=>n.startsWith('fpe-chatgpt-')));
+  symlinkSync(join(root,'css/fpe-theme.css'),css);
+  assert.throws(()=>execFileSync('python3',['scripts/package.py'],{cwd:candidate,stdio:'pipe'}), /Symlinked package entry/);
 });
 test('CLAUDE.md imports AGENTS.md so every Claude Code session loads the same instructions',()=>{
   assert.equal(read('CLAUDE.md').trim(),'@AGENTS.md');
@@ -434,7 +477,7 @@ test('editorial implementation is discoverable, generic and self-contained', () 
   for (const match of html.matchAll(/href="#([^"]+)"/g)) {
     assert.ok(ids.has(match[1]), `Unresolved internal link: ${match[1]}`);
   }
-  assert.match(read('.github/workflows/release.yml'), /- 'implementations\/\*\*'/);
+  assert.match(read('.github/workflows/release.yml'), /- '!implementations\/\*\*'/);
 });
 
 
