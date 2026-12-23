@@ -70,11 +70,10 @@ jobs:
           sbom="out/fpe-build-dependencies-v$VERSION.cdx.json"
           # This is the dependency graph represented by package-lock.json, not a
           # claim that these dependencies are present in any distributed ZIP.
-          # Omit only the optional generation UUID and timestamp. The signed
-          # attestation records the actual issuance time; do not invent a BOM date.
+          # Preserve the required CycloneDX serial as a stable UUID of the actual inventory.
           npm sbom --sbom-format=cyclonedx --package-lock-only --include=dev |
-            jq -S --arg hash "$lock_digest" 'del(.serialNumber, .metadata.timestamp) | .metadata.properties += [{"name":"fpe:scope","value":"source build dependency lock; not bundled plugin or runtime inventory"},{"name":"fpe:package-lock-sha256","value":$hash}]' > "$sbom"
-          test "$(jq -r '.bomFormat' "$sbom")" = CycloneDX
+            python3 scripts/normalize-sbom.py "$lock_digest" > "$sbom"
+          jq -e '.bomFormat == "CycloneDX" and (.serialNumber | test("^urn:uuid:[0-9a-f-]{36}$")) and .specVersion' "$sbom" >/dev/null
           cp "docs/RELEASE_NOTES-$VERSION.md" out/release-notes.md
           (cd out && sha256sum "fpe-build-dependencies-v$VERSION.cdx.json" >> "SHA256SUMS-$VERSION.txt" && sha256sum -c "SHA256SUMS-$VERSION.txt")
           echo "manifest_digest=$(sha256sum "out/SHA256SUMS-$VERSION.txt" | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
@@ -152,7 +151,7 @@ jobs:
           done
           sha256sum -c "$manifest"
           [[ "$(unzip -p "${archives[0]}" package-lock.json | sha256sum | cut -d ' ' -f1)" == "$LOCK_DIGEST" ]]
-          jq -e --arg version "$VERSION" --arg digest "$LOCK_DIGEST" '.bomFormat == "CycloneDX" and .metadata.component.version == $version and (.components | type == "array" and length > 0) and any(.metadata.properties[]; .name == "fpe:package-lock-sha256" and .value == $digest) and any(.metadata.properties[]; .name == "fpe:scope" and .value == "source build dependency lock; not bundled plugin or runtime inventory")' "$sbom" >/dev/null
+          jq -e --arg version "$VERSION" --arg digest "$LOCK_DIGEST" '.bomFormat == "CycloneDX" and (.serialNumber | test("^urn:uuid:[0-9a-f-]{36}$")) and .metadata.component.version == $version and (.components | type == "array" and length > 0) and any(.metadata.properties[]; .name == "fpe:package-lock-sha256" and .value == $digest) and any(.metadata.properties[]; .name == "fpe:scope" and .value == "source build dependency lock; not bundled plugin or runtime inventory")' "$sbom" >/dev/null
       - name: Check immutable release version before attesting
         id: due
         env:
