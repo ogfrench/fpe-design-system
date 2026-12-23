@@ -333,7 +333,8 @@ test('FPE provenance uses the exact verified artifact and scopes the dependency 
   const workflow = read('.github/workflows/release.yml');
   const [build, publish] = workflow.split(/^  publish:\s*$/m);
   assert.match(build, /npm sbom --sbom-format=cyclonedx --package-lock-only --include=dev/);
-  assert.match(build, /source build dependency lock; not bundled plugin or runtime inventory/);
+  assert.match(build, /python3 scripts\/normalize-sbom.py/);
+  assert.match(read('scripts/normalize-sbom.py'), /source build dependency lock; not bundled plugin or runtime inventory/);
   assert.doesNotMatch(build, /contents: write|id-token: write|attestations: write/);
   assert.match(publish, /^      id-token: write$/m);
   assert.match(publish, /^      attestations: write$/m);
@@ -357,12 +358,18 @@ test('native npm SBOM inventories actual locked source build dependencies', () =
   assert.equal(sbom.bomFormat, 'CycloneDX');
   assert.equal(sbom.metadata.component.version, pkg.version);
   const second = JSON.parse(execFileSync('npm', ['sbom', '--sbom-format=cyclonedx', '--package-lock-only', '--include=dev'], { encoding: 'utf8' }));
-  const normalize = value => {
-    const { serialNumber, metadata: { timestamp, ...metadata }, ...rest } = value;
-    return { ...rest, metadata };
-  };
-  assert.match(read('.github/workflows/release.yml'), /jq -S --arg hash "\$lock_digest" 'del\(\.serialNumber, \.metadata\.timestamp\) \|/);
-  assert.deepEqual(normalize(sbom), normalize(second), 'The native lock inventory must be deterministic after omitting optional generation metadata');
+  const lockHash = createHash('sha256').update(read('package-lock.json')).digest('hex');
+  const normalize = value => JSON.parse(execFileSync('python3', ['scripts/normalize-sbom.py', lockHash], { input: JSON.stringify(value), encoding: 'utf8' }));
+  const normalized = normalize(sbom);
+  assert.match(read('.github/workflows/release.yml'), /python3 scripts\/normalize-sbom.py "\$lock_digest"/);
+  assert.deepEqual(normalized, normalize(second), 'The native lock inventory must be deterministic after normalizing generation metadata');
+  assert.match(normalized.serialNumber, /^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  assert.equal(normalized.specVersion, sbom.specVersion);
+  assert.ok(normalized.metadata.properties.some(p=>p.name==='fpe:scope' && p.value==='source build dependency lock; not bundled plugin or runtime inventory'));
+  assert.ok(normalized.metadata.properties.some(p=>p.name==='fpe:package-lock-sha256' && p.value===lockHash));
+  assert.deepEqual(normalized.components, sbom.components);
+  assert.equal(normalized.metadata.timestamp, undefined);
+  assert.equal(normalize(normalized).serialNumber, normalized.serialNumber);
   for (const [name, version] of Object.entries(pkg.devDependencies)) {
     const component = sbom.components.find(item => item.version === version && (item.name === name || decodeURIComponent(item.purl ?? '').startsWith('pkg:npm/' + name + '@' + version)));
     assert.ok(component, `Missing locked source build dependency ${name}@${version}`);
