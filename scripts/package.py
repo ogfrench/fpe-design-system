@@ -1,6 +1,6 @@
 """Package the FPE source and standalone Claude/ChatGPT skills plugins."""
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import json
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,7 +25,11 @@ def pack(name, entries):
     dest = OUT / name
     with ZipFile(dest, 'w', ZIP_DEFLATED) as archive:
         for arcname, data in entries:
-            archive.writestr(arcname, data)
+            info = ZipInfo(arcname, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = ZIP_DEFLATED
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, data)
     with ZipFile(dest) as archive:
         bad = archive.testzip()
         assert bad is None, f'Invalid ZIP entry {bad}'
@@ -41,11 +45,7 @@ SKILL_RESOURCES = (
     'assets/brand/README.md', 'assets/brand/fpe-mark.svg',
     'assets/brand/fpe-mark-black.svg', 'assets/brand/fpe-mark-white.svg',
     'assets/brand/fpe-mark-gradient.svg',
-    'assets/materials/README.md', 'assets/materials/manifest.json',
     'registry.json', 'registry/fpe-hero.tsx', 'registry/fpe-logo.tsx',
-    'implementations/README.md',
-    'implementations/ai-first-design-guide/README.md',
-    'implementations/ai-first-design-guide/index.html',
 )
 
 def skill_resources(source):

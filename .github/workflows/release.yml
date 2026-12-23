@@ -4,17 +4,22 @@ on:
   push:
     branches: [main]
     # No product bytes change when only CI/security policy changes.
-    paths-ignore:
-      - '.github/**'
-      - 'socket.yml'
-      - 'tests/**'
-      # Engineering configuration and prose do not change versioned FPE artifacts.
-      - '.claude/**'
-      - 'AGENTS.md'
-      - 'CLAUDE.md'
-      - 'README.md'
-      - 'docs/**'
-      - 'implementations/**'
+    paths:
+      - '**'
+      - '!.github/**'
+      - '!socket.yml'
+      - '!tests/**'
+      - '!.claude/**'
+      - '!AGENTS.md'
+      - '!CLAUDE.md'
+      - '!README.md'
+      - '!docs/**'
+      - '!implementations/**'
+      # These documents are included in both versioned skill packages.
+      - 'docs/accessibility.md'
+      - 'docs/architecture.md'
+      - 'docs/motion.md'
+      - 'docs/typography.md'
 
 permissions:
   contents: read

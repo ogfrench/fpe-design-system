@@ -1,13 +1,4 @@
 {
-  "extraKnownMarketplaces": {
-    "ogfrench": {
-      "source": {
-        "source": "github",
-        "repo": "ogfrench/agentic-coding-setup"
-      },
-      "autoUpdate": false
-    }
-  },
   "hooks": {
     "SessionStart": [
       {
