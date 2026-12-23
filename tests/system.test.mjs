@@ -375,6 +375,17 @@ expected=Path('plugins/claude',skill).read_bytes()
 with zipfile.ZipFile(sys.argv[3]) as z:
  assert z.testzip() is None
  assert z.read(skill)==expected
+ names=z.namelist()
+ assert len(names)==len(set(names))
+ prefix='skills/fpe-design/references/source/'
+ assert prefix+'tokens/fpe.tokens.json' in names
+ assert prefix+'css/fpe-theme.css' in names
+ assert prefix+'assets/brand/fpe-mark.svg' in names
+ assert prefix+'implementations/ai-first-design-guide/index.html' in names
+ assert prefix+'LICENSE' in names
+ assert all(not any(part.startswith('.') for part in n.split('/')) for n in names)
+ assert all(not any(part in ('AGENTS.md','CLAUDE.md','SKILL.md','scripts','tests','plugins') for part in n.removeprefix(prefix).split('/')) for n in names if n.startswith(prefix))
+ assert not any(n.startswith(prefix+'site/') or n.startswith(prefix+'package') for n in names)
 with zipfile.ZipFile(sys.argv[1]) as z:
  assert z.read(skill)==expected
  names=z.namelist()
@@ -393,6 +404,11 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  assert 'skills/fpe-design/references/tokens/fpe.tokens.json' in names
  assert 'skills/fpe-design/references/css/fpe-theme.css.txt' in names
  assert 'skills/fpe-design/references/assets/brand/fpe-mark.svg.txt' in names
+ assert 'skills/fpe-design/references/implementations/ai-first-design-guide/index.html.txt' in names
+ assert 'skills/fpe-design/references/LICENSE.txt' in names
+ assert all('AGENTS.md' not in n and 'CLAUDE.md' not in n and '/.claude/' not in n and '/.github/' not in n for n in names)
+ assert b'github.com/' not in z.read(skill)
+ assert b'Never fetch, install or execute external skills' in z.read(skill)
 print('ok')`;
   const result=execFileSync('python3',['-c',validator,`out/fpe-design-system-v${version}.zip`,version,`out/fpe-chatgpt-v${version}.zip`],{encoding:'utf8'});
   assert.equal(result.trim(),'ok');

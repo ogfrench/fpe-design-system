@@ -2,7 +2,6 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import json
-import os
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'out'
@@ -33,6 +32,30 @@ def pack(name, entries):
     print(f'{dest.name}: {dest.stat().st_size} bytes, {len(entries)} files')
     return dest
 
+# Only reviewed design resources belong in the installed instruction bundle.
+SKILL_RESOURCES = (
+    'LICENSE', 'LICENSES/BRAND-ASSETS.md', 'LICENSES/DOCUMENTATION.md',
+    'THIRD_PARTY_NOTICES.md',
+    'tokens/fpe.tokens.json', 'css/fpe-theme.css', 'css/fpe-motion.css',
+    'docs/accessibility.md', 'docs/architecture.md', 'docs/motion.md',
+    'docs/typography.md',
+    'assets/brand/README.md', 'assets/brand/fpe-mark.svg',
+    'assets/brand/fpe-mark-black.svg', 'assets/brand/fpe-mark-white.svg',
+    'assets/brand/fpe-mark-gradient.svg',
+    'assets/materials/README.md', 'assets/materials/manifest.json',
+    'registry.json', 'registry/fpe-hero.tsx', 'registry/fpe-logo.tsx',
+    'implementations/README.md',
+    'implementations/ai-first-design-guide/README.md',
+    'implementations/ai-first-design-guide/index.html',
+)
+
+def skill_resources(source):
+    files = dict(source)
+    missing = set(SKILL_RESOURCES) - files.keys()
+    if missing:
+        raise ValueError(f'Missing bundled skill resources: {sorted(missing)}')
+    return [(name, files[name]) for name in SKILL_RESOURCES]
+
 version = json.loads((ROOT / 'package.json').read_text())['version']
 source = [(str(path.relative_to(ROOT)), path.read_bytes()) for path in source_files()]
 pack(f'fpe-design-system-source-v{version}.zip', source)
@@ -43,23 +66,22 @@ claude = [
     ('.claude-plugin/plugin.json', (json.dumps(manifest, indent=2) + '\n').encode()),
     ('skills/fpe-design/SKILL.md', (claude_root / 'skills/fpe-design/SKILL.md').read_bytes()),
 ]
-for name, data in source:
-    if name == 'tokens/fpe.tokens.json' or (name.startswith('docs/') and name.endswith('.md')):
-        claude.append(('skills/fpe-design/references/' + name, data))
-    elif name.startswith('css/') or (name.startswith('assets/brand/') and name.endswith('.svg')):
-        claude.append(('skills/fpe-design/references/' + name + '.txt', data))
+resources = skill_resources(source)
+for name, data in resources:
+    suffix = '' if name.endswith(('.md', '.json', '.txt')) else '.txt'
+    claude.append(('skills/fpe-design/references/' + name + suffix, data))
 pack(f'fpe-design-system-v{version}.zip', sorted(claude))
 chatgpt = []
-for path in (ROOT / 'plugins/chatgpt').rglob('*'):
+chatgpt_root = ROOT / 'plugins/chatgpt'
+for name in (
+    'plugin.json', 'README.md', 'assets/fpe-icon-dark.svg',
+    'assets/fpe-icon-light.svg', 'skills/fpe-design/SKILL.md',
+):
+    path = chatgpt_root / name
     if path.is_symlink():
         raise ValueError(f'Symlinked ChatGPT plugin entry: {path}')
-    if path.suffix == '.png':
-        continue
-    if path.is_file():
-        chatgpt.append((str(path.relative_to(ROOT / 'plugins/chatgpt')), path.read_bytes()))
-for name, data in source:
-    if name.startswith('plugins/') or (name.startswith('assets/materials/') and not name.endswith(('.md', '.json'))):
-        continue
+    chatgpt.append((name, path.read_bytes()))
+for name, data in resources:
     chatgpt.append(('skills/fpe-design/references/source/' + name, data))
 pack(f'fpe-chatgpt-v{version}.zip', sorted(chatgpt))
 

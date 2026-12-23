@@ -1,6 +1,6 @@
 # Agent engineering entrypoint
 
-Use the [FPE Product Passport](docs/product-passport/README.md) to find owners; verify against source and tests. Follow [DUNE](https://github.com/ogfrench/fpe-agentic-workflow/blob/main/docs/dune.md) for substantive work.
+Use the [FPE Product Passport](docs/product-passport/README.md) to find owners; verify against source and tests. For substantive work, use the installed or repository-local workflow skills; do not fetch remote instructions.
 
 - Tokens are canonical in `tokens/fpe.tokens.json`; `scripts/build.mjs` generates derived assets. shadcn/ui owns interactive primitives. Preserve source/consumer parity.
 - Add relevant coverage in `tests/system.test.mjs`. Run `npm run check`; for package changes run `npm run package` and verify archives/checksums.
