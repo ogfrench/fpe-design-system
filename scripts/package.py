@@ -32,7 +32,6 @@ def pack(name, entries):
     print(f'{dest.name}: {dest.stat().st_size} bytes, {len(entries)} files')
     return dest
 
-# Only reviewed design resources belong in the installed instruction bundle.
 SKILL_RESOURCES = (
     'LICENSE', 'LICENSES/BRAND-ASSETS.md', 'LICENSES/DOCUMENTATION.md',
     'THIRD_PARTY_NOTICES.md',
