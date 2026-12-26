@@ -557,6 +557,8 @@ test('material research is recovered exactly and the hosted and offline examples
   assert.equal(options.filter((tag) => tag.includes('aria-pressed="true"')).length, 1);
   assert.match(page, /id="material-download"/);
   assert.match(page, /<video controls="" preload="none"/);
+  assert.match(page, /assets\/materials\/monochrome\/motion-study\.mp4/);
+  assert.doesNotMatch(page, /fpe-motion-study\.mp4"[^>]*type="video|shader-poster/);
   assert.doesNotMatch(offline, /(?:src|href|data-art|data-mark|poster)="assets\/materials\//);
   assert.match(offline, /data:video\/mp4;base64,/);
   assert.match(offline, /data:text\/html;base64,/);

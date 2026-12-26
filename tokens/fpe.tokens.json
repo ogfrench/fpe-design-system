@@ -1,7 +1,7 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
   "$description": "FPE Hypermodern Expressive design foundations. Atmospheric monochrome by default; gradient tokens are an optional expression. Source of truth for CSS, registry and HTML.",
-  "#version": "2026.12.5",
+  "#version": "2026.12.6",
   "color": {
     "pink": {
       "$type": "color",
