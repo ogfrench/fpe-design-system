@@ -1,8 +1,8 @@
 {
   "name": "fpe-design-system",
   "private": true,
-  "version": "2026.12.5",
-  "description": "FPE Hypermodern Expressive design system: shadcn theme, motion, docs and AI skills",
+  "version": "2026.12.6",
+  "description": "FPE Hypermodern Expressive design system: contextual art direction, shadcn theme, motion, docs and AI skills",
   "type": "module",
   "scripts": {
     "dev": "vite",

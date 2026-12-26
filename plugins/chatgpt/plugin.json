@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fpe-design-system",
-  "version": "2026.12.5",
-  "description": "FPE Hypermodern Expressive brand and shadcn-compatible design workflow, for web, presentation and HTML outputs.",
+  "version": "2026.12.6",
+  "description": "FPE contextual art direction and shadcn-compatible design workflow, atmospheric monochrome by default, for web, presentation and HTML outputs.",
   "author": {
     "name": "FPE"
   },
@@ -13,7 +13,7 @@
       "interface": {
         "displayName": "FPE Design System",
         "shortDescription": "Design with FPE identity",
-        "longDescription": "Build FPE-branded shadcn/React apps, responsive HTML, motion systems and presentations using shared design tokens and reusable standards.",
+        "longDescription": "Design shadcn/React apps, responsive HTML, motion and presentations with art direction chosen for the context, using FPE tokens, typography and reusable standards. FPE defaults to atmospheric monochrome.",
         "developerName": "FPE",
         "category": "Productivity",
         "capabilities": [],
@@ -25,9 +25,9 @@
         "logo": "./assets/fpe-icon-light.svg",
         "logoDark": "./assets/fpe-icon-dark.svg",
         "composerIcon": "./assets/fpe-icon-light.svg",
-        "brandColor": "#F23D9F",
+        "brandColor": "#101012",
         "composerIconDark": "./assets/fpe-icon-dark.svg",
-        "brandColorDark": "#F23D9F"
+        "brandColorDark": "#C9CBD1"
       }
     }
   }

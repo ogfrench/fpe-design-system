@@ -1,7 +1,7 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
-  "$description": "FPE Hypermodern Expressive design foundations. Source of truth for CSS, registry and HTML.",
-  "#version": "2026.12.5",
+  "$description": "FPE Hypermodern Expressive design foundations. Atmospheric monochrome by default; gradient tokens are an optional expression. Source of truth for CSS, registry and HTML.",
+  "#version": "2026.12.6",
   "color": {
     "pink": {
       "$type": "color",
@@ -45,7 +45,7 @@
     },
     "stroke-dark": {
       "$type": "color",
-      "$value": "#292929"
+      "$value": "#303035"
     },
     "muted": {
       "$type": "color",
@@ -54,6 +54,18 @@
     "muted-dark": {
       "$type": "color",
       "$value": "#BDBDBD"
+    },
+    "charcoal": {
+      "$type": "color",
+      "$value": "#101012"
+    },
+    "silver": {
+      "$type": "color",
+      "$value": "#C9CBD1"
+    },
+    "mist": {
+      "$type": "color",
+      "$value": "#EEEFF1"
     },
     "danger": {
       "$type": "color",
@@ -73,11 +85,11 @@
     },
     "void": {
       "$type": "color",
-      "$value": "#080808"
+      "$value": "#18181B"
     },
     "hover": {
       "$type": "color",
-      "$value": "#171717"
+      "$value": "#232327"
     },
     "pink-highlight": {
       "$type": "color",
@@ -156,7 +168,7 @@
       },
       "accent": {
         "$type": "color",
-        "$value": "{color.pink-soft}"
+        "$value": "{color.mist}"
       },
       "accent-foreground": {
         "$type": "color",
@@ -184,19 +196,19 @@
       },
       "chart-1": {
         "$type": "color",
-        "$value": "{color.pink-deep}"
+        "$value": "#18181B"
       },
       "chart-2": {
         "$type": "color",
-        "$value": "{color.black}"
+        "$value": "#2F6690"
       },
       "chart-3": {
         "$type": "color",
-        "$value": "{color.violet}"
+        "$value": "#2E7D6B"
       },
       "chart-4": {
         "$type": "color",
-        "$value": "{color.warning}"
+        "$value": "#8A5305"
       },
       "chart-5": {
         "$type": "color",
@@ -220,7 +232,7 @@
       },
       "sidebar-accent": {
         "$type": "color",
-        "$value": "{color.pink-soft}"
+        "$value": "{color.mist}"
       },
       "sidebar-accent-foreground": {
         "$type": "color",
@@ -238,7 +250,7 @@
     "dark": {
       "background": {
         "$type": "color",
-        "$value": "{color.ink}"
+        "$value": "{color.charcoal}"
       },
       "foreground": {
         "$type": "color",
@@ -314,23 +326,23 @@
       },
       "chart-1": {
         "$type": "color",
-        "$value": "{color.violet-bright}"
+        "$value": "#FFFFFF"
       },
       "chart-2": {
         "$type": "color",
-        "$value": "{color.white}"
+        "$value": "#6CA6D9"
       },
       "chart-3": {
         "$type": "color",
-        "$value": "{color.violet}"
+        "$value": "#5CBFA8"
       },
       "chart-4": {
         "$type": "color",
-        "$value": "{color.pink-deep}"
+        "$value": "#D89A45"
       },
       "chart-5": {
         "$type": "color",
-        "$value": "{color.paper}"
+        "$value": "#8A8C93"
       },
       "sidebar": {
         "$type": "color",

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
@@ -118,14 +118,16 @@ assert(linkTag.test(offline), 'Missing stylesheet link');
 assert(scriptTag.test(offline), 'Missing module script tag');
 offline = offline.replace(linkTag, () => `<style>\n${escaped(read('dist/styles.css'))}\n</style>`).replace(scriptTag, '');
 offline = offline.replace('</body>', () => `<script type="module">\n${escaped(read('dist/app.js'))}\n</script>\n</body>`);
-for (const variant of ['fpe-mark.svg', 'fpe-mark-gradient.svg', 'fpe-mark-white.svg', 'fpe-mark-black.svg']) {
+for (const variant of ['fpe-favicon.svg', 'fpe-mark.svg', 'fpe-mark-gradient.svg', 'fpe-mark-white.svg', 'fpe-mark-black.svg']) {
   const resource = `assets/brand/${variant}`;
   const content = read(`assets/brand/${variant}`);
   const uri = `data:image/svg+xml;base64,${Buffer.from(content).toString('base64')}`;
   offline = offline.replaceAll(resource, uri);
 }
+offline = offline.replaceAll('assets/brand/fpe-atmosphere.webp', 'data:image/webp;base64,' + readFileSync(join(root, 'assets/brand/fpe-atmosphere.webp')).toString('base64'));
 const materialManifest = JSON.parse(read('assets/materials/manifest.json'));
-for (const { path } of materialManifest.assets) {
+const monochrome = readdirSync(join(root, 'assets/materials/monochrome')).map((file) => ({ path: `assets/materials/monochrome/${file}` }));
+for (const { path } of [...materialManifest.assets, ...monochrome]) {
   if (!offline.includes(path)) continue;
   const type = path.endsWith('.webp') ? 'image/webp' : path.endsWith('.png') ? 'image/png' : 'video/mp4';
   const uri = 'data:' + type + ';base64,' + readFileSync(join(root, path)).toString('base64');

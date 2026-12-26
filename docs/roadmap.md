@@ -39,6 +39,9 @@
 
 The v2026.11.3 branch is intentionally a foundation, **not** a claim that the entire design system is finished. Each later milestone needs evidence and published compatibility support.
 
-## Digital visual direction (review candidate)
+## Digital visual direction
 
-The primary FPE web identity is black, white and signature fuchsia `#F23D9F`. The original fuchsia/deep-pink/violet gradient is retained as a single, controlled expressive device for the brand hero or selected brand artwork, not for every UI surface. No mint, lime, cream backgrounds, graphite-colored card stacks, rounded pill grids, decorative eyebrows or invented progress indicators. Functional components inherit shadcn semantic variables and sharp radii. The user approved this direction and selected the thin gradient-keyline primary action for the first release.
+Hypermodern Expressive with contextual art direction; atmospheric monochrome is FPE's default; the original gradient is only an example implementation. See [brand direction](brand-direction.md). Supersedes the earlier black, white and fuchsia direction.
+
+- [ ] Figma styles and specimens updated to the new default
+- [ ] Real-host skill acceptance with contrasting briefs

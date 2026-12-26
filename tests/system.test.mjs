@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import { createHash } from 'node:crypto';
 import { strict as assert } from 'node:assert';
-import { readFileSync, readdirSync, existsSync, mkdtempSync, cpSync, rmSync, symlinkSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync, mkdtempSync, cpSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -78,7 +78,8 @@ test('ChatGPT and Claude packages expose the same named FPE skill',()=>{
   assert.equal(a,b);
   assert.ok(a.startsWith('---\nname: fpe-design\n'));
   assert.match(a,/Hypermodern Expressive/);
-  assert.match(a,/2px `--fpe-gradient-brand` edge/);
+  assert.match(a,/contextual art direction is the method/);
+  assert.match(a,/atmospheric monochrome/);
   assert.equal(JSON.parse(read('plugins/chatgpt/plugin.json')).name,'fpe-design-system');
   assert.equal(JSON.parse(read('plugins/claude/.claude-plugin/plugin.json')).name,'fpe-design-system');
 });
@@ -95,9 +96,9 @@ test('Claude and ChatGPT plugins use the canonical FPE monogram in appropriate l
   const ui = cgpt.extensions['com.openai'].interface;
   for (const [prop, name, bg, fg] of [
     ['logo', 'fpe-icon-light', '#FFFFFF', '#000000'],
-    ['logoDark', 'fpe-icon-dark', '#000000', '#FFFFFF'],
+    ['logoDark', 'fpe-icon-dark', '#101012', '#FFFFFF'],
     ['composerIcon', 'fpe-icon-light', '#FFFFFF', '#000000'],
-    ['composerIconDark', 'fpe-icon-dark', '#000000', '#FFFFFF']
+    ['composerIconDark', 'fpe-icon-dark', '#101012', '#FFFFFF']
   ]) {
     assert.equal(ui[prop], `./assets/${name}.svg`);
     for (const dir of ['chatgpt', 'claude']) {
@@ -124,7 +125,7 @@ test('CalVer is synchronized across root, tokens and both plugin manifests',()=>
   assert.ok(read('site/index.html').includes(`<meta name="fpe-version" content="${v}" />`), 'Website metadata version must match CalVer');
 });
 
-test('FPE digital identity uses fuchsia, black and white without legacy accent colors', () => {
+test('FPE palette keeps black, white and the original gradient stop without legacy accent colors', () => {
   const html = read('dist/index.html');
   const styles = read('site/styles.css');
   const theme = read('css/fpe-theme.css');
@@ -138,7 +139,6 @@ test('FPE digital identity uses fuchsia, black and white without legacy accent c
   assert.equal(colors.pink.$value, '#F23D9F');
   assert.ok(!/mint|lime/i.test(html + styles + theme + skill));
   assert.ok(!/eyebrow|art-ring|art-coordinate|terminal-dots|ticker|readiness/i.test(html));
-  assert.match(styles, /background: var\(--fpe-gradient-brand\)/);
   assert.match(theme, /--fpe-gradient-brand: linear-gradient\(/);
   assert.ok(styles.includes('.hero-preview {'));
   assert.ok(!styles.includes('clip-path:polygon('));
@@ -211,7 +211,7 @@ test('Claude and ChatGPT design guidance includes consistent IBM Plex and FPE cr
 });
 
 
-test('FPE branding uses accessible gradients, never a flat fuchsia fill',()=>{
+test('optional FPE gradients stay available and accessible, never a flat fuchsia fill',()=>{
   const source = read('site/styles.css');
   const html = read('dist/index.html');
   const built = read('css/fpe-theme.css');
@@ -236,7 +236,7 @@ test('FPE branding uses accessible gradients, never a flat fuchsia fill',()=>{
   assert.ok(!source.includes('color: var(--fpe-pink)'));
   assert.ok(!source.includes('accent-color: var(--fpe-pink)'));
   assert.ok(!html.includes('style="--swatch:var(--fpe-pink)"'));
-  assert.match(html, /fpe-mark-gradient\.svg/);
+  assert.match(read('registry/fpe-logo.tsx'), /variant === "gradient" &&/);
   assert.ok(logo.includes(orig.match(/ d="([^"]+)"\s*\/>/)?.[1]));
   assert.match(react, /--fpe-gradient-brand/);
   const cssRule = registry.items[0].css?.['@layer base']?.[':root'];
@@ -245,21 +245,62 @@ test('FPE branding uses accessible gradients, never a flat fuchsia fill',()=>{
     const expanded=obj.$value.replace(/\{color\.([\w-]+)\}/g,(_,key)=>token.color[key].$value);
     assert.equal(cssRule[`--fpe-gradient-${name}`],expanded,`registry:${name}`);
   }
-  assert.match(html, /rel="icon" href="assets\/brand\/fpe-mark-gradient\.svg"/);
   assert.equal(read('plugins/chatgpt/skills/fpe-design/SKILL.md'),read('plugins/claude/skills/fpe-design/SKILL.md'));
 });
 
-test('approved primary actions use a real gradient keyline, not a filled gradient', () => {
+test('default actions, marks and links are neutral and the gradient is opt-in', () => {
   const css = read('site/styles.css');
   const hero = read('registry/fpe-hero.tsx');
-  const docs = read('docs/accessibility.md');
-  assert.match(css, /\.button-primary \{[^}]*linear-gradient\(var\(--background\), var\(--background\)\) padding-box, var\(--fpe-gradient-brand\) border-box/);
-  assert.match(css, /\.button-primary:hover \{[^}]*linear-gradient\(var\(--card\), var\(--card\)\) padding-box/);
-  assert.match(css, /\.button-primary > \[aria-hidden="true"\] \{[^}]*background: var\(--fpe-gradient-brand\)/);
-  assert.doesNotMatch(css, /\.button-primary::after \{/);
-  assert.match(hero, /linear-gradient\(var\(--background\), var\(--background\)\) padding-box/);
-  assert.match(hero, /border-transparent/);
-  assert.match(docs, /1px perimeter/);
+  const logo = read('registry/fpe-logo.tsx');
+  const motion = read('css/fpe-motion.css');
+  assert.match(css, /\.button-primary \{ background: var\(--primary\); color: var\(--primary-foreground\);/);
+  assert.doesNotMatch(css, /--fpe-(?:gradient|pink|violet)/);
+  assert.match(logo, /variant = "inherit", title/);
+  assert.match(logo, /"inherit" \| "white" \| "black" \| "gradient" \| "pink"/);
+  assert.match(hero, /expression = "monochrome"/);
+  assert.match(hero, /\{gradient && <div/);
+  assert.match(hero, /variant=\{gradient \? "gradient" : "inherit"\}/);
+  assert.match(hero, /style=\{gradient \? \{ background: "linear-gradient\(var\(--background\), var\(--background\)\) padding-box/);
+  assert.match(motion, /var\(--fpe-underline,linear-gradient\(currentColor,currentColor\)\)/);
+  assert.match(read('docs/accessibility.md'), /1px perimeter/);
+});
+
+test('default surface roles are neutral in both modes while the dark ground is charcoal', () => {
+  const chroma = (hex) => { const c = [1,3,5].map((i) => parseInt(hex.slice(i,i+2),16)); return Math.max(...c) - Math.min(...c); };
+  for (const mode of ['light','dark']) {
+    const v = token.semantic[mode];
+    for (const name of Object.keys(v).filter((key) => !/^(chart-|destructive)/.test(key))) {
+      assert.ok(chroma(color(v[name])) <= 12, `${mode}.${name} ${color(v[name])} is not neutral`);
+    }
+    for (const [fg,bg] of [['card-foreground','card'],['accent-foreground','accent'],['muted-foreground','muted'],['muted-foreground','card'],['sidebar-accent-foreground','sidebar-accent']]) {
+      assert.ok(ratio(color(v[fg]),color(v[bg])) >= 4.5, `${mode} ${fg} on ${bg}`);
+    }
+  }
+  assert.equal(color(token.semantic.dark.background), '#101012');
+});
+
+test('favicon, canonical and social metadata describe the default identity and point at built assets', () => {
+  const page = read('dist/index.html');
+  const meta = (key) => page.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`))?.[1];
+  assert.match(page, /<title>FPE \| Design System<\/title>/);
+  assert.match(page, /<link\s+rel="canonical" href="https:\/\/fpedesign\.xyz\/" \/>/);
+  assert.match(page, /<link\s+rel="icon" href="assets\/brand\/fpe-favicon\.svg"/);
+  assert.equal(meta('theme-color'), '#101012');
+  assert.match(meta('description'), /contextual art direction/);
+  assert.equal(meta('og:url'), 'https://fpedesign.xyz/');
+  assert.equal(meta('twitter:card'), 'summary_large_image');
+  for (const key of ['og:title','og:description','og:image:alt','twitter:title','twitter:description']) assert.ok(meta(key), key);
+  assert.equal(meta('og:image'), meta('twitter:image'));
+  const image = new URL(meta('og:image'));
+  assert.equal(image.origin, 'https://fpedesign.xyz');
+  const card = readFileSync(new URL('../dist' + image.pathname, import.meta.url));
+  const frame = card.indexOf(Buffer.from([0xFF, 0xC0])) >= 0 ? card.indexOf(Buffer.from([0xFF, 0xC0])) : card.indexOf(Buffer.from([0xFF, 0xC2]));
+  assert.deepEqual([card.readUInt16BE(frame + 7), card.readUInt16BE(frame + 5)], [Number(meta('og:image:width')), Number(meta('og:image:height'))]);
+  assert.match(read('dist/assets/brand/fpe-favicon.svg'), /fill="#101012"/);
+  assert.ok(read('dist/assets/brand/fpe-favicon.svg').includes(read('assets/brand/fpe-mark.svg').match(/ d="([^"]+)"\s*\/>/)[1]));
+  assert.ok(statSync(new URL('../dist/assets/brand/fpe-atmosphere.webp', import.meta.url)).size > 0);
+  const offline = read('dist/offline.html');
+  assert.doesNotMatch(offline, /assets\/brand\/fpe-(?:atmosphere\.webp|favicon\.svg)/);
 });
 
 
@@ -516,12 +557,39 @@ test('material research is recovered exactly and the hosted and offline examples
   assert.equal(options.filter((tag) => tag.includes('aria-pressed="true"')).length, 1);
   assert.match(page, /id="material-download"/);
   assert.match(page, /<video controls="" preload="none"/);
+  assert.match(page, /assets\/materials\/monochrome\/motion-study\.mp4/);
+  assert.doesNotMatch(page, /fpe-motion-study\.mp4"[^>]*type="video|shader-poster/);
   assert.doesNotMatch(offline, /(?:src|href|data-art|data-mark|poster)="assets\/materials\//);
   assert.match(offline, /data:video\/mp4;base64,/);
   assert.match(offline, /data:text\/html;base64,/);
   assert.equal(read('dist/implementations/ai-first-design-guide/index.html'), read('implementations/ai-first-design-guide/index.html'));
 });
 
+
+test('the default identity and the landing page carry no fuchsia, violet or gradient branding', () => {
+  const magenta = (hex) => { const [r, g, b] = [1,3,5].map((i) => parseInt(hex.slice(i,i+2),16)); return r - g > 24 && b - g > 24; };
+  for (const mode of ['light','dark']) {
+    for (const [name, value] of Object.entries(token.semantic[mode])) assert.ok(!magenta(color(value)), `${mode}.${name} ${color(value)}`);
+    const background = color(token.semantic[mode].background);
+    for (const n of [1,2,3,4,5]) assert.ok(ratio(color(token.semantic[mode][`chart-${n}`]), background) >= 3, `${mode} chart-${n}`);
+    assert.equal(new Set([1,2,3,4,5].map((n) => color(token.semantic[mode][`chart-${n}`]))).size, 5);
+  }
+  assert.doesNotMatch(read('dist/index.html'), /fpe-mark-gradient|swatch-bright|swatch-gradient|fuchsia|expression=/i);
+});
+
+test('every material study ships with art, thumbnail and monogram, and works offline', () => {
+  const page = read('dist/index.html');
+  const offline = read('dist/offline.html');
+  const studies = ['liquid-silver', 'porcelain', 'silk', 'smoked-glass', 'graphite', 'pumice'];
+  for (const study of studies) {
+    for (const file of [`${study}.webp`, `${study}-thumbnail.webp`, `fpe-${study}.png`]) {
+      assert.deepEqual(readFileSync(new URL('../dist/assets/materials/monochrome/' + file, import.meta.url)), readFileSync(new URL('../assets/materials/monochrome/' + file, import.meta.url)), file);
+    }
+  }
+  assert.match(page, /src="assets\/materials\/monochrome\/liquid-silver\.webp"/);
+  assert.doesNotMatch(offline, /assets\/materials\/monochrome\//);
+  assert.match(page, /<details class="material-archive"><summary>Earlier studies<\/summary>/);
+});
 
 test('editorial navigation is clear, material frames are filled and motion is opt-in', () => {
   const page = read('dist/index.html');
@@ -542,7 +610,8 @@ test('editorial navigation is clear, material frames are filled and motion is op
   assert.match(page, /id="play-motion"/);
   assert.doesNotMatch(page, /motion-grid is-playing/);
   assert.doesNotMatch(css, /\.motion-(?:one|two|three) \{[^}]*infinite/);
-  assert.match(page, /gradientUnits="userSpaceOnUse" x1="22" y1="80" x2="618" y2="80"/);
+  assert.match(page, /<path d="M22 80H618" stroke="#F6F6F8"/);
+  assert.doesNotMatch(page, /<linearGradient/);
 });
 
 test('the built reference satisfies the style policy and keeps its public script and style paths', () => {
@@ -560,11 +629,6 @@ test('the built reference satisfies the style policy and keeps its public script
 test('the reference page documents the color and type values defined by the tokens', () => {
   const page = read('dist/index.html');
   const css = read('site/styles.css');
-  const stops = (name) => [...token.gradient[name].$value.matchAll(/\{color\.([\w-]+)\}/g)].map((m) => token.color[m[1]].$value);
-  for (const [swatch, gradient] of [['bright', 'brand'], ['gradient', 'hero']]) {
-    const block = page.match(new RegExp(`<span class="swatch-${swatch}"></span>(.*?)</div>`))?.[1];
-    assert.deepEqual([...block.matchAll(/<small>([^<]+)<\/small>/g)].map((m) => m[1]), stops(gradient), swatch);
-  }
   const roles = [...page.matchAll(/class="role-chip role-([\w-]+)"><\/span><code>--([\w-]+)<\/code>/g)];
   assert.equal(roles.length, 8);
   for (const [, chip, name] of roles) {

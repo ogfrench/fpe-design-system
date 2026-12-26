@@ -5,29 +5,38 @@ import { announce, prefersReducedMotion } from './feedback';
 
 export function Hero() {
   return (
-      <section className="hero section-wrap" id="top" tabIndex={-1} aria-labelledby="hero-title">
-        <div className="editorial-hero">
-          <div className="hero-story fpe-enter">
-            <h1 id="hero-title">FPE design system</h1>
-            <p className="hero-lead">I built FPE for my own websites and prototypes. This site brings together the visual identity, design tokens, shadcn/ui theme and examples of how I use them.</p>
-            <div className="hero-actions">
-              <a className="button-primary" href="#materials">Explore materials</a>
-              <a className="button-outline" href="#install">Get started</a>
-            </div>
+      <section className="hero dark" id="top" tabIndex={-1} aria-labelledby="hero-title">
+        <img className="hero-art" src="assets/brand/fpe-atmosphere.webp" alt="A softly lit, matte ribbon form turning through charcoal shadow" width="2400" height="1350" fetchPriority="high" decoding="async" />
+        <div className="hero-story section-wrap fpe-enter">
+          <h1 id="hero-title">FPE design system</h1>
+          <p className="hero-lead">I built FPE for my own websites and prototypes. It adapts its visual language to the context, and its own default is atmospheric monochrome.</p>
+          <div className="hero-actions">
+            <a className="button-primary" href="#materials">Explore materials</a>
+            <a className="button-outline" href="#install">Get started</a>
           </div>
-          <figure className="hero-art">
-            <img src="assets/materials/obsidian.webp" alt="A sculptural black form with polished, reflective surfaces" width="1086" height="1448" fetchPriority="high" decoding="async" />
-            <figcaption><span>Obsidian</span><span>Fluid Materialism</span></figcaption>
-          </figure>
         </div>
       </section>
+  );
+}
+
+function Swatches({ items }: { items: typeof swatches }) {
+  return (
+    <div className="swatch-grid">
+      {items.map((swatch) => (
+        <div key={swatch.name} className="swatch">
+          <span className={swatch.swatch} />
+          <strong>{swatch.name}</strong>
+          {swatch.values.map((value) => <small key={value}>{value}</small>)}
+        </div>
+      ))}
+    </div>
   );
 }
 
 export function Foundations() {
   return (
     <section id="foundations" tabIndex={-1} className="content-section section-wrap" aria-labelledby="foundations-title">
-      <div className="section-heading"><h2 id="foundations-title">Visual identity</h2><p>The FPE monogram is available in three versions. Download the SVG files for the original geometry.</p></div>
+      <div className="section-heading"><h2 id="foundations-title">Visual identity</h2><p>The monogram, IBM Plex and composition carry the identity. Color and material adapt to the subject and audience. Download the SVG files for the original geometry.</p></div>
       <div className="logo-gallery">
         {logos.map((logo) => (
           <article key={logo.file} className={`logo-tile ${logo.tile}`}>
@@ -40,16 +49,8 @@ export function Foundations() {
       <div className="foundation-grid">
         <div className="foundation-panel colors-panel">
           <h3>Color</h3>
-          <p>Black and white form the base palette. Fuchsia and violet are reserved for brand gradients.</p>
-          <div className="swatch-grid">
-            {swatches.map((swatch) => (
-              <div key={swatch.name} className="swatch">
-                <span className={swatch.swatch} />
-                <strong>{swatch.name}</strong>
-                {swatch.values.map((value) => <small key={value}>{value}</small>)}
-              </div>
-            ))}
-          </div>
+          <p>Charcoal, graphite, silver and white are FPE’s own default. A project can use any palette that serves its brief.</p>
+          <Swatches items={swatches} />
           <h4 id="roles-title">Semantic roles</h4>
           <p>Interfaces use these shadcn/ui variables. Switch the theme to see each role change.</p>
           <ul className="role-grid" aria-labelledby="roles-title">
@@ -101,7 +102,7 @@ export function Motion() {
           <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-three"></div></div><strong>Brand expression</strong><span>720 ms · emphasized</span></div>
         </div>
         <p className="motion-note">Animations play on request and respect reduced-motion settings.</p>
-        <figure className="motion-feature"><video controls preload="none" playsInline poster="assets/materials/shader-poster.webp" aria-label="FPE material motion study"><source src="assets/materials/fpe-motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Motion study</h3><p>A silent study of light and reflections moving across a material surface.</p><a className="text-link" href="assets/materials/fpe-motion-study.mp4" download="fpe-motion-study.mp4">Download MP4 ↓</a></figcaption></figure>
+        <figure className="motion-feature"><video controls preload="none" loop muted playsInline poster="assets/materials/monochrome/motion-study-poster.webp" aria-label="FPE material motion study"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Motion study</h3><p>A silent monochrome loop of light and reflections moving across liquid silver.</p><a className="text-link" href="assets/materials/monochrome/motion-study.mp4" download="fpe-motion-study.mp4">Download MP4 ↓</a></figcaption></figure>
       </section>
   );
 }
@@ -111,7 +112,7 @@ export function Examples() {
       <section id="implementations" tabIndex={-1} className="content-section section-wrap" aria-labelledby="implementations-title">
         <div className="section-heading"><h2 id="implementations-title">Examples</h2></div>
         <article className="implementation-feature">
-          <div className="example-visual" aria-hidden="true"><div className="example-header"><img src="assets/brand/fpe-mark-white.svg" alt="" width="28" height="24" /><span>FPE / Design guide</span></div><div className="example-heading">Applying in an <span className="nowrap">AI-first</span> design world</div><svg viewBox="0 0 640 160" fill="none"><defs><linearGradient id="example-path" gradientUnits="userSpaceOnUse" x1="22" y1="80" x2="618" y2="80"><stop stopColor="#FF8FD3"/><stop offset=".46" stopColor="#F23D9F"/><stop offset="1" stopColor="#C34BE5"/></linearGradient></defs><g stroke="#73737D" strokeWidth="1.5"><path d="M22 80C170 80 165 24 300 24S478 12 618 12"/><path d="M22 80C170 80 165 136 300 136S478 148 618 148"/></g><path d="M22 80H618" stroke="url(#example-path)" strokeWidth="3"/><g fill="#F6F6F8"><circle cx="22" cy="80" r="5"/><circle cx="300" cy="80" r="5"/><circle cx="618" cy="80" r="7"/></g></svg></div>
+          <div className="example-visual" aria-hidden="true"><div className="example-header"><img src="assets/brand/fpe-mark-white.svg" alt="" width="28" height="24" /><span>FPE / Design guide</span></div><div className="example-heading">Applying in an <span className="nowrap">AI-first</span> design world</div><svg viewBox="0 0 640 160" fill="none"><g stroke="#73737D" strokeWidth="1.5"><path d="M22 80C170 80 165 24 300 24S478 12 618 12"/><path d="M22 80C170 80 165 136 300 136S478 148 618 148"/></g><path d="M22 80H618" stroke="#F6F6F8" strokeWidth="3"/><g fill="#F6F6F8"><circle cx="22" cy="80" r="5"/><circle cx="300" cy="80" r="5"/><circle cx="618" cy="80" r="7"/></g></svg></div>
           <div className="example-copy"><h3>Applying in an <span className="nowrap">AI-first</span> design world</h3><p>A guide to applying for strategic design roles, with a fictional music-streaming case, interview exercises and practical AI prompts. Available as a standalone HTML file.</p><a className="button-primary" href="implementations/ai-first-design-guide/index.html" download="Applying-in-an-AI-first-Design-World.html">Download example <span aria-hidden="true">↓</span></a><p className="example-note">Open the downloaded HTML in a browser. Images and hosted fonts require an internet connection.</p><a className="text-link" href="https://github.com/ogfrench/fpe-design-system/tree/main/implementations/ai-first-design-guide">View source ↗</a></div>
         </article>
       </section>

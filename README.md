@@ -1,6 +1,6 @@
 # FPE Design System
 
-**Hypermodern Expressive**: FPE brand identity, a shadcn/ui-compatible color and type layer, deliberate motion, black/white identity with controlled fuchsia-to-violet gradients, a responsive HTML reference, and reusable Claude/ChatGPT skills.
+**Hypermodern Expressive**: a design system that adapts its visual language to the context. FPE brand identity, a shadcn/ui-compatible color and type layer, deliberate motion, an atmospheric monochrome default, a responsive HTML reference, and reusable Claude/ChatGPT skills. See [brand direction](docs/brand-direction.md).
 
 [Quick start](#quick-start) · [Use in a shadcn app](#install-in-an-existing-shadcn-application) · [Download a release](https://github.com/ogfrench/fpe-design-system/releases/latest)
 
@@ -8,7 +8,8 @@ The [latest published release](https://github.com/ogfrench/fpe-design-system/rel
 
 ## What is included
 
-- Three original corrected monogram variants (pink, white, black), plus a gradient brand expression. UI uses gradients rather than solid fuchsia. Monochrome marks remain unchanged for contrast and bylines.
+- The corrected monogram in white, black or inherited color. Gradient and pink files remain for work that chooses them; they are not part of the default identity.
+- Original monochrome atmosphere artwork, a favicon and a social share card in `assets/brand/`.
 - A structured, mode-aware token file at `tokens/fpe.tokens.json`, generated CSS in `css/fpe-theme.css`, and reduced-motion-safe animations in `css/fpe-motion.css`.
 - A public [shadcn-compatible registry](registry.json) with `fpe-theme`, `fpe-logo`, and `fpe-hero` entries.
 - A React reference site in `site/` built with Vite, Tailwind CSS v4 and shadcn/ui (Base UI), prerendered to `dist/`, plus a generated single-file offline export.
@@ -17,7 +18,7 @@ The [latest published release](https://github.com/ogfrench/fpe-design-system/rel
 
 ## Material studies
 
-The website presents six Fluid Materialism studies from the [material research prototype](https://github.com/ogfrench/fpe-design-system/pull/23). The original artwork, transparent monograms and motion assets are preserved in [assets/materials/](assets/materials/), with a pinned inventory. These are expressive brand artwork, not semantic UI color tokens.
+The website presents six monochrome studies in form and surface (liquid silver, porcelain, silk, smoked glass, graphite, pumice), each with a matching monogram, rendered by `scripts/render-artwork.py`. The earlier color studies from the [material research prototype](https://github.com/ogfrench/fpe-design-system/pull/23) are kept under Earlier studies with their original artwork, monograms and motion asset. All live in [assets/materials/](assets/materials/). These are brand artwork, not semantic UI color tokens. None is compulsory.
 
 ## Implementation examples
 
