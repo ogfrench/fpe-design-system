@@ -22,4 +22,4 @@ Rules:
 - Motion must not be a prerequisite to perceiving content, navigation or state.
 - No nonessential animation should block the next action.
 
-Brand expression: angular monogram transformations, controlled translucent ribbons, geometric orbiting, and editorial reveal. Do not interpret “frog inspiration” as cartoon frogs or distracting bouncing UI.
+Brand expression: angular monogram transformations, controlled translucent or matte ribbons, geometric orbiting, and editorial reveal. Do not interpret “frog inspiration” as cartoon frogs or distracting bouncing UI.

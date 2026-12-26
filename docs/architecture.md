@@ -5,7 +5,7 @@
 - Design tokens (DTCG-style `$type`/`$value`): `tokens/fpe.tokens.json`.
 - Reusable CSS bridge: generated `css/fpe-theme.css`, with gradient brand tokens (`--fpe-gradient-brand`, `--fpe-gradient-hero`, `--fpe-gradient-text`) kept separate from shadcn semantic colors (`--background`, `--foreground`, `--primary`, `--ring`, sidebar and chart roles), dark values via `.dark` and `[data-theme="dark"]`, and Tailwind CSS v4 `@theme inline` mappings.
 - Motion: token values + composable CSS classes and keyframes in `css/fpe-motion.css`.
-- Branding: three original compound-path SVGs plus an optional fuchsia-to-violet gradient SVG in `assets/brand`, with independent rights.
+- Branding: compound-path monogram SVGs (white and black by default, gradient and pink available on request), a favicon, atmosphere artwork and a share card in `assets/brand`, with independent rights.
 - Registry: `registry.json` at repository root, optional UI items in `registry/`, resolved static JSON under `/r` during site builds.
 - Reference UI: React and TypeScript at `site/`, built by Vite with shadcn/ui components on Base UI, prerendered to static HTML with no application server. It imports `registry/fpe-logo.tsx` directly. The offline file inlines the same build output.
 - Content Security Policy: no inline style attributes in the built HTML and no runtime `<style>` injection, so `style-src` needs no `unsafe-inline`.
@@ -34,8 +34,10 @@
 - Prefer a tagged installation ref and maintain a compatibility matrix after real fixture installs.
 - Review visual changes in a draft PR; validate preview before deployment and release.
 
-## Gradient branding without breaking shadcn
+## Neutral defaults, optional expression
 
-CSS gradients are **images**, not CSS colors. FPE therefore keeps the standard `--primary`, `--ring`, `--sidebar-primary` and other shadcn color roles as accessible neutral colors. The brand layer uses `--fpe-gradient-brand` as a restrained accent on inverse neutral primary actions, `--fpe-gradient-hero` for expressive surfaces and `--fpe-gradient-text` (different values by theme) for selective display typography. Both the reference CSS and the `fpe-theme` registry item include these gradient values. The build rejects registry/CSS drift.
+FPE's own default is atmospheric monochrome ([brand direction](brand-direction.md)). `--primary`, `--ring`, `--accent`, `--sidebar-primary` and the other shadcn surface roles are accessible neutrals; chart and destructive roles keep color so data and status stay distinct. Chart colors are ink, blue, teal, amber and gray, without fuchsia or violet, and each is at least 3:1 against the page background.
 
-Avoid assigning a `linear-gradient(...)` value directly to `--primary` or any `--color-*` token, as standard shadcn `bg-primary` classes expect a color and would become invalid. The original pink SVG remains available for backward compatibility but the website uses the gradient logo, with monochrome marks for navigation, footer and high-contrast contexts.
+The gradient tokens (`--fpe-gradient-brand`, `-brand-hover`, `-hero`, `-ink-light`, `-ink-dark`, `-hairline`, `-text`) remain in the theme and registry with unchanged values. Nothing applies them by default: a project opts in, for example with `<FpeHero expression="gradient" />`, `<FpeLogo variant="gradient" />` or `--fpe-underline: var(--fpe-gradient-brand)`. CSS gradients are images, not colors, so never assign one to a `--color-*` role. The build rejects registry/CSS drift.
+
+A project with a different art direction overrides the semantic variables in its own theme layer and validates contrast; FPE ships no theme picker or preset framework.

@@ -10,4 +10,4 @@ The plugin contains brand guidance and is not a vector/renderer replacement. It 
 
 ## Brand icon
 
-The plugin includes `assets/fpe-icon-dark.svg` (white FPE monogram on black) for the directory listing, with a light equivalent and editable SVG masters. The manifest points to the dark SVG. Claude Code may ignore directory icon metadata outside the supported listing surfaces.
+The plugin includes `assets/fpe-icon-dark.svg` (white FPE monogram on charcoal) for the directory listing, with a light equivalent and editable SVG masters. The manifest points to the dark SVG. Claude Code may ignore directory icon metadata outside the supported listing surfaces.

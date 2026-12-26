@@ -1,15 +1,21 @@
 # FPE Logo Assets
 
-These three SVGs share the exact same repaired angular FPE monogram geometry. They use a compound fill path, without strokes or fragmented paths.
+All SVG marks share the exact same repaired angular FPE monogram geometry. They use a compound fill path, without strokes or fragmented paths.
 
 | File | Usage | Backdrop |
 | --- | --- | --- |
-| `fpe-mark.svg` | Signature pink (#F23D9F) | Ink / white, with sufficient contrast |
-| `fpe-mark-white.svg` | White monochrome | Black (#000000) or very dark surfaces |
-| `fpe-mark-black.svg` | Black monochrome | White (#FFFFFF) or very light surfaces |
+| `fpe-mark-white.svg` | Default on dark | Charcoal (#101012) or other dark grounds |
+| `fpe-mark-black.svg` | Default on light | White or very light grounds |
+| `fpe-mark-gradient.svg` | One example expression, not part of the default identity | Ink or white, with sufficient contrast |
+| `fpe-mark.svg` | Optional solid pink (#F23D9F), kept for compatibility | Ink or white |
+| `fpe-favicon.svg` | Favicon: white mark on charcoal | Self-contained |
+
+## Artwork
+
+`fpe-atmosphere.webp` is original procedural FPE artwork: a matte ribbon form with raking light, diffusion and grain. Regenerate it with `python3 scripts/render-artwork.py` (NumPy and Pillow). `fpe-social.jpg` is the 1200×630 share card: a screenshot of `scripts/social-card.html` in a browser at that size with IBM Plex loaded.
 
 Backgrounds remain **transparent** in the SVGs for use across applications. Place them on the corresponding background, rather than encoding the background inside the symbol.
 
 Do not stretch, recolor inconsistently, crop, outline, or reconstruct the symbol.
 
-FPE logo, name and brand artwork are proprietary brand assets. Their inclusion in this public repository does not grant trademark or identity reuse rights. See [Brand Assets License](../../LICENSES/BRAND-ASSETS.md) for the complete scope once the repository license phase is merged.
+FPE logo, name and brand artwork are proprietary brand assets. Their inclusion in this public repository does not grant trademark or identity reuse rights. See [Brand Assets License](../../LICENSES/BRAND-ASSETS.md) for the complete scope.

@@ -8,4 +8,4 @@ Skill instructions are shared with the Claude package; only explicitly selected 
 
 ## Brand icon
 
-Both light and dark plugin and composer icons use the approved FPE logo geometry. Light uses black on white; dark uses white on black. These are generated from the three canonical `assets/brand/fpe-mark*.svg` files.
+Both light and dark plugin and composer icons use the approved FPE logo geometry. Light uses black on white; dark uses white on charcoal. These are generated from the three canonical `assets/brand/fpe-mark*.svg` files.

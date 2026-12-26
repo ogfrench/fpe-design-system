@@ -1,11 +1,11 @@
 import { useId, type ComponentPropsWithoutRef } from "react"
 
 type FpeLogoProps = ComponentPropsWithoutRef<"svg"> & {
-  variant?: "gradient" | "pink" | "white" | "black" | "inherit"
+  variant?: "inherit" | "white" | "black" | "gradient" | "pink"
   title?: string
 }
 
-export function FpeLogo({ variant = "gradient", title, ...props }: FpeLogoProps) {
+export function FpeLogo({ variant = "inherit", title, ...props }: FpeLogoProps) {
   const gradientId = useId()
   const fill = variant === "white" ? "#FFFFFF" : variant === "black" ? "#000000" : variant === "inherit" ? "currentColor" : "var(--fpe-pink, #F23D9F)"
   return (

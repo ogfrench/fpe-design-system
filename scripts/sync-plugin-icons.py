@@ -28,7 +28,7 @@ if len(set(paths)) != 1:
 CHAT.mkdir(parents=True, exist_ok=True)
 CLAUDE.mkdir(parents=True, exist_ok=True)
 for name, background, foreground in (
-    ("fpe-icon-dark", "#000000", "#FFFFFF"),
+    ("fpe-icon-dark", "#101012", "#FFFFFF"),
     ("fpe-icon-light", "#FFFFFF", "#000000"),
 ):
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="FPE monogram">

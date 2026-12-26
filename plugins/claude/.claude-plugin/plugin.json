@@ -1,7 +1,7 @@
 {
   "name": "fpe-design-system",
   "version": "2026.12.5",
-  "description": "Build FPE-branded shadcn, React, HTML and presentation experiences using shared tokens, accessible motion and approved brand assets.",
+  "description": "Build shadcn, React, HTML and presentation work with FPE contextual art direction, atmospheric monochrome defaults, accessible motion and approved brand assets.",
   "author": {
     "name": "FPE"
   },

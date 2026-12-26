@@ -8,33 +8,41 @@ export const sections = [
 ] as const;
 
 export const logos = [
-  { tile: 'logo-tile-primary', file: 'fpe-mark-gradient.svg', alt: 'Signature FPE monogram in a fuchsia-to-violet gradient', label: 'Signature gradient' },
-  { tile: 'logo-tile-black', file: 'fpe-mark-white.svg', alt: 'White FPE monogram on black', label: 'White on black' },
+  { tile: 'logo-tile-black', file: 'fpe-mark-white.svg', alt: 'White FPE monogram on charcoal', label: 'White on charcoal' },
   { tile: 'logo-tile-white', file: 'fpe-mark-black.svg', alt: 'Black FPE monogram on white', label: 'Black on white' },
 ];
 
 export const swatches = [
-  { swatch: 'swatch-bright', name: 'Signature', values: ['#FF8FD3', '#F23D9F', '#C34BE5'] },
-  { swatch: 'swatch-gradient', name: 'Depth', values: ['#C32083', '#941F61', '#2B0D42'] },
-  { swatch: 'swatch-black', name: 'Black', values: ['#000000'] },
+  { swatch: 'swatch-charcoal', name: 'Charcoal', values: ['#101012'] },
+  { swatch: 'swatch-graphite', name: 'Graphite', values: ['#18181B'] },
+  { swatch: 'swatch-silver', name: 'Silver', values: ['#C9CBD1'] },
   { swatch: 'swatch-white', name: 'White', values: ['#FFFFFF'] },
 ];
 
 export const roles = ['background', 'foreground', 'card', 'muted', 'muted-foreground', 'border', 'accent', 'destructive'];
 
 export const typeScale = [
-  ['display', 'Display', 'Obsidian', '100px / 600 / 1.13'],
-  ['heading', 'Heading', 'Prismatic titanium', '68px / 600 / 1.17'],
-  ['subheading', 'Subheading', 'Polished silver with liquid reflections', '22px / 600 / 1.34'],
-  ['body', 'Body', 'Black and white form the base palette.', '16px / 400 / 1.6'],
+  ['display', 'Display', 'Graphite', '100px / 600 / 1.13'],
+  ['heading', 'Heading', 'Liquid silver', '68px / 600 / 1.17'],
+  ['subheading', 'Subheading', 'Polished metal that bends the studio around it', '22px / 600 / 1.34'],
+  ['body', 'Body', 'Color follows the brief, not a signature.', '16px / 400 / 1.6'],
   ['mono', 'Label, Plex Mono', '160 ms · standard', '12px / 500'],
 ] as const;
 
 export const materials = [
+  { name: 'Liquid silver', description: 'Polished metal that bends the studio around it.', use: 'Launch moments and hero art.', art: 'assets/materials/monochrome/liquid-silver.webp', thumb: 'assets/materials/monochrome/liquid-silver-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-liquid-silver.png', filename: 'fpe-liquid-silver.png' },
+  { name: 'Porcelain', description: 'Matte white ceramic under one raking light.', use: 'Quiet product surfaces and editorial covers.', art: 'assets/materials/monochrome/porcelain.webp', thumb: 'assets/materials/monochrome/porcelain-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-porcelain.png', filename: 'fpe-porcelain.png' },
+  { name: 'Silk', description: 'Folded fabric with a low satin sheen.', use: 'Backgrounds that need room for type.', art: 'assets/materials/monochrome/silk.webp', thumb: 'assets/materials/monochrome/silk-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-silk.png', filename: 'fpe-silk.png' },
+  { name: 'Smoked glass', description: 'Translucent volume with bright edges.', use: 'Layered systems and overlays.', art: 'assets/materials/monochrome/smoked-glass.webp', thumb: 'assets/materials/monochrome/smoked-glass-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-smoked-glass.png', filename: 'fpe-smoked-glass.png' },
+  { name: 'Graphite', description: 'Brushed dark metal with a directional highlight.', use: 'Technical and engineering subjects.', art: 'assets/materials/monochrome/graphite.webp', thumb: 'assets/materials/monochrome/graphite-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-graphite.png', filename: 'fpe-graphite.png' },
+  { name: 'Pumice', description: 'Porous stone, rough and dry.', use: 'Grounded, physical or archival subjects.', art: 'assets/materials/monochrome/pumice.webp', thumb: 'assets/materials/monochrome/pumice-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-pumice.png', filename: 'fpe-pumice.png' },
+];
+
+export const earlierStudies = [
   { name: 'Mercury', description: 'Polished silver with liquid reflections.', art: 'assets/materials/mercury-artwork.webp', thumb: 'assets/materials/mercury-thumbnail.webp', mark: 'assets/materials/fpe-mercury.png', filename: 'fpe-mercury.png' },
+  { name: 'Obsidian', description: 'Polished black surfaces with sharp highlights.', art: 'assets/materials/obsidian.webp', thumb: 'assets/materials/obsidian-thumbnail.webp', mark: 'assets/materials/fpe-obsidian.png', filename: 'fpe-obsidian.png' },
   { name: 'Prismatic titanium', description: 'Folded titanium with iridescent reflections.', art: 'assets/materials/hero.webp', thumb: 'assets/materials/prismatic-titanium-thumbnail.webp', mark: 'assets/materials/fpe-titanium.png', filename: 'fpe-titanium.png' },
   { name: 'Chromatic flux', description: 'Saturated color across curved surfaces.', art: 'assets/materials/chromatic-flux.webp', thumb: 'assets/materials/chromatic-flux-thumbnail.webp', mark: 'assets/materials/fpe-flux.png', filename: 'fpe-flux.png' },
-  { name: 'Obsidian', description: 'Polished black surfaces with sharp highlights.', art: 'assets/materials/obsidian.webp', thumb: 'assets/materials/obsidian-thumbnail.webp', mark: 'assets/materials/fpe-obsidian.png', filename: 'fpe-obsidian.png' },
   { name: 'Diffraction', description: 'Spectral reflections on textured foil.', art: 'assets/materials/diffraction.webp', thumb: 'assets/materials/diffraction-thumbnail.webp', mark: 'assets/materials/fpe-foil.png', filename: 'fpe-foil.png' },
   { name: 'Liquid optics', description: 'Transparent forms that refract light.', art: 'assets/materials/liquid-optics.webp', thumb: 'assets/materials/liquid-optics-thumbnail.webp', mark: 'assets/materials/fpe-optics.png', filename: 'fpe-optics.png' },
 ];
@@ -48,5 +56,5 @@ export const statuses = [
 
 export const installs = [
   { id: 'install-theme', title: 'FPE theme', command: 'npx shadcn@latest add ogfrench/fpe-design-system/fpe-theme', note: 'Inspect the registry item and review its changes before installing.' },
-  { id: 'install-hero', title: 'FPE hero', command: 'npx shadcn@latest add ogfrench/fpe-design-system/fpe-hero', note: 'A React hero component using the FPE theme.' },
+  { id: 'install-hero', title: 'FPE hero', command: 'npx shadcn@latest add ogfrench/fpe-design-system/fpe-hero', note: 'A React hero component. Monochrome by default.' },
 ];

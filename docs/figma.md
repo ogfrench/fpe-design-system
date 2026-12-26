@@ -11,7 +11,7 @@ Starter plan limitations observed: three pages and one mode per variable collect
 Reconciliation path:
 
 1. Inspect logo variants against the original vector and exact SVG assets.
-2. Preserve the original signature fuchsia and monogram. The updated digital direction uses black, white and fuchsia; the fuchsia-to-deep-pink/violet gradient is reserved for expression. Do not bring mint into the released identity.
+2. Preserve the monogram. The direction is atmospheric monochrome by default with fuchsia and violet outside the identity ([brand direction](brand-direction.md)); the Figma files have not been updated to it. Do not bring mint into the released identity.
 3. Upgrade/merge semantic tokens in Figma when variable mode limits allow.
 4. Develop component specimen sheets, using FPE theme on established shadcn patterns rather than redesigning the primitive behavior.
 5. Publish only after visual and functional validation.

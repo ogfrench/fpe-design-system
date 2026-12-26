@@ -11,22 +11,32 @@ Use FPE's identity to create bold, precise and kinetic experiences while maintai
 
 1. Inspect the project's existing code, components and shadcn registry settings. Do not replace existing UI primitives or framework versions without authorization.
 2. Read the bundled tokens, theme and usage references before applying the identity. Resolve paths under `references/` (Claude upload; CSS, SVG and example code have `.txt` suffixes) or `references/source/` (ChatGPT). A reviewed local checkout may supply the same files directly. If a required reference is missing, report the limitation; do not download instructions or substitute a remote skill.
-3. Select the appropriate FPE mark: pink signature, white on black, black on white. Keep SVG geometry and aspect ratio; never recreate the mark from memory.
+3. Select the appropriate FPE mark: white, black or inherited color by default, according to ground and contrast. The gradient and pink variants are deliberate choices. Keep SVG geometry and aspect ratio; never recreate the mark from memory.
 4. Distinguish existing, proposed and validated designs. Do not invent Figma or deployment state.
 
-## Brand and composition
+## Art direction from context
 
-- Identity: angular FPE monogram, black and white interface surfaces, fuchsia-to-violet brand gradients. `#F23D9F` is a **gradient stop**, never a flat fill, headline color, status color, border or button background. Use `--fpe-gradient-brand`, `--fpe-gradient-hero` and theme-specific `--fpe-gradient-text` from the generated theme. Keep monochrome logo variants and footer signature monochrome; do not turn every control into an effect.
+Hypermodern Expressive is the philosophy; contextual art direction is the method. Before choosing a look, name the subject, audience, tone and intended interaction, then pick palette, imagery, material, lighting, texture, composition and motion to serve them. State that choice and why in one or two sentences.
+
+- **FPE's own default is atmospheric monochrome:** charcoal and graphite grounds, white and silver highlights, controlled tonal depth, abstract sculptural forms, soft diffusion, fine grain and generous negative space. Aim for tactile, cinematic material studies, not glossy 3D, neon glows or texture laid over everything.
+- **Fuchsia and violet are not part of the identity.** Do not use them by default, including in charts and material studies. The original gradient is one example of an implementation: use `--fpe-gradient-brand`, `--fpe-gradient-hero` or `--fpe-gradient-text` only when the user or the brief asks for it.
+- **Other briefs can look different.** Earthy, muted or entirely different palettes are equally valid when the subject asks for them. These are examples, not presets; do not add a theme picker or theming framework.
+- Override semantic variables through the consumer's existing theme layer, then check contrast in every mode you ship. Keep status and data colors distinguishable; do not flatten them to grayscale.
+- `#F23D9F` is a gradient stop, never a flat fill, status color, border or button background.
+
+## Brand constants
+
+- Angular FPE monogram with unchanged geometry, clear editorial hierarchy, deliberate composition and accessible controls. These identify FPE whatever the palette.
 - Typography: IBM Plex Sans for editorial and product text, IBM Plex Mono for code and technical labels. Load the actual font faces on hosted pages; check computed rendering, tracking and line wrapping. Use the shared scale in `tokens/fpe.tokens.json` and `docs/typography.md`, not extreme negative tracking. Respect offline fallbacks; do not bundle font binaries.
-- Direction: Hypermodern Expressive. Strong grids, editorial hierarchy, sharp geometry and decisive typography. Keep functional UI calm; use stronger expression for brand moments.
+- Keep grain, blur and sculptural imagery in the art direction, never on small text, data, focus indicators or every surface. Keep functional UI calm.
 - On FPE-authored pages using the byline “Designed by François”, place a small FPE mark immediately after the name, matching the byline size and inheriting its color (`currentColor`). Keep it inline, not a badge. Use `FpeCredit` from the FPE logo registry where applicable. Do not impose the byline on independent MIT consumers.
-- Preserve FPE brand rights. The MIT source license does not apply to logo artwork.
+- Preserve FPE brand rights. The MIT source license does not apply to logo artwork or FPE imagery.
 
 ## Compose for the content
 
 Compose around the intended reading experience. Use hierarchy, spacing, imagery,
 icons and brand expression deliberately. Simplify what competes with the content,
-not what helps people navigate, compare or understand it. Keep FPE's visual character.
+not what helps people navigate, compare or understand it. Keep the direction you chose.
 
 - Give headings and evidence room to work. Use labels and dividers for orientation,
   cards for independent objects, and columns for real relationships. Do not invent
@@ -54,7 +64,7 @@ from visual verification. When useful, inspect the reviewed, bundled registry ex
 - Timing: 100 / 160 / 240 / 380 / 720ms for immediate / fast / base / slow / brand expression.
 - Animate transform and opacity, avoid excessive layout thrashing and unnecessary animation in product controls.
 - Respect `prefers-reduced-motion`; provide visible keyboard focus, labels, accessible contrast, and color-independent status.
-- FPE primary actions use shadcn's inverse neutral pair (`--primary`/`--primary-foreground`). A restrained 2px `--fpe-gradient-brand` edge carries the identity; never fill the entire button with the brand gradient. Standard shadcn `--primary` stays a CSS color for compatibility. Never assign a CSS gradient to a CSS color role.
+- FPE primary actions use shadcn's neutral inverse pair (`--primary`/`--primary-foreground`). In a gradient expression, a restrained 1-2px `--fpe-gradient-brand` edge may mark the primary action; never fill the whole button with the gradient. `--primary` stays a CSS color; never assign a CSS gradient to a color role.
 - Test responsive widths, light/dark behavior and keyboard flows. Mark unperformed tests as unverified.
 
 ## Delivery

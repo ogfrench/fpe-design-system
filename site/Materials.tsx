@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { materials } from './content';
+import { earlierStudies, materials } from './content';
 import { announce, prefersReducedMotion } from './feedback';
 
 export function Materials() {
@@ -31,17 +31,18 @@ export function Materials() {
     <section id="materials" tabIndex={-1} className="content-section section-wrap" aria-labelledby="materials-title">
       <div className="section-heading">
         <h2 id="materials-title">Material studies</h2>
-        <p>Six studies of reflective and translucent materials, with a matching FPE monogram for each. Select a material to see the artwork and download its transparent PNG.</p>
+        <p>Six studies in form and surface under one light, each with a matching FPE monogram. Choose the material that says something about the subject, and keep text on quiet ground.</p>
       </div>
       <div className="material-explorer">
         <div className="material-main">
           <div className="material-stage">
-            <img ref={image} id="material-image" src={selected.art} alt={changed ? `${selected.name} material artwork` : 'Mercury material artwork'} loading="lazy" decoding="async" />
+            <img ref={image} id="material-image" src={selected.art} alt={changed ? `${selected.name} material artwork` : `${materials[0].name} material artwork`} loading="lazy" decoding="async" />
           </div>
           <div className="material-caption">
             <div aria-live="polite">
               <h3 id="material-name">{selected.name}</h3>
               <p id="material-description">{selected.description}</p>
+              <p className="material-use">Use for: {selected.use}</p>
             </div>
             <a id="material-download" className="text-link" aria-label={`Download monogram: ${selected.name} (PNG)`} href={selected.mark} download={selected.filename}>
               Download monogram <span aria-hidden="true">↓</span>
@@ -58,14 +59,25 @@ export function Materials() {
             >
               <img src={material.thumb} alt="" loading="lazy" decoding="async" />
               <span>{material.name}</span>
-              <span className="material-indicator" aria-hidden="true">✓</span>
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
       </div>
-      <p className="material-note">
-        <a href="https://github.com/ogfrench/fpe-design-system/tree/a3d779f8548e4fe1ca493d1eae55d3e6486a75ef/assets/materials">Browse the original artwork ↗</a>
-      </p>
+      <details className="material-archive">
+        <summary>Earlier studies</summary>
+        <p>The original color research. Kept for work that calls for color; not part of the default identity.</p>
+        <ul>
+          {earlierStudies.map((study) => (
+            <li key={study.name}>
+              <img src={study.art} alt={`${study.name} material artwork`} loading="lazy" decoding="async" />
+              <strong>{study.name}</strong>
+              <span>{study.description}</span>
+              <a className="text-link" href={study.mark} download={study.filename} aria-label={`Download monogram: ${study.name} (PNG)`}>Download monogram <span aria-hidden="true">↓</span></a>
+            </li>
+          ))}
+        </ul>
+        <p className="material-note"><a href="https://github.com/ogfrench/fpe-design-system/tree/a3d779f8548e4fe1ca493d1eae55d3e6486a75ef/assets/materials">Browse the original artwork ↗</a></p>
+      </details>
     </section>
   );
 }
