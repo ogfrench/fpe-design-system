@@ -189,7 +189,7 @@ test('every generated FPE page carries the correctly matched monochrome Françoi
     const footer = html.match(/<footer class="site-footer section-wrap">(.*?)<\/footer>/)?.[1];
     assert.ok(footer);
     assert.match(footer, /^<span class="inline-flex items-baseline[^"]*">Designed by François<svg/);
-    assert.match(footer, /class="h-\[9px\] w-auto shrink-0"/);
+    assert.match(footer, /class="h-\[\.65em\] w-auto shrink-0"/);
     assert.ok(footer.includes(`d="${master}"`), 'Credit uses the canonical brand geometry');
     assert.match(footer, /fill="currentColor"/);
   }

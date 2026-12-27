@@ -23,6 +23,17 @@ Next.js consumers should use `next/font/google` to provide IBM Plex font faces a
 
 ## Byline and brand credit
 
-For FPE-authored pages, the footer contains only **Designed by François** followed by the corrected FPE mark, 9 px high and aligned to the font baseline, using `currentColor`. No duplicated FPE wordmark, version text, or badge in this footer. The mark should be decorative (`aria-hidden="true"`), with the readable byline represented as text. The credit should inherit the footer's text color in dark and light modes, not introduce a colored logo or a boxed badge.
+For FPE-authored pages, the footer contains only **Designed by François** followed by the corrected FPE mark.
+
+The mark is sized and placed from the text, never in fixed pixels:
+
+| | Rule |
+|---|---|
+| Height | `0.65em`; width follows the artwork |
+| Position | bottom of the mark on the text baseline |
+| Space | `0.25em` between name and mark; the two never wrap apart |
+| Color | `currentColor` |
+
+ No duplicated FPE wordmark, version text, or badge in this footer. The mark should be decorative (`aria-hidden="true"`), with the readable byline represented as text. The credit should inherit the footer's text color in dark and light modes, not introduce a colored logo or a boxed badge.
 
 The website uses `.design-credit` and `.design-credit-mark`, and the shadcn-compatible logo registry item exports optional `FpeCredit`. Attribution is a brand/presentation pattern, **not a requirement on external consumers** of MIT-licensed FPE code.

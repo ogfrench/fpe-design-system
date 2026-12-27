@@ -35,9 +35,9 @@ export function FpeLogo({ variant = "inherit", title, ...props }: FpeLogoProps) 
 
 export function FpeCredit() {
   return (
-    <span className="inline-flex items-baseline gap-[.42em] font-sans text-[13px] font-medium leading-[1.4] text-current whitespace-nowrap">
+    <span className="inline-flex items-baseline gap-[.25em] font-sans text-[13px] font-medium leading-[1.4] text-current whitespace-nowrap">
       Designed by François
-      <FpeLogo variant="inherit" className="h-[9px] w-auto shrink-0" />
+      <FpeLogo variant="inherit" className="h-[.65em] w-auto shrink-0" />
     </span>
   )
 }
