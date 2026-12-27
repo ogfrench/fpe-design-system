@@ -14,6 +14,8 @@ All SVG marks share the exact same repaired angular FPE monogram geometry. They 
 
 `fpe-atmosphere.webp` is original procedural FPE artwork: a matte ribbon form with raking light, diffusion and grain. Regenerate it with `python3 scripts/render-artwork.py` (NumPy and Pillow). `fpe-social.jpg` is the 1200×630 share card: a screenshot of `scripts/social-card.html` in a browser at that size with IBM Plex loaded.
 
+`fpe-monolith-loop.mp4` is a silent 16-second loop of the original Blender sculpture (960 × 540, 30 fps); `fpe-monolith-poster.webp` is its matching initial frame. Six original monochrome materials unfold and close. The editable Blender source and 61 rendered WebP frames are retained separately in the owner’s production workspace.
+
 Backgrounds remain **transparent** in the SVGs for use across applications. Place them on the corresponding background, rather than encoding the background inside the symbol.
 
 Do not stretch, recolor inconsistently, crop, outline, or reconstruct the symbol.

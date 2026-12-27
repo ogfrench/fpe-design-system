@@ -1,12 +1,55 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { installs, logos, roles, swatches, typeScale } from './content';
 import { announce, prefersReducedMotion } from './feedback';
 
 export function Hero() {
+  const visual = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const [reduced, setReduced] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const [foreground, setForeground] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const query = matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => setReduced(query.matches);
+    const updateVisibility = () => setForeground(!document.hidden);
+    updateMotion();
+    updateVisibility();
+    query.addEventListener('change', updateMotion);
+    document.addEventListener('visibilitychange', updateVisibility);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    if (visual.current) observer.observe(visual.current);
+    return () => {
+      observer.disconnect();
+      query.removeEventListener('change', updateMotion);
+      document.removeEventListener('visibilitychange', updateVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    if (reduced || paused || !visible || !foreground) {
+      element.pause();
+      return;
+    }
+    let current = true;
+    element.play().catch(() => { if (current) setPaused(true); });
+    return () => { current = false; element.pause(); };
+  }, [reduced, paused, visible, foreground]);
+
   return (
       <section className="hero dark" id="top" tabIndex={-1} aria-labelledby="hero-title">
-        <img className="hero-art" src="assets/brand/fpe-atmosphere.webp" alt="A softly lit, matte ribbon form turning through charcoal shadow" width="2400" height="1350" fetchPriority="high" decoding="async" />
+        <div className="hero-visual" ref={visual}>
+          <video ref={video} className="hero-art" poster="assets/brand/fpe-monolith-poster.webp" width="960" height="540" muted loop playsInline preload="none" aria-hidden="true">
+            <source src="assets/brand/fpe-monolith-loop.mp4" type="video/mp4" />
+          </video>
+          {!reduced && <Button variant="ghost" type="button" className="hero-motion-toggle" aria-label={paused ? 'Play background animation' : 'Pause background animation'} onClick={() => setPaused(!paused)}>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d={paused ? 'M5 3l8 5-8 5z' : 'M4 3h3v10H4zm5 0h3v10H9z'} /></svg>
+          </Button>}
+        </div>
         <div className="hero-story section-wrap fpe-enter">
           <h1 id="hero-title">FPE design system</h1>
           <p className="hero-lead">I built FPE for my own websites and prototypes. It adapts its visual language to the context, and its own default is atmospheric monochrome.</p>
@@ -101,7 +144,7 @@ export function Motion() {
           <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-two"></div></div><strong>Transition</strong><span>380 ms · emphasized</span></div>
           <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-three"></div></div><strong>Brand expression</strong><span>720 ms · emphasized</span></div>
         </div>
-        <p className="motion-note">Animations play on request and respect reduced-motion settings.</p>
+        <p className="motion-note">These examples play on request and respect reduced-motion settings.</p>
         <figure className="motion-feature"><video controls preload="none" loop muted playsInline poster="assets/materials/monochrome/motion-study-poster.webp" aria-label="FPE material motion study"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Motion study</h3><p>A silent monochrome loop of light and reflections moving across liquid silver.</p><a className="text-link" href="assets/materials/monochrome/motion-study.mp4" download="fpe-motion-study.mp4">Download MP4 ↓</a></figcaption></figure>
       </section>
   );
