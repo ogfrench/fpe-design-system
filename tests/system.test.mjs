@@ -64,6 +64,22 @@ test('offline HTML embeds styles, behavior and three SVG colors',()=>{
   assert.ok(!html.includes('src="./app.js"'));
   assert.ok(!html.includes('href="./styles.css"'));
 });
+test('monolith hero keeps a local silent loop and matching offline poster', () => {
+  const html = read('dist/index.html');
+  const offline = read('dist/offline.html');
+  const hero = html.match(/<section class="hero dark"[^>]*>.*?<\/section>/s)?.[0];
+  assert.ok(hero);
+  assert.match(hero, /<video[^>]*class="hero-art"[^>]*poster="assets\/brand\/fpe-monolith-poster.webp"[^>]*>/);
+  assert.match(hero, /src="assets\/brand\/fpe-monolith-loop.mp4" type="video\/mp4"/);
+  assert.match(hero, /preload="none"/);
+  assert.doesNotMatch(hero, /\sautoplay(?:=|\s|>)/i);
+  for (const [file, mime] of [['fpe-monolith-poster.webp', 'image/webp'], ['fpe-monolith-loop.mp4', 'video/mp4']]) {
+    const source = readFileSync(new URL('../assets/brand/' + file, import.meta.url));
+    assert.deepEqual(readFileSync(new URL('../dist/assets/brand/' + file, import.meta.url)), source);
+    assert.ok(offline.includes('data:' + mime + ';base64,' + source.toString('base64')));
+    assert.ok(!offline.includes('assets/brand/' + file));
+  }
+});
 test('reduced motion, semantic interaction and security build files exist',()=>{
   assert.match(read('css/fpe-motion.css'),/prefers-reduced-motion:\s*reduce/);
   assert.match(read('site/styles.css'),/prefers-reduced-motion:\s*reduce/);

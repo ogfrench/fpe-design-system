@@ -124,7 +124,10 @@ for (const variant of ['fpe-favicon.svg', 'fpe-mark.svg', 'fpe-mark-gradient.svg
   const uri = `data:image/svg+xml;base64,${Buffer.from(content).toString('base64')}`;
   offline = offline.replaceAll(resource, uri);
 }
-offline = offline.replaceAll('assets/brand/fpe-atmosphere.webp', 'data:image/webp;base64,' + readFileSync(join(root, 'assets/brand/fpe-atmosphere.webp')).toString('base64'));
+for (const [file, type] of [['fpe-atmosphere.webp', 'image/webp'], ['fpe-monolith-poster.webp', 'image/webp'], ['fpe-monolith-loop.mp4', 'video/mp4']]) {
+  const resource = `assets/brand/${file}`;
+  offline = offline.replaceAll(resource, `data:${type};base64,` + readFileSync(join(root, resource)).toString('base64'));
+}
 const materialManifest = JSON.parse(read('assets/materials/manifest.json'));
 const monochrome = readdirSync(join(root, 'assets/materials/monochrome')).map((file) => ({ path: `assets/materials/monochrome/${file}` }));
 for (const { path } of [...materialManifest.assets, ...monochrome]) {
