@@ -97,6 +97,10 @@ test('logo downloads use tile-local color and public language is brand-agnostic'
   assert.match(html, /Use your own logo or monogram/);
   assert.match(html, /Download the plugins/);
   assert.doesNotMatch(html, /Download versioned plugin packages and checksums/);
+  assert.match(html, /<h2 id="materials-title">Material studies<\/h2><\/div>/);
+  assert.doesNotMatch(html, /shown with the FPE monogram as an example/);
+  assert.match(read('site/Materials.tsx'), /src=\{selected\.art\}/);
+  assert.match(read('site/Materials.tsx'), /href=\{selected\.mark\}/);
 });
 test('reduced motion, semantic interaction and security build files exist',()=>{
   assert.match(read('css/fpe-motion.css'),/prefers-reduced-motion:\s*reduce/);
