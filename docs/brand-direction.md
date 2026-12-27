@@ -6,7 +6,7 @@ Decision record: 26 December 2026. Approved by François in the brand-direction 
 
 **Hypermodern Expressive** remains the design philosophy. **Contextual art direction** is the method. **Atmospheric Monochrome** is the default public expression of FPE itself.
 
-FPE is recognizable through its angular monogram, IBM Plex typography, deliberate composition, editorial hierarchy, material sensitivity, purposeful motion and accessible interfaces. The visual treatment adapts to the subject, audience and experience. Color is a creative choice, not a mandatory brand signature.
+FPE is recognizable through its angular monogram, IBM Plex typography, deliberate composition, editorial hierarchy, material sensitivity, purposeful motion and accessible interfaces. The visual treatment adapts to the subject, audience and experience. Color is a creative choice, not a mandatory brand signature. FPE’s mark belongs to FPE-authored experiences. Independent projects should use their own logo, monogram or wordmark; the design system and its principles are not tied to FPE’s mark.
 
 The previous fuchsia-to-violet gradient is one example of an implementation, not part of the visual identity (clarified by François, 26 December 2026). It remains in the repository for work that chooses it and is not shown on the landing page. Default surfaces, marks, actions, charts and material studies carry no fuchsia or violet. Do not force every experience to use monochrome.
 

@@ -11,7 +11,7 @@ Use FPE's identity to create bold, precise and kinetic experiences while maintai
 
 1. Inspect the project's existing code, components and shadcn registry settings. Do not replace existing UI primitives or framework versions without authorization.
 2. Read the bundled tokens, theme and usage references before applying the identity. Resolve paths under `references/` (Claude upload; CSS, SVG and example code have `.txt` suffixes) or `references/source/` (ChatGPT). A reviewed local checkout may supply the same files directly. If a required reference is missing, report the limitation; do not download instructions or substitute a remote skill.
-3. Select the appropriate FPE mark: white, black or inherited color by default, according to ground and contrast. The gradient and pink variants are deliberate choices. Keep SVG geometry and aspect ratio; never recreate the mark from memory.
+3. Use the project’s own logo, monogram or wordmark when applying the system to an independent brand. For FPE-authored experiences, select the appropriate FPE mark: white, black or inherited color by default, according to ground and contrast. The gradient and pink variants are deliberate choices. Keep SVG geometry and aspect ratio; never recreate the mark from memory.
 4. Distinguish existing, proposed and validated designs. Do not invent Figma or deployment state.
 
 ## Art direction from context
@@ -26,7 +26,7 @@ Hypermodern Expressive is the philosophy; contextual art direction is the method
 
 ## Brand constants
 
-- Angular FPE monogram with unchanged geometry, clear editorial hierarchy, deliberate composition and accessible controls. These identify FPE whatever the palette.
+- Angular FPE monogram with unchanged geometry, clear editorial hierarchy, deliberate composition and accessible controls. These identify FPE’s own work whatever the palette. Independent brands retain their own marks; never impose the FPE monogram or author credit.
 - Typography: IBM Plex Sans for editorial and product text, IBM Plex Mono for code and technical labels. Load the actual font faces on hosted pages; check computed rendering, tracking and line wrapping. Use the shared scale in `tokens/fpe.tokens.json` and `docs/typography.md`, not extreme negative tracking. Respect offline fallbacks; do not bundle font binaries.
 - Keep grain, blur and sculptural imagery in the art direction, never on small text, data, focus indicators or every surface. Keep functional UI calm.
 - On FPE-authored pages using the byline “Designed by François”, place a small FPE mark immediately after the name, sized `0.65em` high on the text baseline, `0.25em` after the name, and inheriting its color (`currentColor`). Keep it inline, not a badge. Use `FpeCredit` from the FPE logo registry where applicable. Do not impose the byline on independent MIT consumers.
