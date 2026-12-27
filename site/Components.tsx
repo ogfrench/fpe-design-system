@@ -11,14 +11,14 @@ const field = 'h-auto focus-visible:ring-0 md:text-[13px]';
 const labelText = 'leading-[var(--fpe-leading-body)]';
 
 export function Components() {
-  const [feedback, setFeedback] = useState('Select an action to see its feedback.');
+  const [feedback, setFeedback] = useState('Try one of the buttons.');
   const [response, setResponse] = useState('This is a demo. No data is submitted.');
 
   return (
     <section id="components" tabIndex={-1} className="content-section section-wrap" aria-labelledby="components-title">
       <div className="section-heading">
         <h2 id="components-title">Components</h2>
-        <p>These shadcn/ui components use the FPE theme. Try them to check states and feedback.</p>
+        <p>I use shadcn/ui components with the FPE theme. Try them below.</p>
       </div>
       <div className="component-grid">
         <article className="specimen specimen-controls">
@@ -53,7 +53,7 @@ export function Components() {
               </Badge>
             ))}
           </ul>
-          <p className="specimen-caption">Each status has its own icon and word, so it reads without color. Failed is inverted to stand out.</p>
+          <p className="specimen-caption">Icons and labels make each status recognizable without color.</p>
         </article>
       </div>
       <details className="component-detail">

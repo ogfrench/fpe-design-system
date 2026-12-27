@@ -31,7 +31,7 @@ export function Materials() {
     <section id="materials" tabIndex={-1} className="content-section section-wrap" aria-labelledby="materials-title">
       <div className="section-heading">
         <h2 id="materials-title">Material studies</h2>
-        <p>Six studies in form and surface under one light, each with a matching FPE monogram. Choose the material that says something about the subject, and keep text on quiet ground.</p>
+        <p>Six material studies, each with a matching FPE monogram.</p>
       </div>
       <div className="material-explorer">
         <div className="material-main">
@@ -65,7 +65,7 @@ export function Materials() {
       </div>
       <details className="material-archive">
         <summary>Earlier studies</summary>
-        <p>The original color research. Kept for work that calls for color; not part of the default identity.</p>
+        <p>Earlier experiments with color and reflections.</p>
         <ul>
           {earlierStudies.map((study) => (
             <li key={study.name}>

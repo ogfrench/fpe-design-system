@@ -32,7 +32,7 @@ function useTheme() {
 
 const quiet = 'h-auto rounded-none focus-visible:ring-0';
 
-export function Header() {
+export function Header({ motionAvailable, motionPaused, onToggleMotion }: { motionAvailable: boolean; motionPaused: boolean; onToggleMotion: () => void }) {
   const [theme, toggleTheme] = useTheme();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -82,6 +82,9 @@ export function Header() {
         ))}
       </nav>
       <div className="header-actions">
+        {motionAvailable && <Button variant="ghost" type="button" className={`motion-toggle ${quiet}`} id="motion-toggle" aria-label={motionPaused ? 'Resume motion' : 'Pause motion'} onClick={onToggleMotion}>
+          {motionPaused ? 'Motion off' : 'Motion on'}
+        </Button>}
         <Button variant="ghost" className={`theme-toggle ${quiet}`} id="theme-toggle" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} onClick={toggleTheme}>
           <svg className="control-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
