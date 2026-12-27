@@ -556,6 +556,8 @@ test('editorial guide keeps the practice prompt collapsed and uses atmospheric m
   assert.match(html, /<div class="ai-hiring future-thinking"><h3 class="gradient">/);
   assert.match(html, /<stop class="beam-mid" offset="\.46" stop-color="#a6a6ab">/);
   assert.doesNotMatch(html, /GvW4TTJeFUk|photographers sharing/i);
+  assert.match(html, /images\.unsplash\.com\/photo-1776779399573-0c19831317df/);
+  assert.doesNotMatch(html, /unsplash\.com\/photos\/l16OjjNeGYk\/download/);
   assert.match(html, /\.resources\{display:block;max-width:820px\}/);
   const cover = readFileSync(new URL('../assets/brand/fpe-guide-cover.webp', import.meta.url));
   assert.ok(html.includes('data:image/webp;base64,' + cover.toString('base64')));
