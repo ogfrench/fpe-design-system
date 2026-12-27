@@ -31,7 +31,6 @@ export function Materials() {
     <section id="materials" tabIndex={-1} className="content-section section-wrap" aria-labelledby="materials-title">
       <div className="section-heading">
         <h2 id="materials-title">Material studies</h2>
-        <p>Six material studies, shown with the FPE monogram as an example.</p>
       </div>
       <div className="material-explorer">
         <div className="material-main">
