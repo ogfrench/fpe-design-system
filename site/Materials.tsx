@@ -75,7 +75,7 @@ export function Materials() {
                 <img src={study.art} alt={study.alt} width={1440} height={810} loading="lazy" decoding="async" />
                 <figcaption>
                   <strong>{study.name}</strong>
-                  <a className="text-link" href={study.art} download={study.file} aria-label={`Download ${study.name} artwork (WebP)`}>WebP <span aria-hidden="true">↓</span></a>
+                  <a className="text-link study-download" href={study.art} download={study.file} aria-label={`Download ${study.name} artwork (WebP)`}><span aria-hidden="true">↓</span></a>
                 </figcaption>
               </figure>
             ))}
