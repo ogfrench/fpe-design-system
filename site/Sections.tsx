@@ -145,7 +145,7 @@ export function Motion() {
           <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-three"></div></div><strong>Brand expression</strong><span>720 ms · emphasized</span></div>
         </div>
         <p className="motion-note">These examples play on request and respect reduced-motion settings.</p>
-        <figure className="motion-feature"><video controls preload="none" loop muted playsInline poster="assets/materials/monochrome/motion-study-poster.webp" aria-label="FPE material motion study"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Motion study</h3><p>A silent monochrome loop of light and reflections moving across liquid silver.</p><a className="text-link" href="assets/materials/monochrome/motion-study.mp4" download="fpe-motion-study.mp4">Download MP4 ↓</a></figcaption></figure>
+        <figure className="motion-feature"><video controls preload="none" loop muted playsInline width={1280} height={720} poster="assets/materials/monochrome/motion-study-poster.webp" aria-label="FPE material motion study"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Motion study</h3><p>A silent monochrome loop of light and reflections moving across liquid silver.</p><a className="text-link" href="assets/materials/monochrome/motion-study.mp4" download="fpe-motion-study.mp4">Download MP4 ↓</a></figcaption></figure>
       </section>
   );
 }
