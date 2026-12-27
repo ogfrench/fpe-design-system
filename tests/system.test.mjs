@@ -73,6 +73,9 @@ test('monolith hero keeps a local silent loop and matching offline poster', () =
   assert.match(hero, /src="assets\/brand\/fpe-monolith-loop.mp4" type="video\/mp4"/);
   assert.match(hero, /preload="none"/);
   assert.doesNotMatch(hero, /\sautoplay(?:=|\s|>)/i);
+  assert.doesNotMatch(hero, /hero-motion-toggle|Pause motion/);
+  assert.match(read('site/Header.tsx'), /id="motion-toggle"[^>]*Pause motion/);
+  assert.match(read('site/App.tsx'), /<Header motionAvailable=\{!reduced\} motionPaused=\{paused\}/);
   for (const [file, mime] of [['fpe-monolith-poster.webp', 'image/webp'], ['fpe-monolith-loop.mp4', 'video/mp4']]) {
     const source = readFileSync(new URL('../assets/brand/' + file, import.meta.url));
     assert.deepEqual(readFileSync(new URL('../dist/assets/brand/' + file, import.meta.url)), source);
@@ -572,8 +575,8 @@ test('material research is recovered exactly and the hosted and offline examples
   assert.equal(options.length, 6);
   assert.equal(options.filter((tag) => tag.includes('aria-pressed="true"')).length, 1);
   assert.match(page, /id="material-download"/);
-  assert.match(page, /<video controls="" preload="none"/);
-  assert.match(page, /<video controls=""[^>]*width="1280" height="720"[^>]*motion-study-poster\.webp/);
+  assert.doesNotMatch(page, /<video[^>]*\scontrols(?:=|\s|>)/);
+  assert.match(page, /<video[^>]*preload="none"[^>]*width="1280" height="720"[^>]*motion-study-poster\.webp/);
   assert.match(read('site/styles.css'), /\.motion-feature video \{[^}]*width: 100%; height: auto;[^}]*aspect-ratio: 16\/9; object-fit: contain/);
   assert.match(page, /assets\/materials\/monochrome\/motion-study\.mp4/);
   assert.doesNotMatch(page, /fpe-motion-study\.mp4"[^>]*type="video|shader-poster/);
@@ -609,7 +612,7 @@ test('every material study ships with art, thumbnail and monogram, and works off
   assert.match(page, /<details class="material-archive"><summary>Earlier studies<\/summary>/);
 });
 
-test('editorial navigation is clear, material frames are filled and motion is opt-in', () => {
+test('editorial navigation is clear, material frames are filled and motion is viewport-controlled', () => {
   const page = read('dist/index.html');
   const css = read('site/styles.css');
   const hero = page.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)?.[1];
@@ -625,7 +628,9 @@ test('editorial navigation is clear, material frames are filled and motion is op
   }
   assert.match(read('LICENSE'), /assets\/brand\/ and assets\/materials\//);
   assert.match(read('LICENSES/BRAND-ASSETS.md'), /`assets\/brand\/` and `assets\/materials\/`/);
-  assert.match(page, /id="play-motion"/);
+  assert.doesNotMatch(page, /id="play-motion"/);
+  assert.match(read('site/App.tsx'), /<Motion enabled=\{!reduced && !paused\}/);
+  assert.match(read('site/Sections.tsx'), /observer\.observe\(film\.current\)/);
   assert.doesNotMatch(page, /motion-grid is-playing/);
   assert.doesNotMatch(css, /\.motion-(?:one|two|three) \{[^}]*infinite/);
   assert.match(page, /<path d="M22 80H618" stroke="#F6F6F8"/);
@@ -644,16 +649,9 @@ test('the built reference satisfies the style policy and keeps its public script
   assert.match(offline, /<script type="module">/);
 });
 
-test('the reference page documents the color and type values defined by the tokens', () => {
+test('the reference page documents typography without a redundant semantic swatch gallery', () => {
   const page = read('dist/index.html');
-  const css = read('site/styles.css');
-  const roles = [...page.matchAll(/class="role-chip role-([\w-]+)"><\/span><code>--([\w-]+)<\/code>/g)];
-  assert.equal(roles.length, 8);
-  for (const [, chip, name] of roles) {
-    assert.equal(chip, name);
-    assert.ok(token.semantic.light[name], name);
-    assert.ok(css.includes(`.role-${name} { background: var(--${name}); }`), name);
-  }
+  assert.doesNotMatch(page, /id="roles-title"|class="role-chip/);
   const { size, weight, leading } = token.typography;
   for (const type of ['display', 'heading', 'subheading', 'body']) {
     const spec = `${size[type].$value} / ${weight[type].$value} / ${leading[type].$value}`;

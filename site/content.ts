@@ -19,23 +19,21 @@ export const swatches = [
   { swatch: 'swatch-white', name: 'White', values: ['#FFFFFF'] },
 ];
 
-export const roles = ['background', 'foreground', 'card', 'muted', 'muted-foreground', 'border', 'accent', 'destructive'];
-
 export const typeScale = [
   ['display', 'Display', 'Graphite', '100px / 600 / 1.13'],
   ['heading', 'Heading', 'Liquid silver', '68px / 600 / 1.17'],
-  ['subheading', 'Subheading', 'Polished metal that bends the studio around it', '22px / 600 / 1.34'],
-  ['body', 'Body', 'Color follows the brief, not a signature.', '16px / 400 / 1.6'],
+  ['subheading', 'Subheading', 'Polished silver with soft reflections', '22px / 600 / 1.34'],
+  ['body', 'Body', 'Color depends on the project.', '16px / 400 / 1.6'],
   ['mono', 'Label, Plex Mono', '160 ms · standard', '12px / 500'],
 ] as const;
 
 export const materials = [
-  { name: 'Liquid silver', description: 'Polished metal that bends the studio around it.', use: 'Launch moments and hero art.', art: 'assets/materials/monochrome/liquid-silver.webp', thumb: 'assets/materials/monochrome/liquid-silver-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-liquid-silver.png', filename: 'fpe-liquid-silver.png' },
-  { name: 'Porcelain', description: 'Matte white ceramic under one raking light.', use: 'Quiet product surfaces and editorial covers.', art: 'assets/materials/monochrome/porcelain.webp', thumb: 'assets/materials/monochrome/porcelain-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-porcelain.png', filename: 'fpe-porcelain.png' },
-  { name: 'Silk', description: 'Folded fabric with a low satin sheen.', use: 'Backgrounds that need room for type.', art: 'assets/materials/monochrome/silk.webp', thumb: 'assets/materials/monochrome/silk-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-silk.png', filename: 'fpe-silk.png' },
+  { name: 'Liquid silver', description: 'Polished silver with soft reflections.', use: 'Hero images and introductions.', art: 'assets/materials/monochrome/liquid-silver.webp', thumb: 'assets/materials/monochrome/liquid-silver-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-liquid-silver.png', filename: 'fpe-liquid-silver.png' },
+  { name: 'Porcelain', description: 'Matte white ceramic under one raking light.', use: 'Product images and editorial covers.', art: 'assets/materials/monochrome/porcelain.webp', thumb: 'assets/materials/monochrome/porcelain-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-porcelain.png', filename: 'fpe-porcelain.png' },
+  { name: 'Silk', description: 'Folded fabric with a low satin sheen.', use: 'Backgrounds with text.', art: 'assets/materials/monochrome/silk.webp', thumb: 'assets/materials/monochrome/silk-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-silk.png', filename: 'fpe-silk.png' },
   { name: 'Smoked glass', description: 'Translucent volume with bright edges.', use: 'Layered systems and overlays.', art: 'assets/materials/monochrome/smoked-glass.webp', thumb: 'assets/materials/monochrome/smoked-glass-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-smoked-glass.png', filename: 'fpe-smoked-glass.png' },
   { name: 'Graphite', description: 'Brushed dark metal with a directional highlight.', use: 'Technical and engineering subjects.', art: 'assets/materials/monochrome/graphite.webp', thumb: 'assets/materials/monochrome/graphite-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-graphite.png', filename: 'fpe-graphite.png' },
-  { name: 'Pumice', description: 'Porous stone, rough and dry.', use: 'Grounded, physical or archival subjects.', art: 'assets/materials/monochrome/pumice.webp', thumb: 'assets/materials/monochrome/pumice-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-pumice.png', filename: 'fpe-pumice.png' },
+  { name: 'Pumice', description: 'Porous stone, rough and dry.', use: 'Physical textures and archival subjects.', art: 'assets/materials/monochrome/pumice.webp', thumb: 'assets/materials/monochrome/pumice-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-pumice.png', filename: 'fpe-pumice.png' },
 ];
 
 export const earlierStudies = [
