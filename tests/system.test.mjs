@@ -642,9 +642,12 @@ test('every material study ships with art, thumbnail and monogram, and works off
     assert.deepEqual(readFileSync(new URL('../dist/assets/materials/studies/' + file, import.meta.url)), source);
     assert.ok(offline.includes('data:image/webp;base64,' + source.toString('base64')));
     assert.ok(page.includes(`href="assets/materials/studies/${file}" download="${file}"`));
+    const download = page.match(new RegExp(`<a class="text-link study-download" href="assets/materials/studies/${file.replace('.', '\\.')}" download="${file}" aria-label="Download [^"]+ artwork \\(WebP\\)">(<span aria-hidden="true">↓</span>)<\\/a>`));
+    assert.ok(download, `Arrow-only accessible download for ${file}`);
   }
   assert.equal((page.match(/class="form-study"/g) ?? []).length, formFiles.length);
   assert.match(read('site/styles.css'), /\.form-study img \{[^}]*aspect-ratio: 16\/9; object-fit: contain/);
+  assert.match(read('site/styles.css'), /\.form-study \.study-download \{[^}]*min-width: 44px/);
   assert.doesNotMatch(offline, /assets\/materials\/studies\//);
 });
 

@@ -239,6 +239,8 @@ h1 { max-width: 11ch; font-size: clamp(58px, 6.25vw, 106px); }
 .form-study img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; background: var(--fpe-void); }
 .form-study figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 6px; }
 .form-study strong { font-size: 15px; font-weight: 600; }
+.form-study .study-download { min-width: 44px; justify-content: center; text-decoration: none; }
+.form-study .study-download > span { font-size: 18px; }
 @media (max-width: 620px) { .form-studies-grid { grid-template-columns: 1fr; gap: 24px; } }
 .material-archive { margin-top: 40px; border-block: 1px solid var(--border); }
 .material-archive summary { min-height: 52px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
