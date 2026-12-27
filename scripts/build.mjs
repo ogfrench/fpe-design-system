@@ -97,7 +97,22 @@ for (const file of ['fpe-theme.css', 'fpe-motion.css']) {
 cpSync(join(root, 'assets', 'brand'), join(root, 'dist', 'assets', 'brand'), { recursive: true });
 cpSync(join(root, 'assets', 'materials'), join(root, 'dist', 'assets', 'materials'), { recursive: true });
 const examplePath = 'implementations/ai-first-design-guide/index.html';
-write('dist/' + examplePath, read(examplePath));
+const exampleView = 'implementations/ai-first-design-guide/view.html';
+const exampleSource = read(examplePath);
+write('dist/' + examplePath, exampleSource);
+const exampleStyles = [...exampleSource.matchAll(/<style(?: [^>]*)?>([\s\S]*?)<\/style>/g)].map((match) => match[1]);
+const exampleScripts = [...exampleSource.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
+assert(exampleStyles.length && exampleScripts.length === 1, 'Expected standalone guide styles and script');
+assert(!/<[^>]+\sstyle="/.test(exampleSource), 'Guide must use class-based styles for hosted CSP');
+const guideDir = 'dist/implementations/ai-first-design-guide/';
+write(guideDir + 'guide.css', exampleStyles.join('\n') + '\n.guide-download{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:18px;text-decoration:underline;text-underline-offset:4px;font-weight:600}\n');
+write(guideDir + 'guide.js', exampleScripts[0]);
+const hosted = exampleSource
+  .replace(/<style(?: [^>]*)?>[\s\S]*?<\/style>/g, '')
+  .replace('</head>', '<link rel="stylesheet" href="guide.css"></head>')
+  .replace(/<script>[\s\S]*?<\/script>/, '<script src="guide.js"></script>')
+  .replace('<a class="action" href="#applying">Start here <span aria-hidden="true">↘</span></a>', '<a class="action" href="#applying">Start here <span aria-hidden="true">↘</span></a><a class="guide-download" href="index.html" download="Applying-in-an-AI-first-Design-World.html">Download HTML</a>');
+write('dist/' + exampleView, hosted);
 mkdirSync(join(root, 'dist', 'r'), { recursive: true });
 for (const item of registry.items) {
   const expanded = structuredClone(item);
@@ -136,5 +151,9 @@ for (const { path } of [...materialManifest.assets, ...monochrome]) {
   const uri = 'data:' + type + ';base64,' + readFileSync(join(root, path)).toString('base64');
   offline = offline.replaceAll(path, uri);
 }
-offline = offline.replaceAll(examplePath, 'data:text/html;base64,' + Buffer.from(read(examplePath)).toString('base64'));
+const offlineExample = 'data:text/html;base64,' + Buffer.from(exampleSource).toString('base64');
+const exampleLink = `href="${exampleView}">Open example<!-- --> <span aria-hidden="true">↗</span>`;
+assert(offline.includes(exampleLink), "Missing offline example link");
+offline = offline.replace(exampleLink, `href="${exampleView}" download="Applying-in-an-AI-first-Design-World.html">Download example<!-- --> <span aria-hidden="true">↓</span>`);
+offline = offline.replaceAll(exampleView, offlineExample);
 write('dist/offline.html', offline);

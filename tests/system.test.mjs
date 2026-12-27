@@ -74,7 +74,11 @@ test('monolith hero keeps a local silent loop and matching offline poster', () =
   assert.match(hero, /preload="none"/);
   assert.doesNotMatch(hero, /\sautoplay(?:=|\s|>)/i);
   assert.doesNotMatch(hero, /hero-motion-toggle|Pause motion/);
-  assert.match(read('site/Header.tsx'), /id="motion-toggle"[^>]*Pause motion/);
+  assert.match(read('site/Header.tsx'), /className="sheet-motion" id="motion-toggle"[^\n]*Pause animations/);
+  assert.doesNotMatch(read('site/Header.tsx'), /Motion on|Motion off/);
+  assert.match(html, /class="site-header is-over-hero"/);
+  assert.match(read('site/styles.css'), /\.site-header\.is-over-hero \{[^}]*background: transparent/);
+  assert.match(read('site/styles.css'), /margin-bottom: calc\(-1 \* var\(--header-height\)\)/);
   assert.match(read('site/App.tsx'), /<Header motionAvailable=\{!reduced\} motionPaused=\{paused\}/);
   for (const [file, mime] of [['fpe-monolith-poster.webp', 'image/webp'], ['fpe-monolith-loop.mp4', 'video/mp4']]) {
     const source = readFileSync(new URL('../assets/brand/' + file, import.meta.url));
@@ -89,6 +93,8 @@ test('reduced motion, semantic interaction and security build files exist',()=>{
   assert.match(read('dist/index.html'),/class="skip-link"/);
   assert.match(read('dist/index.html'),/aria-live="polite"/);
   assert.match(read('netlify.toml'),/Content-Security-Policy/);
+  assert.match(read('netlify.toml'), /script-src 'self'; style-src 'self' https:\/\/fonts.googleapis.com; img-src 'self' data: https:\/\/images.unsplash.com;/);
+  assert.doesNotMatch(read('netlify.toml'), /unsafe-inline|unsafe-eval/);
   assert.match(read('netlify.toml'),/publish = "dist"/);
 });
 test('ChatGPT and Claude packages expose the same named FPE skill',()=>{
@@ -593,6 +599,15 @@ test('material research is recovered exactly and the hosted and offline examples
   assert.match(offline, /data:video\/mp4;base64,/);
   assert.match(offline, /data:text\/html;base64,/);
   assert.equal(read('dist/implementations/ai-first-design-guide/index.html'), read('implementations/ai-first-design-guide/index.html'));
+  const view = read('dist/implementations/ai-first-design-guide/view.html');
+  assert.match(page, /href="implementations\/ai-first-design-guide\/view.html">Open example/);
+  assert.match(view, /href="index.html" download="Applying-in-an-AI-first-Design-World.html">Download HTML/);
+  assert.match(view, /<link rel="stylesheet" href="guide.css">/);
+  assert.match(view, /<script src="guide.js"><\/script>/);
+  assert.doesNotMatch(view, /<style[\s>]|<script>|<[^>]+\sstyle="/);
+  assert.ok(read('dist/implementations/ai-first-design-guide/guide.css').includes('.guide-prompt-note'));
+  assert.ok(read('dist/implementations/ai-first-design-guide/guide.js').includes('data-time'));
+  assert.match(offline, /download="Applying-in-an-AI-first-Design-World.html">Download example/);
 });
 
 

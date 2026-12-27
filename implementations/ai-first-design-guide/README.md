@@ -2,7 +2,7 @@
 
 An editorial learning experience for people applying to strategic design agencies. It combines a fictional music-discovery case, strategic reasoning, an AI-enabled case exercise, a methods library and practical presentation advice.
 
-Open `index.html` directly in a modern browser, or serve this directory as a static site. No build step, backend, credentials or application dependencies are required. Photographs and hosted IBM Plex fonts need internet access; the page has font and image fallbacks. Photography source links are in the footer credits.
+Open the hosted example from the FPE reference or download `index.html` and open it directly in a modern browser. The build generates the hosted view from the same standalone source, with external CSS and JavaScript for the site security policy. No build step, backend, credentials or application dependencies are required. Photographs and hosted IBM Plex fonts need internet access; the page has font and image fallbacks. Photography source links are in the footer credits.
 
 ## Design decisions
 

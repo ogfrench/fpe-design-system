@@ -36,6 +36,7 @@ export function Header({ motionAvailable, motionPaused, onToggleMotion }: { moti
   const [theme, toggleTheme] = useTheme();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [overHero, setOverHero] = useState(true);
   const header = useRef<HTMLElement>(null);
   const target = useRef<HTMLElement | null>(null);
   const openRef = useRef(open);
@@ -45,7 +46,9 @@ export function Header({ motionAvailable, motionPaused, onToggleMotion }: { moti
     let lastY = Math.max(0, scrollY);
     let direction = 0;
     let travel = 0;
+    const updateHero = () => setOverHero((document.getElementById('top')?.getBoundingClientRect().bottom ?? 0) > (header.current?.offsetHeight ?? 0));
     const onScroll = () => {
+      updateHero();
       const y = Math.max(0, scrollY);
       const delta = y - lastY;
       lastY = y;
@@ -61,30 +64,29 @@ export function Header({ motionAvailable, motionPaused, onToggleMotion }: { moti
     };
     const wide = matchMedia('(max-width: 960px)');
     const close = () => setOpen(false);
+    updateHero();
+    addEventListener('resize', updateHero);
     addEventListener('scroll', onScroll, { passive: true });
     wide.addEventListener('change', close);
     return () => {
       removeEventListener('scroll', onScroll);
+      removeEventListener('resize', updateHero);
       wide.removeEventListener('change', close);
     };
   }, []);
 
   return (
-    <header ref={header} className={hidden ? 'site-header is-hidden' : 'site-header'} onFocus={() => setHidden(false)}>
+    <header ref={header} className={['site-header', hidden && 'is-hidden', overHero && 'is-over-hero'].filter(Boolean).join(' ')} onFocus={() => setHidden(false)}>
       <a className="brand" href="#top" aria-label="FPE Design System, home">
         <img className="brand-mark" src="assets/brand/fpe-mark-white.svg" alt="" width="31" height="26" />
         <span>FPE</span>
       </a>
-      <span className="brand-context">Design system</span>
       <nav className="main-nav" aria-label="Main navigation">
         {sections.map(([id, label]) => (
           <a key={id} href={`#${id}`}>{label}</a>
         ))}
       </nav>
       <div className="header-actions">
-        {motionAvailable && <Button variant="ghost" type="button" className={`motion-toggle ${quiet}`} id="motion-toggle" aria-label={motionPaused ? 'Resume motion' : 'Pause motion'} onClick={onToggleMotion}>
-          {motionPaused ? 'Motion off' : 'Motion on'}
-        </Button>}
         <Button variant="ghost" className={`theme-toggle ${quiet}`} id="theme-toggle" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} onClick={toggleTheme}>
           <svg className="control-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -92,9 +94,6 @@ export function Header({ motionAvailable, motionPaused, onToggleMotion }: { moti
           </svg>
           <span id="theme-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
         </Button>
-        <a className="github-link" href="https://github.com/ogfrench/fpe-design-system" target="_blank" rel="noopener noreferrer">
-          GitHub <span aria-hidden="true">↗</span>
-        </a>
         <Sheet
           open={open}
           onOpenChange={(next) => {
@@ -126,6 +125,7 @@ export function Header({ motionAvailable, motionPaused, onToggleMotion }: { moti
                 </a>
               ))}
               <a href="https://github.com/ogfrench/fpe-design-system" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              {motionAvailable && <Button variant="ghost" type="button" className="sheet-motion" id="motion-toggle" onClick={onToggleMotion}>{motionPaused ? 'Resume animations' : 'Pause animations'}</Button>}
             </nav>
           </SheetContent>
         </Sheet>
