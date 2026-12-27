@@ -97,7 +97,22 @@ for (const file of ['fpe-theme.css', 'fpe-motion.css']) {
 cpSync(join(root, 'assets', 'brand'), join(root, 'dist', 'assets', 'brand'), { recursive: true });
 cpSync(join(root, 'assets', 'materials'), join(root, 'dist', 'assets', 'materials'), { recursive: true });
 const examplePath = 'implementations/ai-first-design-guide/index.html';
-write('dist/' + examplePath, read(examplePath));
+const exampleView = 'implementations/ai-first-design-guide/view.html';
+const exampleSource = read(examplePath);
+write('dist/' + examplePath, exampleSource);
+const exampleStyles = [...exampleSource.matchAll(/<style(?: [^>]*)?>([\s\S]*?)<\/style>/g)].map((match) => match[1]);
+const exampleScripts = [...exampleSource.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
+assert(exampleStyles.length && exampleScripts.length === 1, 'Expected standalone guide styles and script');
+assert(!/<[^>]+\sstyle="/.test(exampleSource), 'Guide must use class-based styles for hosted CSP');
+const guideDir = 'dist/implementations/ai-first-design-guide/';
+write(guideDir + 'guide.css', exampleStyles.join('\n') + '\n.guide-download{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:18px;text-decoration:underline;text-underline-offset:4px;font-weight:600}\n');
+write(guideDir + 'guide.js', exampleScripts[0]);
+const hosted = exampleSource
+  .replace(/<style(?: [^>]*)?>[\s\S]*?<\/style>/g, '')
+  .replace('</head>', '<link rel="stylesheet" href="guide.css"></head>')
+  .replace(/<script>[\s\S]*?<\/script>/, '<script src="guide.js"></script>')
+  .replace('<a class="action" href="#applying">Start here <span aria-hidden="true">↘</span></a>', '<a class="action" href="#applying">Start here <span aria-hidden="true">↘</span></a><a class="guide-download" href="index.html" download="Applying-in-an-AI-first-Design-World.html">Download HTML</a>');
+write('dist/' + exampleView, hosted);
 mkdirSync(join(root, 'dist', 'r'), { recursive: true });
 for (const item of registry.items) {
   const expanded = structuredClone(item);
@@ -124,17 +139,22 @@ for (const variant of ['fpe-favicon.svg', 'fpe-mark.svg', 'fpe-mark-gradient.svg
   const uri = `data:image/svg+xml;base64,${Buffer.from(content).toString('base64')}`;
   offline = offline.replaceAll(resource, uri);
 }
-for (const [file, type] of [['fpe-atmosphere.webp', 'image/webp'], ['fpe-monolith-poster.webp', 'image/webp'], ['fpe-monolith-loop.mp4', 'video/mp4']]) {
+for (const [file, type] of [['fpe-atmosphere.webp', 'image/webp'], ['fpe-monolith-poster.webp', 'image/webp'], ['fpe-monolith-loop.mp4', 'video/mp4'], ['fpe-guide-cover.webp', 'image/webp']]) {
   const resource = `assets/brand/${file}`;
   offline = offline.replaceAll(resource, `data:${type};base64,` + readFileSync(join(root, resource)).toString('base64'));
 }
 const materialManifest = JSON.parse(read('assets/materials/manifest.json'));
 const monochrome = readdirSync(join(root, 'assets/materials/monochrome')).map((file) => ({ path: `assets/materials/monochrome/${file}` }));
-for (const { path } of [...materialManifest.assets, ...monochrome]) {
+const studies = readdirSync(join(root, 'assets/materials/studies')).map((file) => ({ path: `assets/materials/studies/${file}` }));
+for (const { path } of [...materialManifest.assets, ...monochrome, ...studies]) {
   if (!offline.includes(path)) continue;
   const type = path.endsWith('.webp') ? 'image/webp' : path.endsWith('.png') ? 'image/png' : 'video/mp4';
   const uri = 'data:' + type + ';base64,' + readFileSync(join(root, path)).toString('base64');
   offline = offline.replaceAll(path, uri);
 }
-offline = offline.replaceAll(examplePath, 'data:text/html;base64,' + Buffer.from(read(examplePath)).toString('base64'));
+const offlineExample = 'data:text/html;base64,' + Buffer.from(exampleSource).toString('base64');
+const exampleLink = `href="${exampleView}">Open example<!-- --> <span aria-hidden="true">↗</span>`;
+assert(offline.includes(exampleLink), "Missing offline example link");
+offline = offline.replace(exampleLink, `href="${exampleView}" download="Applying-in-an-AI-first-Design-World.html">Download example<!-- --> <span aria-hidden="true">↓</span>`);
+offline = offline.replaceAll(exampleView, offlineExample);
 write('dist/offline.html', offline);

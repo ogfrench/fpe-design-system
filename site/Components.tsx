@@ -18,7 +18,7 @@ export function Components() {
     <section id="components" tabIndex={-1} className="content-section section-wrap" aria-labelledby="components-title">
       <div className="section-heading">
         <h2 id="components-title">Components</h2>
-        <p>I use shadcn/ui components with the FPE theme. Try them below.</p>
+        <p>The FPE theme uses shadcn/ui components. Try them below.</p>
       </div>
       <div className="component-grid">
         <article className="specimen specimen-controls">

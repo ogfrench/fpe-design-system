@@ -74,7 +74,11 @@ test('monolith hero keeps a local silent loop and matching offline poster', () =
   assert.match(hero, /preload="none"/);
   assert.doesNotMatch(hero, /\sautoplay(?:=|\s|>)/i);
   assert.doesNotMatch(hero, /hero-motion-toggle|Pause motion/);
-  assert.match(read('site/Header.tsx'), /id="motion-toggle"[^>]*Pause motion/);
+  assert.match(read('site/Header.tsx'), /className="sheet-motion" id="motion-toggle"[^\n]*Pause animations/);
+  assert.doesNotMatch(read('site/Header.tsx'), /Motion on|Motion off/);
+  assert.match(html, /class="site-header is-over-hero"/);
+  assert.match(read('site/styles.css'), /\.site-header\.is-over-hero \{[^}]*background: transparent/);
+  assert.match(read('site/styles.css'), /margin-bottom: calc\(-1 \* var\(--header-height\)\)/);
   assert.match(read('site/App.tsx'), /<Header motionAvailable=\{!reduced\} motionPaused=\{paused\}/);
   for (const [file, mime] of [['fpe-monolith-poster.webp', 'image/webp'], ['fpe-monolith-loop.mp4', 'video/mp4']]) {
     const source = readFileSync(new URL('../assets/brand/' + file, import.meta.url));
@@ -89,6 +93,8 @@ test('reduced motion, semantic interaction and security build files exist',()=>{
   assert.match(read('dist/index.html'),/class="skip-link"/);
   assert.match(read('dist/index.html'),/aria-live="polite"/);
   assert.match(read('netlify.toml'),/Content-Security-Policy/);
+  assert.match(read('netlify.toml'), /script-src 'self'; style-src 'self' https:\/\/fonts.googleapis.com; img-src 'self' data: https:\/\/images.unsplash.com;/);
+  assert.doesNotMatch(read('netlify.toml'), /unsafe-inline|unsafe-eval/);
   assert.match(read('netlify.toml'),/publish = "dist"/);
 });
 test('ChatGPT and Claude packages expose the same named FPE skill',()=>{
@@ -305,7 +311,9 @@ test('favicon, canonical and social metadata describe the default identity and p
   assert.match(page, /<link\s+rel="canonical" href="https:\/\/fpedesign\.xyz\/" \/>/);
   assert.match(page, /<link\s+rel="icon" href="assets\/brand\/fpe-favicon\.svg"/);
   assert.equal(meta('theme-color'), '#101012');
-  assert.match(meta('description'), /contextual art direction/);
+  assert.equal(meta('description'), 'A flexible design system for websites and digital products, built around typography, materials and motion.');
+  assert.equal(meta('og:description'), meta('description'));
+  assert.equal(meta('twitter:description'), meta('description'));
   assert.equal(meta('og:url'), 'https://fpedesign.xyz/');
   assert.equal(meta('twitter:card'), 'summary_large_image');
   for (const key of ['og:title','og:description','og:image:alt','twitter:title','twitter:description']) assert.ok(meta(key), key);
@@ -548,13 +556,20 @@ test('editorial implementation is discoverable, generic and self-contained', () 
 });
 
 
-test('editorial guide keeps the practice prompt collapsed and uses FPE future accents', () => {
+test('editorial guide keeps the practice prompt collapsed and uses atmospheric monochrome', () => {
   const html = read('implementations/ai-first-design-guide/index.html');
   assert.match(html, /<details class="ai-prompt practice-prompt" id="practice-with-ai"><summary>Practice with AI<\/summary>/);
   assert.match(html, /<div class="ai-hiring future-thinking"><h3 class="gradient">/);
-  assert.match(html, /<stop class="beam-mid" offset="\.46" stop-color="#F23D9F">/);
+  assert.match(html, /<stop class="beam-mid" offset="\.46" stop-color="#a6a6ab">/);
   assert.doesNotMatch(html, /GvW4TTJeFUk|photographers sharing/i);
+  assert.match(html, /images\.unsplash\.com\/photo-1776779399573-0c19831317df/);
+  assert.doesNotMatch(html, /unsplash\.com\/photos\/l16OjjNeGYk\/download/);
   assert.match(html, /\.resources\{display:block;max-width:820px\}/);
+  const cover = readFileSync(new URL('../assets/brand/fpe-guide-cover.webp', import.meta.url));
+  assert.ok(html.includes('data:image/webp;base64,' + cover.toString('base64')));
+  assert.deepEqual(readFileSync(new URL('../dist/assets/brand/fpe-guide-cover.webp', import.meta.url)), cover);
+  assert.match(read('dist/index.html'), /class="example-art"[^>]*src="assets\/brand\/fpe-guide-cover\.webp"/);
+  assert.ok(read('dist/offline.html').includes('data:image/webp;base64,' + cover.toString('base64')));
 });
 
 
@@ -584,6 +599,15 @@ test('material research is recovered exactly and the hosted and offline examples
   assert.match(offline, /data:video\/mp4;base64,/);
   assert.match(offline, /data:text\/html;base64,/);
   assert.equal(read('dist/implementations/ai-first-design-guide/index.html'), read('implementations/ai-first-design-guide/index.html'));
+  const view = read('dist/implementations/ai-first-design-guide/view.html');
+  assert.match(page, /href="implementations\/ai-first-design-guide\/view.html">Open example/);
+  assert.match(view, /href="index.html" download="Applying-in-an-AI-first-Design-World.html">Download HTML/);
+  assert.match(view, /<link rel="stylesheet" href="guide.css">/);
+  assert.match(view, /<script src="guide.js"><\/script>/);
+  assert.doesNotMatch(view, /<style[\s>]|<script>|<[^>]+\sstyle="/);
+  assert.ok(read('dist/implementations/ai-first-design-guide/guide.css').includes('.guide-prompt-note'));
+  assert.ok(read('dist/implementations/ai-first-design-guide/guide.js').includes('data-time'));
+  assert.match(offline, /download="Applying-in-an-AI-first-Design-World.html">Download example/);
 });
 
 
@@ -610,6 +634,18 @@ test('every material study ships with art, thumbnail and monogram, and works off
   assert.match(page, /src="assets\/materials\/monochrome\/liquid-silver\.webp"/);
   assert.doesNotMatch(offline, /assets\/materials\/monochrome\//);
   assert.match(page, /<details class="material-archive"><summary>Earlier studies<\/summary>/);
+  assert.match(page, /id="form-studies-title">Form studies/);
+  assert.match(page, /id="surface-studies-title">Surface studies/);
+  const formFiles = ['eidolon.webp', 'scribe.webp', 'interstice.webp', 'caustic.webp', 'umbra.webp', 'speculum.webp', 'penumbra.webp', 'alba.webp'];
+  for (const file of formFiles) {
+    const source = readFileSync(new URL('../assets/materials/studies/' + file, import.meta.url));
+    assert.deepEqual(readFileSync(new URL('../dist/assets/materials/studies/' + file, import.meta.url)), source);
+    assert.ok(offline.includes('data:image/webp;base64,' + source.toString('base64')));
+    assert.ok(page.includes(`href="assets/materials/studies/${file}" download="${file}"`));
+  }
+  assert.equal((page.match(/class="form-study"/g) ?? []).length, formFiles.length);
+  assert.match(read('site/styles.css'), /\.form-study img \{[^}]*aspect-ratio: 16\/9; object-fit: contain/);
+  assert.doesNotMatch(offline, /assets\/materials\/studies\//);
 });
 
 test('editorial navigation is clear, material frames are filled and motion is viewport-controlled', () => {
@@ -633,7 +669,9 @@ test('editorial navigation is clear, material frames are filled and motion is vi
   assert.match(read('site/Sections.tsx'), /observer\.observe\(film\.current\)/);
   assert.doesNotMatch(page, /motion-grid is-playing/);
   assert.doesNotMatch(css, /\.motion-(?:one|two|three) \{[^}]*infinite/);
-  assert.match(page, /<path d="M22 80H618" stroke="#F6F6F8"/);
+  assert.match(page, /class="example-art"[^>]*src="assets\/brand\/fpe-guide-cover\.webp"/);
+  assert.match(css, /\.example-visual \{[^}]*aspect-ratio: 16\/9/);
+  assert.match(css, /\.example-art \{[^}]*object-fit: cover/);
   assert.doesNotMatch(page, /<linearGradient/);
 });
 
@@ -677,4 +715,22 @@ test('each status example has a word and its own icon and uses no status color',
   assert.deepEqual(states.map((m) => m[2]), ['Draft', 'Published', 'Needs review', 'Failed']);
   assert.equal(new Set(states.map((m) => m[1])).size, states.length);
   assert.doesNotMatch(css, /var\(--fpe-(?:success|warning|danger)/);
+});
+
+test('editorial navigation uses quiet text links without flattening functional button examples', () => {
+  const page = read('dist/index.html');
+  const css = read('site/styles.css');
+  const hero = page.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)?.[1];
+  const example = page.match(/<div class="example-actions">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(hero && example);
+  for (const actions of [hero, example]) {
+    assert.match(actions, /class="text-link editorial-primary"/);
+    assert.doesNotMatch(actions, /button-primary|button-outline/);
+  }
+  assert.match(css, /\.text-link, \.logo-download \{[^}]*min-height: 44px;[^}]*text-decoration: underline/);
+  assert.match(css, /a:focus-visible, button:focus-visible[^}]*outline: 2px solid var\(--ring\)/);
+  assert.match(css, /\.terminal-header button \{[^}]*min-height: 44px;[^}]*text-decoration: underline/);
+  assert.match(read('site/Components.tsx'), /button-primary sample-button/);
+  assert.match(read('site/Components.tsx'), /button-outline sample-button/);
+  assert.match(read('site/Components.tsx'), /button-ghost sample-button/);
 });

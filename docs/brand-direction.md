@@ -16,7 +16,7 @@ The previous fuchsia-to-violet gradient is one example of an implementation, not
 - Abstract sculptural forms, atmospheric lighting, fine organic photographic grain, soft optical diffusion and generous negative space. Aim for tactile, cinematic material studies rather than generic glossy 3D, neon glows, or indiscriminate texture overlays.
 - Keep the monogram geometry unchanged. Use white, black or inherited color by default according to background and contrast. The original colored variants remain available when deliberately chosen.
 - Keep grain, blur and sculptural expression in the art direction, not on small text, data, focus indicators, or every interface surface. Clean editorial typography and accessible controls remain the foundation. Preserve light-mode usability.
-- Choose artwork for context; do not make a single shader, texture or image compulsory.
+- Choose artwork for context; do not make a single shader, texture or image compulsory. In Blender studies, start with the actual form and lighting, then use restrained highlight rolloff, atmospheric tonal gradients and fine coherent photographic luminance grain in post-production. Keep the treatment consistent across stills and motion. See the [editorial guide implementation](../implementations/ai-first-design-guide/) for a practical example.
 
 ### Contextual art direction
 
@@ -29,7 +29,7 @@ Dune is a **practice case only**, for exploring environmental palette, monumenta
 ## Public copy
 
 - Title: FPE | Design System
-- Description: FPE is a personal design system built around contextual art direction, expressive materials, precise typography, accessible interfaces and considered motion.
+- Description: A flexible design system for websites and digital products, built around typography, materials and motion.
 - Positioning: Hypermodern Expressive. A design system that adapts its visual language to the context.
 
 ## Evidence and open items

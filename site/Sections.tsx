@@ -42,10 +42,10 @@ export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused:
         </div>
         <div className="hero-story section-wrap fpe-enter">
           <h1 id="hero-title">FPE design system</h1>
-          <p className="hero-lead">My personal design language for websites, interfaces and visual experiments. Form, color and motion adapt to the context.</p>
+          <p className="hero-lead">A flexible design system for websites and digital products, built around typography, materials and motion.</p>
           <div className="hero-actions">
-            <a className="button-primary" href="#materials">Explore materials</a>
-            <a className="button-outline" href="#install">Get started</a>
+            <a className="text-link editorial-primary" href="#materials">Explore materials</a>
+            <a className="text-link" href="#install">Get started</a>
           </div>
         </div>
       </section>
@@ -82,7 +82,7 @@ export function Foundations() {
       <div className="foundation-grid">
         <div className="foundation-panel colors-panel">
           <h3>Color</h3>
-          <p>Charcoal, graphite, silver and white are my default palette. I use color when it suits the project.</p>
+          <p>Charcoal, graphite, silver and white form the default palette. Color adapts to the project.</p>
           <Swatches items={swatches} />
         </div>
         <div className="foundation-panel type-panel">
@@ -149,19 +149,25 @@ export function Motion({ enabled }: { enabled: boolean }) {
           <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-two"></div></div><strong>Transition</strong><span>380 ms · emphasized</span></div>
           <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-three"></div></div><strong>Brand expression</strong><span>720 ms · emphasized</span></div>
         </div>
-        <p className="motion-note">These examples play as you scroll. Turn motion off in the header to pause.</p>
-        <figure className="motion-feature"><video ref={film} preload="none" loop muted playsInline width={1280} height={720} poster="assets/materials/monochrome/motion-study-poster.webp" aria-hidden="true"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Motion study</h3><p>A silent loop of light moving across liquid silver.</p><a className="text-link" href="assets/materials/monochrome/motion-study.mp4" download="fpe-motion-study.mp4">Download MP4 ↓</a></figcaption></figure>
+        <p className="motion-note">These examples play as you scroll and respect reduced-motion settings.</p>
+        <figure className="motion-feature"><video ref={film} preload="none" loop muted playsInline width={1280} height={720} poster="assets/materials/monochrome/motion-study-poster.webp" aria-hidden="true"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Motion study</h3><p>A silent loop of light moving across liquid silver.</p><a className="text-link" href="assets/materials/monochrome/motion-study.mp4" download="fpe-motion-study.mp4">Download MP4 <span aria-hidden="true">↓</span></a></figcaption></figure>
       </section>
   );
 }
 
+const exampleHref = "implementations/ai-first-design-guide/view.html";
+
 export function Examples() {
+  const standalone = exampleHref.startsWith("data:");
   return (
       <section id="implementations" tabIndex={-1} className="content-section section-wrap" aria-labelledby="implementations-title">
         <div className="section-heading"><h2 id="implementations-title">Examples</h2></div>
         <article className="implementation-feature">
-          <div className="example-visual" aria-hidden="true"><div className="example-header"><img src="assets/brand/fpe-mark-white.svg" alt="" width="28" height="24" /><span>FPE / Design guide</span></div><div className="example-heading">Applying in an <span className="nowrap">AI-first</span> design world</div><svg viewBox="0 0 640 160" fill="none"><g stroke="#73737D" strokeWidth="1.5"><path d="M22 80C170 80 165 24 300 24S478 12 618 12"/><path d="M22 80C170 80 165 136 300 136S478 148 618 148"/></g><path d="M22 80H618" stroke="#F6F6F8" strokeWidth="3"/><g fill="#F6F6F8"><circle cx="22" cy="80" r="5"/><circle cx="300" cy="80" r="5"/><circle cx="618" cy="80" r="7"/></g></svg></div>
-          <div className="example-copy"><h3>Applying in an <span className="nowrap">AI-first</span> design world</h3><p>A guide to applying for strategic design roles, with a fictional case study, interview exercises and AI prompts.</p><a className="button-primary" href="implementations/ai-first-design-guide/index.html" download="Applying-in-an-AI-first-Design-World.html">Download example <span aria-hidden="true">↓</span></a><p className="example-note">Open the downloaded HTML in a browser. Images and hosted fonts require an internet connection.</p><a className="text-link" href="https://github.com/ogfrench/fpe-design-system/tree/main/implementations/ai-first-design-guide">View source ↗</a></div>
+          <div className="example-visual" aria-hidden="true">
+            <img className="example-art" src="assets/brand/fpe-guide-cover.webp" alt="" width={1920} height={1080} loading="lazy" decoding="async" />
+            <div className="example-header"><img src="assets/brand/fpe-mark-white.svg" alt="" width="28" height="24" /><span>FPE / Design guide</span></div>
+          </div>
+          <div className="example-copy"><h3>Applying in an <span className="nowrap">AI-first</span> design world</h3><p>A guide to applying for strategic design roles, with a fictional case study, interview exercises and AI prompts.</p><div className="example-actions"><a className="text-link editorial-primary" href={exampleHref} download={standalone ? "Applying-in-an-AI-first-Design-World.html" : undefined}>{standalone ? "Download example" : "Open example"} <span aria-hidden="true">{standalone ? "↓" : "↗"}</span></a><a className="text-link" href="https://github.com/ogfrench/fpe-design-system/tree/main/implementations/ai-first-design-guide">View source <span aria-hidden="true">↗</span></a></div></div>
         </article>
       </section>
   );

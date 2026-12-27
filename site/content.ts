@@ -36,6 +36,20 @@ export const materials = [
   { name: 'Pumice', description: 'Porous stone, rough and dry.', use: 'Physical textures and archival subjects.', art: 'assets/materials/monochrome/pumice.webp', thumb: 'assets/materials/monochrome/pumice-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-pumice.png', filename: 'fpe-pumice.png' },
 ];
 
+export const surfaceStudies = [
+  { name: 'Umbra', file: 'umbra.webp', art: 'assets/materials/studies/umbra.webp', alt: 'A sweeping graphite fold with a grazing highlight fading into shadow' },
+  { name: 'Speculum', file: 'speculum.webp', art: 'assets/materials/studies/speculum.webp', alt: 'A cropped silver curve carrying a luminous band of reflected light' },
+  { name: 'Penumbra', file: 'penumbra.webp', art: 'assets/materials/studies/penumbra.webp', alt: 'A soft smoked-glass contour fading into deep charcoal' },
+  { name: 'Alba', file: 'alba.webp', art: 'assets/materials/studies/alba.webp', alt: 'A cropped matte opal silhouette against a dark background' },
+] as const;
+
+export const formStudies = [
+  { name: 'Eidolon', file: 'eidolon.webp', art: 'assets/materials/studies/eidolon.webp', alt: 'A matte opalescent form stretched into two soft points against graphite' },
+  { name: 'Scribe', file: 'scribe.webp', art: 'assets/materials/studies/scribe.webp', alt: 'A folded graphite ribbon with a narrow silver highlight' },
+  { name: 'Interstice', file: 'interstice.webp', art: 'assets/materials/studies/interstice.webp', alt: 'Three suspended titanium planes separated by negative space' },
+  { name: 'Caustic', file: 'caustic.webp', art: 'assets/materials/studies/caustic.webp', alt: 'A translucent asymmetric optical lens with soft silver reflections' },
+] as const;
+
 export const earlierStudies = [
   { name: 'Mercury', description: 'Polished silver with liquid reflections.', art: 'assets/materials/mercury-artwork.webp', thumb: 'assets/materials/mercury-thumbnail.webp', mark: 'assets/materials/fpe-mercury.png', filename: 'fpe-mercury.png' },
   { name: 'Obsidian', description: 'Polished black surfaces with sharp highlights.', art: 'assets/materials/obsidian.webp', thumb: 'assets/materials/obsidian-thumbnail.webp', mark: 'assets/materials/fpe-obsidian.png', filename: 'fpe-obsidian.png' },
