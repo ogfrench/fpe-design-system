@@ -145,7 +145,8 @@ for (const [file, type] of [['fpe-atmosphere.webp', 'image/webp'], ['fpe-monolit
 }
 const materialManifest = JSON.parse(read('assets/materials/manifest.json'));
 const monochrome = readdirSync(join(root, 'assets/materials/monochrome')).map((file) => ({ path: `assets/materials/monochrome/${file}` }));
-for (const { path } of [...materialManifest.assets, ...monochrome]) {
+const studies = readdirSync(join(root, 'assets/materials/studies')).map((file) => ({ path: `assets/materials/studies/${file}` }));
+for (const { path } of [...materialManifest.assets, ...monochrome, ...studies]) {
   if (!offline.includes(path)) continue;
   const type = path.endsWith('.webp') ? 'image/webp' : path.endsWith('.png') ? 'image/png' : 'video/mp4';
   const uri = 'data:' + type + ';base64,' + readFileSync(join(root, path)).toString('base64');

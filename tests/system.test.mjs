@@ -634,6 +634,18 @@ test('every material study ships with art, thumbnail and monogram, and works off
   assert.match(page, /src="assets\/materials\/monochrome\/liquid-silver\.webp"/);
   assert.doesNotMatch(offline, /assets\/materials\/monochrome\//);
   assert.match(page, /<details class="material-archive"><summary>Earlier studies<\/summary>/);
+  assert.match(page, /id="form-studies-title">Form studies/);
+  assert.match(page, /id="surface-studies-title">Surface studies/);
+  const formFiles = ['eidolon.webp', 'scribe.webp', 'interstice.webp', 'caustic.webp', 'umbra.webp', 'speculum.webp', 'penumbra.webp', 'alba.webp'];
+  for (const file of formFiles) {
+    const source = readFileSync(new URL('../assets/materials/studies/' + file, import.meta.url));
+    assert.deepEqual(readFileSync(new URL('../dist/assets/materials/studies/' + file, import.meta.url)), source);
+    assert.ok(offline.includes('data:image/webp;base64,' + source.toString('base64')));
+    assert.ok(page.includes(`href="assets/materials/studies/${file}" download="${file}"`));
+  }
+  assert.equal((page.match(/class="form-study"/g) ?? []).length, formFiles.length);
+  assert.match(read('site/styles.css'), /\.form-study img \{[^}]*aspect-ratio: 16\/9; object-fit: contain/);
+  assert.doesNotMatch(offline, /assets\/materials\/studies\//);
 });
 
 test('editorial navigation is clear, material frames are filled and motion is viewport-controlled', () => {

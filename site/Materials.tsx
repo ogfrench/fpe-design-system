@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { earlierStudies, materials } from './content';
+import { earlierStudies, formStudies, materials, surfaceStudies } from './content';
 import { announce, prefersReducedMotion } from './feedback';
 
 export function Materials() {
@@ -63,6 +63,25 @@ export function Materials() {
           ))}
         </ToggleGroup>
       </div>
+      {[
+        { title: 'Surface studies', id: 'surface-studies-title', studies: surfaceStudies },
+        { title: 'Form studies', id: 'form-studies-title', studies: formStudies },
+      ].map(({ title, id, studies }) => (
+        <section className="form-studies" aria-labelledby={id} key={id}>
+          <h3 id={id}>{title}</h3>
+          <div className="form-studies-grid">
+            {studies.map((study) => (
+              <figure className="form-study" key={study.file}>
+                <img src={study.art} alt={study.alt} width={1440} height={810} loading="lazy" decoding="async" />
+                <figcaption>
+                  <strong>{study.name}</strong>
+                  <a className="text-link" href={study.art} download={study.file} aria-label={`Download ${study.name} artwork (WebP)`}>WebP <span aria-hidden="true">↓</span></a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
       <details className="material-archive">
         <summary>Earlier studies</summary>
         <p>Earlier experiments with color and reflections.</p>

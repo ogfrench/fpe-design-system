@@ -230,6 +230,14 @@ h1 { max-width: 11ch; font-size: clamp(58px, 6.25vw, 106px); }
 .material-option img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
 .material-option[aria-pressed="true"], .material-option:hover { color: var(--foreground); }
 .material-option[aria-pressed="true"] { border-top-color: var(--primary); font-weight: 700; }
+.form-studies { margin-top: clamp(56px, 7vw, 100px); }
+.form-studies h3 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.15; margin-bottom: 24px; }
+.form-studies-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px clamp(16px, 2.4vw, 38px); }
+.form-study { margin: 0; min-width: 0; }
+.form-study img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; background: var(--fpe-void); }
+.form-study figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 6px; }
+.form-study strong { font-size: 15px; font-weight: 600; }
+@media (max-width: 620px) { .form-studies-grid { grid-template-columns: 1fr; gap: 24px; } }
 .material-archive { margin-top: 40px; border-block: 1px solid var(--border); }
 .material-archive summary { min-height: 52px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
 .material-archive summary::after { content: '+'; margin-left: auto; font-family: var(--fpe-font-mono); }
