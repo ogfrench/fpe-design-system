@@ -95,7 +95,7 @@ export function Materials() {
             </li>
           ))}
         </ul>
-        <p className="material-note"><a href="https://github.com/ogfrench/fpe-design-system/tree/a3d779f8548e4fe1ca493d1eae55d3e6486a75ef/assets/materials">Browse the original artwork ↗</a></p>
+        <p className="material-note"><a className="text-link" href="https://github.com/ogfrench/fpe-design-system/tree/a3d779f8548e4fe1ca493d1eae55d3e6486a75ef/assets/materials">Browse the original artwork <span aria-hidden="true">↗</span></a></p>
       </details>
     </section>
   );

@@ -716,3 +716,21 @@ test('each status example has a word and its own icon and uses no status color',
   assert.equal(new Set(states.map((m) => m[1])).size, states.length);
   assert.doesNotMatch(css, /var\(--fpe-(?:success|warning|danger)/);
 });
+
+test('editorial navigation uses quiet text links without flattening functional button examples', () => {
+  const page = read('dist/index.html');
+  const css = read('site/styles.css');
+  const hero = page.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)?.[1];
+  const example = page.match(/<div class="example-actions">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(hero && example);
+  for (const actions of [hero, example]) {
+    assert.match(actions, /class="text-link editorial-primary"/);
+    assert.doesNotMatch(actions, /button-primary|button-outline/);
+  }
+  assert.match(css, /\.text-link, \.logo-download \{[^}]*min-height: 44px;[^}]*text-decoration: underline/);
+  assert.match(css, /a:focus-visible, button:focus-visible[^}]*outline: 2px solid var\(--ring\)/);
+  assert.match(css, /\.terminal-header button \{[^}]*min-height: 44px;[^}]*text-decoration: underline/);
+  assert.match(read('site/Components.tsx'), /button-primary sample-button/);
+  assert.match(read('site/Components.tsx'), /button-outline sample-button/);
+  assert.match(read('site/Components.tsx'), /button-ghost sample-button/);
+});

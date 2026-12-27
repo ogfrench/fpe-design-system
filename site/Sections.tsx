@@ -44,8 +44,8 @@ export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused:
           <h1 id="hero-title">FPE design system</h1>
           <p className="hero-lead">A flexible design system for websites and digital products, built around typography, materials and motion.</p>
           <div className="hero-actions">
-            <a className="button-primary" href="#materials">Explore materials</a>
-            <a className="button-outline" href="#install">Get started</a>
+            <a className="text-link editorial-primary" href="#materials">Explore materials</a>
+            <a className="text-link" href="#install">Get started</a>
           </div>
         </div>
       </section>
@@ -150,7 +150,7 @@ export function Motion({ enabled }: { enabled: boolean }) {
           <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-three"></div></div><strong>Brand expression</strong><span>720 ms · emphasized</span></div>
         </div>
         <p className="motion-note">These examples play as you scroll and respect reduced-motion settings.</p>
-        <figure className="motion-feature"><video ref={film} preload="none" loop muted playsInline width={1280} height={720} poster="assets/materials/monochrome/motion-study-poster.webp" aria-hidden="true"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Motion study</h3><p>A silent loop of light moving across liquid silver.</p><a className="text-link" href="assets/materials/monochrome/motion-study.mp4" download="fpe-motion-study.mp4">Download MP4 ↓</a></figcaption></figure>
+        <figure className="motion-feature"><video ref={film} preload="none" loop muted playsInline width={1280} height={720} poster="assets/materials/monochrome/motion-study-poster.webp" aria-hidden="true"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Motion study</h3><p>A silent loop of light moving across liquid silver.</p><a className="text-link" href="assets/materials/monochrome/motion-study.mp4" download="fpe-motion-study.mp4">Download MP4 <span aria-hidden="true">↓</span></a></figcaption></figure>
       </section>
   );
 }
@@ -167,7 +167,7 @@ export function Examples() {
             <img className="example-art" src="assets/brand/fpe-guide-cover.webp" alt="" width={1920} height={1080} loading="lazy" decoding="async" />
             <div className="example-header"><img src="assets/brand/fpe-mark-white.svg" alt="" width="28" height="24" /><span>FPE / Design guide</span></div>
           </div>
-          <div className="example-copy"><h3>Applying in an <span className="nowrap">AI-first</span> design world</h3><p>A guide to applying for strategic design roles, with a fictional case study, interview exercises and AI prompts.</p><div className="example-actions"><a className="button-primary" href={exampleHref} download={standalone ? "Applying-in-an-AI-first-Design-World.html" : undefined}>{standalone ? "Download example" : "Open example"} <span aria-hidden="true">{standalone ? "↓" : "↗"}</span></a><a className="text-link" href="https://github.com/ogfrench/fpe-design-system/tree/main/implementations/ai-first-design-guide">View source ↗</a></div></div>
+          <div className="example-copy"><h3>Applying in an <span className="nowrap">AI-first</span> design world</h3><p>A guide to applying for strategic design roles, with a fictional case study, interview exercises and AI prompts.</p><div className="example-actions"><a className="text-link editorial-primary" href={exampleHref} download={standalone ? "Applying-in-an-AI-first-Design-World.html" : undefined}>{standalone ? "Download example" : "Open example"} <span aria-hidden="true">{standalone ? "↓" : "↗"}</span></a><a className="text-link" href="https://github.com/ogfrench/fpe-design-system/tree/main/implementations/ai-first-design-guide">View source <span aria-hidden="true">↗</span></a></div></div>
         </article>
       </section>
   );
