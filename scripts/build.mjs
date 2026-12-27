@@ -124,7 +124,7 @@ for (const variant of ['fpe-favicon.svg', 'fpe-mark.svg', 'fpe-mark-gradient.svg
   const uri = `data:image/svg+xml;base64,${Buffer.from(content).toString('base64')}`;
   offline = offline.replaceAll(resource, uri);
 }
-for (const [file, type] of [['fpe-atmosphere.webp', 'image/webp'], ['fpe-monolith-poster.webp', 'image/webp'], ['fpe-monolith-loop.mp4', 'video/mp4']]) {
+for (const [file, type] of [['fpe-atmosphere.webp', 'image/webp'], ['fpe-monolith-poster.webp', 'image/webp'], ['fpe-monolith-loop.mp4', 'video/mp4'], ['fpe-guide-cover.webp', 'image/webp']]) {
   const resource = `assets/brand/${file}`;
   offline = offline.replaceAll(resource, `data:${type};base64,` + readFileSync(join(root, resource)).toString('base64'));
 }

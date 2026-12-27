@@ -305,7 +305,9 @@ test('favicon, canonical and social metadata describe the default identity and p
   assert.match(page, /<link\s+rel="canonical" href="https:\/\/fpedesign\.xyz\/" \/>/);
   assert.match(page, /<link\s+rel="icon" href="assets\/brand\/fpe-favicon\.svg"/);
   assert.equal(meta('theme-color'), '#101012');
-  assert.match(meta('description'), /contextual art direction/);
+  assert.equal(meta('description'), 'A flexible design system for websites and digital products, built around typography, materials and motion.');
+  assert.equal(meta('og:description'), meta('description'));
+  assert.equal(meta('twitter:description'), meta('description'));
   assert.equal(meta('og:url'), 'https://fpedesign.xyz/');
   assert.equal(meta('twitter:card'), 'summary_large_image');
   for (const key of ['og:title','og:description','og:image:alt','twitter:title','twitter:description']) assert.ok(meta(key), key);
@@ -548,13 +550,18 @@ test('editorial implementation is discoverable, generic and self-contained', () 
 });
 
 
-test('editorial guide keeps the practice prompt collapsed and uses FPE future accents', () => {
+test('editorial guide keeps the practice prompt collapsed and uses atmospheric monochrome', () => {
   const html = read('implementations/ai-first-design-guide/index.html');
   assert.match(html, /<details class="ai-prompt practice-prompt" id="practice-with-ai"><summary>Practice with AI<\/summary>/);
   assert.match(html, /<div class="ai-hiring future-thinking"><h3 class="gradient">/);
-  assert.match(html, /<stop class="beam-mid" offset="\.46" stop-color="#F23D9F">/);
+  assert.match(html, /<stop class="beam-mid" offset="\.46" stop-color="#a6a6ab">/);
   assert.doesNotMatch(html, /GvW4TTJeFUk|photographers sharing/i);
   assert.match(html, /\.resources\{display:block;max-width:820px\}/);
+  const cover = readFileSync(new URL('../assets/brand/fpe-guide-cover.webp', import.meta.url));
+  assert.ok(html.includes('data:image/webp;base64,' + cover.toString('base64')));
+  assert.deepEqual(readFileSync(new URL('../dist/assets/brand/fpe-guide-cover.webp', import.meta.url)), cover);
+  assert.match(read('dist/index.html'), /class="example-art"[^>]*src="assets\/brand\/fpe-guide-cover\.webp"/);
+  assert.ok(read('dist/offline.html').includes('data:image/webp;base64,' + cover.toString('base64')));
 });
 
 
@@ -633,7 +640,9 @@ test('editorial navigation is clear, material frames are filled and motion is vi
   assert.match(read('site/Sections.tsx'), /observer\.observe\(film\.current\)/);
   assert.doesNotMatch(page, /motion-grid is-playing/);
   assert.doesNotMatch(css, /\.motion-(?:one|two|three) \{[^}]*infinite/);
-  assert.match(page, /<path d="M22 80H618" stroke="#F6F6F8"/);
+  assert.match(page, /class="example-art"[^>]*src="assets\/brand\/fpe-guide-cover\.webp"/);
+  assert.match(css, /\.example-visual \{[^}]*aspect-ratio: 16\/9/);
+  assert.match(css, /\.example-art \{[^}]*object-fit: cover/);
   assert.doesNotMatch(page, /<linearGradient/);
 });
 
