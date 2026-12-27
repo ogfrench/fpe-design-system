@@ -67,6 +67,6 @@ export const statuses = [
 ];
 
 export const installs = [
-  { id: 'install-theme', title: 'FPE theme', command: 'npx shadcn@latest add ogfrench/fpe-design-system/fpe-theme', note: 'Inspect the registry item and review its changes before installing.' },
-  { id: 'install-hero', title: 'FPE hero', command: 'npx shadcn@latest add ogfrench/fpe-design-system/fpe-hero', note: 'A React hero component. Monochrome by default.' },
+  { id: 'install-theme', title: 'FPE theme', command: 'npx shadcn@latest add ogfrench/fpe-design-system/fpe-theme', note: 'Review the changes before installing.' },
+  { id: 'install-hero', title: 'FPE hero', command: 'npx shadcn@latest add ogfrench/fpe-design-system/fpe-hero', note: 'An optional hero section for React projects.' },
 ];

@@ -64,7 +64,7 @@ test('offline HTML embeds styles, behavior and three SVG colors',()=>{
   assert.ok(!html.includes('src="./app.js"'));
   assert.ok(!html.includes('href="./styles.css"'));
 });
-test('monolith hero keeps a local silent loop and matching offline poster', () => {
+test('monolith hero plays once, holds its endpoint and keeps a local silent video and matching offline poster', () => {
   const html = read('dist/index.html');
   const offline = read('dist/offline.html');
   const hero = html.match(/<section class="hero dark"[^>]*>.*?<\/section>/s)?.[0];
@@ -72,6 +72,8 @@ test('monolith hero keeps a local silent loop and matching offline poster', () =
   assert.match(hero, /<video[^>]*class="hero-art"[^>]*poster="assets\/brand\/fpe-monolith-poster.webp"[^>]*>/);
   assert.match(hero, /src="assets\/brand\/fpe-monolith-loop.mp4" type="video\/mp4"/);
   assert.match(hero, /preload="none"/);
+  assert.doesNotMatch(hero, /<video[^>]*\sloop(?:=|\s|>)/i);
+  assert.match(read('site/Sections.tsx'), /\|\| element\.ended/);
   assert.doesNotMatch(hero, /\sautoplay(?:=|\s|>)/i);
   assert.doesNotMatch(hero, /hero-motion-toggle|Pause motion/);
   assert.match(read('site/Header.tsx'), /className="sheet-motion" id="motion-toggle"[^\n]*Pause animations/);
@@ -87,6 +89,15 @@ test('monolith hero keeps a local silent loop and matching offline poster', () =
     assert.ok(!offline.includes('assets/brand/' + file));
   }
 });
+test('logo downloads use tile-local color and public language is brand-agnostic',()=>{
+  const html = read('dist/index.html');
+  const css = read('site/styles.css');
+  assert.match(css, /\.logo-download \{[^}]*color: inherit; text-decoration-color: currentColor/);
+  assert.match(css, /\.logo-tile \.logo-download:focus-visible \{ outline-color: currentColor/);
+  assert.match(html, /Use your own logo or monogram/);
+  assert.match(html, /Download the plugins/);
+  assert.doesNotMatch(html, /Download versioned plugin packages and checksums/);
+});
 test('reduced motion, semantic interaction and security build files exist',()=>{
   assert.match(read('css/fpe-motion.css'),/prefers-reduced-motion:\s*reduce/);
   assert.match(read('site/styles.css'),/prefers-reduced-motion:\s*reduce/);
@@ -101,6 +112,7 @@ test('ChatGPT and Claude packages expose the same named FPE skill',()=>{
   const a=read('plugins/claude/skills/fpe-design/SKILL.md');
   const b=read('plugins/chatgpt/skills/fpe-design/SKILL.md');
   assert.equal(a,b);
+  assert.match(a,/Use the project’s own logo, monogram or wordmark/);
   assert.ok(a.startsWith('---\nname: fpe-design\n'));
   assert.match(a,/Hypermodern Expressive/);
   assert.match(a,/contextual art direction is the method/);

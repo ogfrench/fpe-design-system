@@ -24,7 +24,7 @@ export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused:
   useEffect(() => {
     const element = video.current;
     if (!element) return;
-    if (reduced || paused || !visible || !foreground) {
+    if (reduced || paused || !visible || !foreground || element.ended) {
       element.pause();
       return;
     }
@@ -36,7 +36,7 @@ export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused:
   return (
       <section className="hero dark" id="top" tabIndex={-1} aria-labelledby="hero-title">
         <div className="hero-visual" ref={visual}>
-          <video ref={video} className="hero-art" poster="assets/brand/fpe-monolith-poster.webp" width="960" height="540" muted loop playsInline preload="none" aria-hidden="true">
+          <video ref={video} className="hero-art" poster="assets/brand/fpe-monolith-poster.webp" width="960" height="540" muted playsInline preload="none" aria-hidden="true">
             <source src="assets/brand/fpe-monolith-loop.mp4" type="video/mp4" />
           </video>
         </div>
@@ -69,7 +69,7 @@ function Swatches({ items }: { items: typeof swatches }) {
 export function Foundations() {
   return (
     <section id="foundations" tabIndex={-1} className="content-section section-wrap" aria-labelledby="foundations-title">
-      <div className="section-heading"><h2 id="foundations-title">Visual identity</h2><p>The monogram and IBM Plex stay consistent. Color and materials change with each project.</p></div>
+      <div className="section-heading"><h2 id="foundations-title">Visual identity</h2><p>Use your own logo or monogram. FPE is the example shown here. Typography, color and materials adapt to each project.</p></div>
       <div className="logo-gallery">
         {logos.map((logo) => (
           <article key={logo.file} className={`logo-tile ${logo.tile}`}>
@@ -198,7 +198,7 @@ export function Install() {
         ))}
       </div>
       <div className="adoption-links">
-        <a href="https://github.com/ogfrench/fpe-design-system/releases/latest"><strong>Claude and ChatGPT</strong><span>Download versioned plugin packages and checksums ↗</span></a>
+        <a href="https://github.com/ogfrench/fpe-design-system/releases/latest"><strong>Claude and ChatGPT</strong><span>Download the plugins ↗</span></a>
         <a href="https://github.com/ogfrench/fpe-design-system#licensing"><strong>Licensing</strong><span>Code, documentation and brand rights ↗</span></a>
         <a href="https://github.com/ogfrench/fpe-design-system"><strong>Source</strong><span>Source code, tokens and documentation ↗</span></a>
       </div>
