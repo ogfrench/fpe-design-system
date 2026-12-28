@@ -7,26 +7,26 @@
 - [ ] Optical geometry validation against the original Figma file at very small sizes
 - [ ] Figma staging specimen updated to corresponding true backgrounds
 
-## P1. Portable foundations [v2026.11.3 review branch]
+## P1. Portable foundations [released in v2026.11.3]
 - [x] Mode-aware semantic tokens and contrast-aware primary foreground
 - [x] CSS theme bridge to shadcn/Tailwind v4
 - [x] Motion durations, easings, reduced-motion CSS
 - [x] Root GitHub registry with theme, logo and optional hero
-- [ ] Validate shadcn CLI resolving `owner/repo/item` from the merged repository
+- [x] Validate shadcn CLI resolving `owner/repo/item` from the repository (`Registry consumer smoke`, pinned to a commit)
 
-## P2. Reference experience [v2026.11.3 review branch]
+## P2. Reference experience [released in v2026.11.3]
 - [x] Responsive HTML brand guide, including true monochrome marks
 - [x] Components and motion specimens, theme toggle, copy controls, mobile navigation
 - [x] Single-file offline HTML export
 - [ ] Visual browser QA in a testable headless browser or Netlify preview
 - [ ] WCAG 2.2 AA manual review and assistive technology tests
 
-## P3. Integration [v2026.11.3 review branch]
+## P3. Integration [released in v2026.11.3]
 - [x] Claude Code skill plugin package
 - [x] ChatGPT private skills-only plugin package
 - [x] Netlify static build and security headers
 - [ ] Activate plugin installations in Claude and ChatGPT
-- [ ] Validate Next.js, Vite, Base UI and Radix consumer fixtures
+- [x] Validate Next.js, Vite, Base UI and Radix consumer fixtures: install, build and a limited browser smoke test ([compatibility](compatibility.md))
 - [ ] Netlify deploy preview and performance scores
 
 ## P4. Full production system [future version]
@@ -37,7 +37,7 @@
 - [ ] Automated component interaction, accessibility and screenshot regression suite
 - [ ] Public contribution policy, CalVer migration guides, and release cadence
 
-The v2026.11.3 branch is intentionally a foundation, **not** a claim that the entire design system is finished. Each later milestone needs evidence and published compatibility support.
+The v2026.11.3 release is intentionally a foundation, **not** a claim that the entire design system is finished. Each later milestone needs evidence and published compatibility support.
 
 ## Digital visual direction
 

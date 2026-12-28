@@ -1,6 +1,6 @@
 # FPE brand direction
 
-Decision record: 26 December 2026. Approved by François in the brand-direction discussion. This document defines the target identity. The repository source implements it from [PR #60](https://github.com/ogfrench/fpe-design-system/pull/60); published packages, installed plugins and Figma do not until a separately authorized release.
+Decision record: 26 December 2026. Approved by François in the brand-direction discussion. This document defines the target identity. The repository source implements it from [PR #60](https://github.com/ogfrench/fpe-design-system/pull/60); releases from v2026.12.6 include it. Installed plugins change only when updated, and the Figma files have not been updated.
 
 ## Direction
 
