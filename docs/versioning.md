@@ -15,6 +15,8 @@ The same version must appear in all of:
 - Generated source and plugin archive filenames
 - The account-hosted ChatGPT plugin release **once published**
 
+Each release also needs `docs/RELEASE_NOTES-YYYY.M.RELEASE.md`; the release workflow fails without it. A merge to `main` that touches release-triggering paths without a new version fails the publish job, because the tag already belongs to another commit.
+
 Use `npm run check` and `npm run package` to validate synchronization and generate artifacts before publication. The ChatGPT packaging tool may automatically bump a version when it is unchanged; explicit CalVer increments are mandatory to avoid accidental SemVer-style bumps. Publish only a monotonically increasing version.
 
 ## Compatibility and scope

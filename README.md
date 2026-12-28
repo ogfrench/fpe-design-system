@@ -18,7 +18,7 @@ The [latest published release](https://github.com/ogfrench/fpe-design-system/rel
 
 ## Material studies
 
-The website presents six monochrome studies in form and surface (liquid silver, porcelain, silk, smoked glass, graphite, pumice), rendered by `scripts/render-artwork.py`. Matching monograms are available as separate downloads. The earlier color studies from the [material research prototype](https://github.com/ogfrench/fpe-design-system/pull/23) are kept under Earlier studies with their original artwork, monograms and motion asset. All live in [assets/materials/](assets/materials/). These are brand artwork, not semantic UI color tokens. None is compulsory.
+The website presents six monochrome studies in form and surface (liquid silver, porcelain, silk, smoked glass, graphite, pumice), rendered by `scripts/render-artwork.py`, plus eight Blender form and surface studies. Matching monograms are available as separate downloads. The earlier color studies from the [material research prototype](https://github.com/ogfrench/fpe-design-system/pull/23) are kept under Earlier studies with their original artwork, monograms and motion asset. All live in [assets/materials/](assets/materials/). These are brand artwork, not semantic UI color tokens. None is compulsory.
 
 ## Implementation examples
 
