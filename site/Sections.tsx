@@ -150,7 +150,6 @@ export function Motion({ enabled }: { enabled: boolean }) {
           <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-two"></div></div><strong>Transition</strong><span>380 ms · emphasized</span></div>
           <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-three"></div></div><strong>Brand expression</strong><span>720 ms · emphasized</span></div>
         </div>
-        <p className="motion-note">These examples play as you scroll and respect reduced-motion settings.</p>
         <figure className="motion-feature"><video ref={film} preload="none" loop muted playsInline width={1280} height={720} poster="assets/materials/monochrome/motion-study-poster.webp" aria-hidden="true"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Liquid silver</h3><p>Light and reflections across a moving silver surface.</p></figcaption></figure>
       </section>
   );

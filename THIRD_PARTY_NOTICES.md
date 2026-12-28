@@ -11,3 +11,7 @@ Font License 1.1: https://github.com/IBM/plex .
 Base UI and Radix are implementation choices of the consuming shadcn project,
 not direct dependencies of the FPE theme. Preserve all notices when bundling
 third-party libraries and assets.
+
+The GitHub icon in the reference site footer is from Octicons, MIT license,
+Copyright GitHub Inc.: https://github.com/primer/octicons . The GitHub mark is
+a trademark of GitHub, Inc.
