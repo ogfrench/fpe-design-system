@@ -686,8 +686,12 @@ test('editorial navigation is clear, material frames are filled and motion is vi
   assert.doesNotMatch(page, /id="play-motion"/);
   assert.match(read('site/App.tsx'), /<Motion enabled=\{!reduced && !paused\}/);
   assert.match(read('site/Sections.tsx'), /observer\.observe\(film\.current\)/);
-  assert.doesNotMatch(page, /motion-grid is-playing/);
-  assert.doesNotMatch(css, /\.motion-(?:one|two|three) \{[^}]*infinite/);
+  assert.match(page, /<div class="motion-grid" id="motion-examples">/);
+  assert.equal((page.match(/class="motion-demo-stage [^"]+" aria-hidden="true"/g) ?? []).length, 3);
+  assert.doesNotMatch(css, /\.motion-[^{]*\{[^}]*infinite/);
+  for (const [name, time] of [['demo-stage', 'fast'], ['transition', 'slow'], ['expression', 'expressive']]) {
+    assert.match(css, new RegExp(`\\.motion-${name} \\{[^}]*--motion-time: var\\(--fpe-motion-${time}\\)`));
+  }
   assert.match(page, /class="example-art"[^>]*src="assets\/brand\/fpe-guide-cover\.webp"/);
   assert.match(css, /\.example-visual \{[^}]*aspect-ratio: 16\/9/);
   assert.match(css, /\.example-art \{[^}]*object-fit: cover/);

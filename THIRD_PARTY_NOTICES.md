@@ -1,8 +1,9 @@
 # Third-party notices
 
-FPE uses shadcn/ui as an **optional upstream UI system**. We do not redistribute
-shadcn component sources in this repository. Installed shadcn components retain
-the upstream MIT license; see https://github.com/shadcn-ui/ui .
+FPE uses shadcn/ui as an **optional upstream UI system**. The reference site
+includes shadcn/ui component sources in `site/components/ui/` under the upstream
+MIT license, Copyright (c) 2023 shadcn; see https://github.com/shadcn-ui/ui .
+The FPE registry and plugins do not redistribute them.
 
 IBM Plex Sans and IBM Plex Mono are optional font-family references. No font
 binaries are bundled here. If supplying the fonts, follow IBM Plex's SIL Open
