@@ -7,6 +7,7 @@ export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused:
   const visual = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
+  const [resetting, setResetting] = useState(false);
   const [foreground, setForeground] = useState(false);
 
   useEffect(() => {
@@ -24,7 +25,7 @@ export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused:
   useEffect(() => {
     const element = video.current;
     if (!element) return;
-    if (reduced || paused || !visible || !foreground || element.ended) {
+    if (reduced || paused || !visible || !foreground) {
       element.pause();
       return;
     }
@@ -36,9 +37,10 @@ export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused:
   return (
       <section className="hero dark" id="top" tabIndex={-1} aria-labelledby="hero-title">
         <div className="hero-visual" ref={visual}>
-          <video ref={video} className="hero-art" poster="assets/brand/fpe-monolith-poster.webp" width="960" height="540" muted playsInline preload="none" aria-hidden="true">
+          <video ref={video} className="hero-art" poster="assets/brand/fpe-monolith-poster.webp" width="960" height="540" loop muted playsInline preload="none" aria-hidden="true" onTimeUpdate={({ currentTarget: element }) => setResetting(Number.isFinite(element.duration) && element.duration - element.currentTime < .8)}>
             <source src="assets/brand/fpe-monolith-loop.mp4" type="video/mp4" />
           </video>
+          <img className={`hero-art hero-loop-poster${resetting || reduced ? ' is-visible' : ''}`} src="assets/brand/fpe-monolith-poster.webp" width="960" height="540" alt="" aria-hidden="true" />
         </div>
         <div className="hero-story section-wrap fpe-enter">
           <h1 id="hero-title">FPE design system</h1>
@@ -150,7 +152,7 @@ export function Motion({ enabled }: { enabled: boolean }) {
           <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-three"></div></div><strong>Brand expression</strong><span>720 ms · emphasized</span></div>
         </div>
         <p className="motion-note">These examples play as you scroll and respect reduced-motion settings.</p>
-        <figure className="motion-feature"><video ref={film} preload="none" loop muted playsInline width={1280} height={720} poster="assets/materials/monochrome/motion-study-poster.webp" aria-hidden="true"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Motion study</h3><p>A silent loop of light moving across liquid silver.</p><a className="text-link" href="assets/materials/monochrome/motion-study.mp4" download="fpe-motion-study.mp4">Download MP4 <span aria-hidden="true">↓</span></a></figcaption></figure>
+        <figure className="motion-feature"><video ref={film} preload="none" loop muted playsInline width={1280} height={720} poster="assets/materials/monochrome/motion-study-poster.webp" aria-hidden="true"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Liquid silver</h3><p>Light and reflections across a moving silver surface.</p></figcaption></figure>
       </section>
   );
 }
