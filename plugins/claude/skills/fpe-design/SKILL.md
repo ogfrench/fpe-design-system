@@ -64,7 +64,7 @@ from visual verification. When useful, inspect the reviewed, bundled registry ex
 - Timing: 100 / 160 / 240 / 380 / 720ms for immediate / fast / base / slow / brand expression.
 - Animate transform and opacity, avoid excessive layout thrashing and unnecessary animation in product controls.
 - Respect `prefers-reduced-motion`; provide visible keyboard focus, labels, accessible contrast, and color-independent status.
-- FPE primary actions use shadcn's neutral inverse pair (`--primary`/`--primary-foreground`). In a gradient expression, a restrained 1-2px `--fpe-gradient-brand` edge may mark the primary action; never fill the whole button with the gradient. `--primary` stays a CSS color; never assign a CSS gradient to a color role.
+- Use real shadcn-based buttons for actions and semantic anchors for navigation. Functional primary buttons use the neutral inverse pair (`--primary`/`--primary-foreground`); editorial navigation uses quiet, underlined text links with visible focus and comfortable hit areas. A deliberately chosen gradient expression may add a restrained 1-2px `--fpe-gradient-brand` edge to a functional button, never a full gradient fill; editorial anchors need no gradient. `--primary` stays a CSS color; never assign a CSS gradient to a color role.
 - Test responsive widths, light/dark behavior and keyboard flows. Mark unperformed tests as unverified.
 
 ## Delivery

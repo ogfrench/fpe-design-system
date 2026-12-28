@@ -310,6 +310,8 @@ test('default actions, marks and links are neutral and the gradient is opt-in', 
   assert.doesNotMatch(hero, /border-primary bg-primary|padding-box/);
   assert.match(motion, /var\(--fpe-underline,linear-gradient\(currentColor,currentColor\)\)/);
   assert.match(read('docs/accessibility.md'), /1px perimeter/);
+  assert.match(read('docs/accessibility.md'), /Editorial navigation uses semantic anchors styled as quiet, underlined text links/);
+  for (const host of ['claude', 'chatgpt']) assert.match(read('plugins/' + host + '/skills/fpe-design/SKILL.md'), /Functional primary buttons use the neutral inverse pair.*editorial navigation uses quiet, underlined text links.*editorial anchors need no gradient/);
 });
 
 test('default surface roles are neutral in both modes while the dark ground is charcoal', () => {
