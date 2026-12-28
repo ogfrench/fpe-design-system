@@ -64,7 +64,7 @@ test('offline HTML embeds styles, behavior and three SVG colors',()=>{
   assert.ok(!html.includes('src="./app.js"'));
   assert.ok(!html.includes('href="./styles.css"'));
 });
-test('monolith hero repeats forward with a local silent video and matching offline poster', () => {
+test('monolith hero repeats its encoded held return with a local silent video and matching offline poster', () => {
   const html = read('dist/index.html');
   const offline = read('dist/offline.html');
   const hero = html.match(/<section class="hero dark"[^>]*>.*?<\/section>/s)?.[0];
@@ -74,9 +74,9 @@ test('monolith hero repeats forward with a local silent video and matching offli
   assert.match(hero, /preload="none"/);
   assert.match(hero, /<video[^>]*\sloop(?:=|\s|>)/i);
   assert.doesNotMatch(read('site/Sections.tsx'), /\|\| element\.ended/);
-  assert.match(hero, /class="hero-art hero-loop-poster[^"]*"[^>]*src="assets\/brand\/fpe-monolith-poster.webp"/);
-  assert.match(read('site/Sections.tsx'), /element\.duration - element\.currentTime < \.8/);
-  assert.match(read('site/styles.css'), /\.hero-loop-poster\.is-visible \{ opacity: 1; \}/);
+  assert.match(hero, /class="hero-art hero-static-poster[^"]*"[^>]*src="assets\/brand\/fpe-monolith-poster.webp"/);
+  assert.doesNotMatch(read('site/Sections.tsx'), /onTimeUpdate|playbackRate|resetting/);
+  assert.match(read('site/styles.css'), /\.hero-static-poster\.is-visible \{ opacity: 1; \}/);
   assert.match(html, /<figcaption><h3>Liquid silver<\/h3><p>Light and reflections across a moving silver surface\.<\/p><\/figcaption>/);
   assert.doesNotMatch(html, /download="fpe-motion-study\.mp4"|Download MP4/);
   assert.doesNotMatch(hero, /\sautoplay(?:=|\s|>)/i);
@@ -306,7 +306,8 @@ test('default actions, marks and links are neutral and the gradient is opt-in', 
   assert.match(hero, /expression = "monochrome"/);
   assert.match(hero, /\{gradient && <div/);
   assert.match(hero, /variant=\{gradient \? "gradient" : "inherit"\}/);
-  assert.match(hero, /style=\{gradient \? \{ background: "linear-gradient\(var\(--background\), var\(--background\)\) padding-box/);
+  assert.match(hero, /min-h-11[^"]*text-foreground underline/);
+  assert.doesNotMatch(hero, /border-primary bg-primary|padding-box/);
   assert.match(motion, /var\(--fpe-underline,linear-gradient\(currentColor,currentColor\)\)/);
   assert.match(read('docs/accessibility.md'), /1px perimeter/);
 });
@@ -755,6 +756,11 @@ test('editorial navigation uses quiet text links without flattening functional b
   assert.match(css, /a:focus-visible, button:focus-visible[^}]*outline: 2px solid var\(--ring\)/);
   assert.match(css, /\.terminal-header button \{[^}]*min-height: 44px;[^}]*text-decoration: underline/);
   assert.match(read('site/Components.tsx'), /button-primary sample-button/);
-  assert.match(read('site/Components.tsx'), /button-outline sample-button/);
-  assert.match(read('site/Components.tsx'), /button-ghost sample-button/);
+  assert.match(read('site/Components.tsx'), /button-secondary sample-button/);
+  assert.match(read('site/Components.tsx'), /button-text-action sample-button/);
+  assert.match(page, /<a class="text-link" href="#materials">Explore materials<\/a>/);
+  assert.match(page, /<a class="text-link" href="#components">View components<\/a>/);
+  assert.doesNotMatch(read('site/Components.tsx'), /button-outline|button-ghost/);
+  assert.match(css, /\.button-primary, \.button-secondary, \.button-text-action \{ min-height: 44px; min-width: 44px;[^}]*transition: none; \}/);
+  assert.match(css, /\.button-text-action \{[^}]*text-decoration: underline/);
 });

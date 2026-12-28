@@ -23,10 +23,9 @@ export function FpeHero({
         <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{description}</p>
         <a
           href={href}
-          className={`group inline-flex min-h-11 items-center justify-between gap-5 rounded-[2px] border px-5 py-3 text-sm font-semibold outline-offset-4 transition-transform duration-150 hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transform-none motion-reduce:transition-none ${gradient ? "border-transparent text-foreground" : "border-primary bg-primary text-primary-foreground"}`}
-          style={gradient ? { background: "linear-gradient(var(--background), var(--background)) padding-box, var(--fpe-gradient-brand) border-box" } : undefined}
+          className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground underline decoration-muted-foreground underline-offset-4 outline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-ring"
         >
-          Explore FPE <span aria-hidden="true" className={`inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none ${gradient ? "bg-[image:var(--fpe-gradient-brand)] bg-clip-text text-transparent" : ""}`}>↗</span>
+          Explore FPE <span aria-hidden="true" className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none">↗</span>
         </a>
       </div>
     </section>

@@ -36,8 +36,8 @@ p { text-wrap: pretty; }
 .hero { position: relative; display: flex; align-items: center; min-height: clamp(520px, 100svh, 936px); overflow: hidden; background: var(--background); color: var(--foreground); }
 .hero-visual { position: absolute; inset: 0 0 0 30%; overflow: hidden; }
 .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; mask-image: linear-gradient(90deg, transparent, #000 18%); }
-.hero-loop-poster { opacity: 0; pointer-events: none; transition: opacity .38s ease; }
-.hero-loop-poster.is-visible { opacity: 1; }
+.hero-static-poster { opacity: 0; pointer-events: none; }
+.hero-static-poster.is-visible { opacity: 1; }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--background) 0%, color-mix(in srgb, var(--background) 72%, transparent) 30%, transparent 56%), linear-gradient(180deg, #0009, transparent 17%, transparent 78%, var(--background)); }
 .hero-story { position: relative; z-index: 1; width: 100%; padding-block: calc(56px + var(--header-height)) 56px; pointer-events: none; }
 .hero-story > * { pointer-events: auto; }
@@ -45,16 +45,13 @@ p { text-wrap: pretty; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 28px; margin-top: 30px; }
 .hero-actions a { min-height: 44px; font-size: 16px; }
 h1 { max-width: 890px; font-size: clamp(54px, 6.6vw, var(--fpe-size-display)); line-height: var(--fpe-leading-display); letter-spacing: var(--fpe-tracking-display); font-weight: var(--fpe-weight-display); }
-.button-primary, .button-outline, .button-ghost { min-height: 45px; display: inline-flex; align-items: center; justify-content: center; gap: 16px; padding: 10px 17px; border-radius: 3px; border: 1px solid transparent; font-size: 13px; font-weight: 600; line-height: 1.3; transition: background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease; }
-.button-primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); border-radius: 2px; padding: 11px 18px; gap: 20px; min-height: 46px; }
-.button-primary:hover { background: color-mix(in oklab, var(--primary) 86%, var(--background)); transform: translateY(-1px); }
-.button-primary > [aria-hidden="true"] { display: inline-block; font-size: 16px; line-height: 1; transition: transform var(--fpe-motion-fast) var(--fpe-ease-standard); }
-.button-primary:hover > [aria-hidden="true"] { transform: translate(2px, -2px); }
-.button-primary:active { transform: translateY(1px); }
-.button-outline { background: transparent; color: var(--foreground); border-color: var(--site-control-border); }
-.button-outline:hover { border-color: var(--foreground); }
-.button-ghost { padding-inline: 3px; background: transparent; color: var(--foreground); }
-.button-ghost:hover { text-decoration: underline; text-underline-offset: 4px; }
+.button-primary, .button-secondary, .button-text-action { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border-radius: 2px; border: 0; font-size: 14px; font-weight: 600; line-height: 1.3; transition: none; }
+.button-primary { background: var(--primary); color: var(--primary-foreground); }
+.button-primary:hover { background: color-mix(in oklab, var(--primary) 86%, var(--background)); }
+.button-secondary { background: transparent; color: var(--foreground); font-weight: 500; }
+.button-secondary:hover { background: var(--muted); }
+.button-text-action { padding-inline: 0; background: transparent; color: var(--foreground); font-weight: 500; text-decoration: underline; text-decoration-color: var(--site-control-border); text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.button-text-action:hover { text-decoration-color: currentColor; }
 .text-link, .logo-download { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; padding-block: 6px; color: var(--foreground); text-decoration: underline; text-decoration-color: var(--site-control-border); text-decoration-thickness: 1px; text-underline-offset: .35em; font-size: 14px; font-weight: 500; }
 .text-link:hover, .logo-download:hover { text-decoration-color: currentColor; }
 .text-link.editorial-primary { font-weight: 600; }
@@ -113,8 +110,9 @@ h1 { max-width: 890px; font-size: clamp(54px, 6.6vw, var(--fpe-size-display)); l
 .specimen { min-width: 0; min-height: 250px; padding: 26px 24px 24px 0; }
 .specimen + .specimen { border-left: 1px solid var(--border); padding-left: 24px; }
 .specimen h3 { margin-bottom: 26px; }
-.demo-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
-.sample-button { min-height: 44px; padding: 9px 11px; gap: 8px; font-size: 12px; }
+.demo-buttons { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.demo-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.sample-button { min-height: 44px; }
 .specimen-caption { font-size: 12px; line-height: 1.6; color: var(--muted-foreground); max-width: 310px; }
 .field-label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 600; }
 .input-row { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid var(--site-control-border); gap: 12px; }

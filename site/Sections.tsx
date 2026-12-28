@@ -7,7 +7,6 @@ export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused:
   const visual = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
-  const [resetting, setResetting] = useState(false);
   const [foreground, setForeground] = useState(false);
 
   useEffect(() => {
@@ -37,10 +36,10 @@ export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused:
   return (
       <section className="hero dark" id="top" tabIndex={-1} aria-labelledby="hero-title">
         <div className="hero-visual" ref={visual}>
-          <video ref={video} className="hero-art" poster="assets/brand/fpe-monolith-poster.webp" width="960" height="540" loop muted playsInline preload="none" aria-hidden="true" onTimeUpdate={({ currentTarget: element }) => setResetting(Number.isFinite(element.duration) && element.duration - element.currentTime < .8)}>
+          <video ref={video} className="hero-art" poster="assets/brand/fpe-monolith-poster.webp" width="960" height="540" loop muted playsInline preload="none" aria-hidden="true">
             <source src="assets/brand/fpe-monolith-loop.mp4" type="video/mp4" />
           </video>
-          <img className={`hero-art hero-loop-poster${resetting || reduced ? ' is-visible' : ''}`} src="assets/brand/fpe-monolith-poster.webp" width="960" height="540" alt="" aria-hidden="true" />
+          <img className={`hero-art hero-static-poster${reduced ? ' is-visible' : ''}`} src="assets/brand/fpe-monolith-poster.webp" width="960" height="540" alt="" aria-hidden="true" />
         </div>
         <div className="hero-story section-wrap fpe-enter">
           <h1 id="hero-title">FPE design system</h1>
