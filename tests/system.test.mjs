@@ -64,7 +64,7 @@ test('offline HTML embeds styles, behavior and three SVG colors',()=>{
   assert.ok(!html.includes('src="./app.js"'));
   assert.ok(!html.includes('href="./styles.css"'));
 });
-test('monolith hero plays once, holds its endpoint and keeps a local silent video and matching offline poster', () => {
+test('monolith hero repeats forward with a local silent video and matching offline poster', () => {
   const html = read('dist/index.html');
   const offline = read('dist/offline.html');
   const hero = html.match(/<section class="hero dark"[^>]*>.*?<\/section>/s)?.[0];
@@ -72,8 +72,13 @@ test('monolith hero plays once, holds its endpoint and keeps a local silent vide
   assert.match(hero, /<video[^>]*class="hero-art"[^>]*poster="assets\/brand\/fpe-monolith-poster.webp"[^>]*>/);
   assert.match(hero, /src="assets\/brand\/fpe-monolith-loop.mp4" type="video\/mp4"/);
   assert.match(hero, /preload="none"/);
-  assert.doesNotMatch(hero, /<video[^>]*\sloop(?:=|\s|>)/i);
-  assert.match(read('site/Sections.tsx'), /\|\| element\.ended/);
+  assert.match(hero, /<video[^>]*\sloop(?:=|\s|>)/i);
+  assert.doesNotMatch(read('site/Sections.tsx'), /\|\| element\.ended/);
+  assert.match(hero, /class="hero-art hero-loop-poster[^"]*"[^>]*src="assets\/brand\/fpe-monolith-poster.webp"/);
+  assert.match(read('site/Sections.tsx'), /element\.duration - element\.currentTime < \.8/);
+  assert.match(read('site/styles.css'), /\.hero-loop-poster\.is-visible \{ opacity: 1; \}/);
+  assert.match(html, /<figcaption><h3>Liquid silver<\/h3><p>Light and reflections across a moving silver surface\.<\/p><\/figcaption>/);
+  assert.doesNotMatch(html, /download="fpe-motion-study\.mp4"|Download MP4/);
   assert.doesNotMatch(hero, /\sautoplay(?:=|\s|>)/i);
   assert.doesNotMatch(hero, /hero-motion-toggle|Pause motion/);
   assert.match(read('site/Header.tsx'), /className="sheet-motion" id="motion-toggle"[^\n]*Pause animations/);
