@@ -11,23 +11,24 @@ const field = 'h-auto focus-visible:ring-0 md:text-[13px]';
 const labelText = 'leading-[var(--fpe-leading-body)]';
 
 export function Components() {
-  const [feedback, setFeedback] = useState('Try one of the buttons.');
+  const [feedback, setFeedback] = useState('Try a button.');
   const [response, setResponse] = useState('This is a demo. No data is submitted.');
 
   return (
     <section id="components" tabIndex={-1} className="content-section section-wrap" aria-labelledby="components-title">
       <div className="section-heading">
         <h2 id="components-title">Components</h2>
-        <p>The FPE theme uses shadcn/ui components. Try them below.</p>
+        <p>FPE uses shadcn/ui for actions and inputs, with quiet text links for navigation.</p>
       </div>
       <div className="component-grid">
         <article className="specimen specimen-controls">
-          <h3>Actions</h3>
+          <h3>Actions and links</h3>
           <div className="demo-buttons">
             <Button className={`button-primary sample-button ${flat}`} id="demo-action" onClick={() => setFeedback('Primary action confirmed.')}>Primary action</Button>
-            <Button variant="outline" className={`button-outline sample-button ${flat}`} id="demo-secondary" onClick={() => setFeedback('Secondary action confirmed.')}>Secondary</Button>
-            <Button variant="ghost" className={`button-ghost sample-button ${flat}`} id="demo-text" onClick={() => setFeedback('Text action confirmed.')}>Text action</Button>
+            <Button variant="ghost" className={`button-secondary sample-button ${flat}`} id="demo-secondary" onClick={() => setFeedback('Secondary action confirmed.')}>Secondary</Button>
+            <Button variant="link" className={`button-text-action sample-button ${flat}`} id="demo-text" onClick={() => setFeedback('Text action confirmed.')}>Text action</Button>
           </div>
+          <div className="demo-links"><a className="text-link" href="#materials">Explore materials</a></div>
           <p className="specimen-caption" id="demo-feedback" role="status" aria-live="polite">{feedback}</p>
         </article>
         <article className="specimen specimen-forms">
@@ -69,7 +70,7 @@ export function Components() {
               <p className="preview-description">Enter an email address and try the project action.</p>
               <div className="preview-buttons">
                 <Button className={`button-primary ${flat}`} id="preview-action" onClick={() => setResponse('Demo project action confirmed. No data was submitted.')}>Create project</Button>
-                <a className="button-outline" href="#components">View components</a>
+                <a className="text-link" href="#components">View components</a>
               </div>
               <div className="preview-control">
                 <Label htmlFor="preview-email" className={labelText}>Email address</Label>
