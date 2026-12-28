@@ -158,3 +158,5 @@ assert(offline.includes(exampleLink), "Missing offline example link");
 offline = offline.replace(exampleLink, `href="${exampleView}" download="Applying-in-an-AI-first-Design-World.html">Download example<!-- --> <span aria-hidden="true">↓</span>`);
 offline = offline.replaceAll(exampleView, offlineExample);
 write('dist/offline.html', offline);
+
+write('dist/.well-known/security.txt', read('security/security.txt'));
