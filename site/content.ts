@@ -28,36 +28,24 @@ export const typeScale = [
 ] as const;
 
 export const materials = [
-  { name: 'Liquid silver', description: 'Polished silver with soft reflections.', use: 'Hero images and introductions.', art: 'assets/materials/monochrome/liquid-silver.webp', thumb: 'assets/materials/monochrome/liquid-silver-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-liquid-silver.png', filename: 'fpe-liquid-silver.png' },
-  { name: 'Porcelain', description: 'Matte white ceramic under one raking light.', use: 'Product images and editorial covers.', art: 'assets/materials/monochrome/porcelain.webp', thumb: 'assets/materials/monochrome/porcelain-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-porcelain.png', filename: 'fpe-porcelain.png' },
-  { name: 'Silk', description: 'Folded fabric with a low satin sheen.', use: 'Backgrounds with text.', art: 'assets/materials/monochrome/silk.webp', thumb: 'assets/materials/monochrome/silk-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-silk.png', filename: 'fpe-silk.png' },
-  { name: 'Smoked glass', description: 'Translucent volume with bright edges.', use: 'Layered systems and overlays.', art: 'assets/materials/monochrome/smoked-glass.webp', thumb: 'assets/materials/monochrome/smoked-glass-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-smoked-glass.png', filename: 'fpe-smoked-glass.png' },
-  { name: 'Graphite', description: 'Brushed dark metal with a directional highlight.', use: 'Technical and engineering subjects.', art: 'assets/materials/monochrome/graphite.webp', thumb: 'assets/materials/monochrome/graphite-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-graphite.png', filename: 'fpe-graphite.png' },
-  { name: 'Pumice', description: 'Porous stone, rough and dry.', use: 'Physical textures and archival subjects.', art: 'assets/materials/monochrome/pumice.webp', thumb: 'assets/materials/monochrome/pumice-thumbnail.webp', mark: 'assets/materials/monochrome/fpe-pumice.png', filename: 'fpe-pumice.png' },
+  { name: 'Liquid silver', description: 'Polished silver with soft reflections.', use: 'Hero images and introductions.', art: 'assets/materials/monochrome/liquid-silver.webp', thumb: 'assets/materials/monochrome/liquid-silver-thumbnail.webp' },
+  { name: 'Porcelain', description: 'Matte white ceramic under one raking light.', use: 'Product images and editorial covers.', art: 'assets/materials/monochrome/porcelain.webp', thumb: 'assets/materials/monochrome/porcelain-thumbnail.webp' },
+  { name: 'Silk', description: 'Folded fabric with a low satin sheen.', use: 'Backgrounds with text.', art: 'assets/materials/monochrome/silk.webp', thumb: 'assets/materials/monochrome/silk-thumbnail.webp' },
+  { name: 'Smoked glass', description: 'Translucent volume with bright edges.', use: 'Layered systems and overlays.', art: 'assets/materials/monochrome/smoked-glass.webp', thumb: 'assets/materials/monochrome/smoked-glass-thumbnail.webp' },
+  { name: 'Graphite', description: 'Brushed dark metal with a directional highlight.', use: 'Technical and engineering subjects.', art: 'assets/materials/monochrome/graphite.webp', thumb: 'assets/materials/monochrome/graphite-thumbnail.webp' },
+  { name: 'Pumice', description: 'Porous stone, rough and dry.', use: 'Physical textures and archival subjects.', art: 'assets/materials/monochrome/pumice.webp', thumb: 'assets/materials/monochrome/pumice-thumbnail.webp' },
 ];
 
-export const surfaceStudies = [
-  { name: 'Umbra', file: 'umbra.webp', art: 'assets/materials/studies/umbra.webp', alt: 'A sweeping graphite fold with a grazing highlight fading into shadow' },
-  { name: 'Speculum', file: 'speculum.webp', art: 'assets/materials/studies/speculum.webp', alt: 'A cropped silver curve carrying a luminous band of reflected light' },
-  { name: 'Penumbra', file: 'penumbra.webp', art: 'assets/materials/studies/penumbra.webp', alt: 'A soft smoked-glass contour fading into deep charcoal' },
-  { name: 'Alba', file: 'alba.webp', art: 'assets/materials/studies/alba.webp', alt: 'A cropped matte opal silhouette against a dark background' },
+export const studies = [
+  { name: 'Umbra', art: 'assets/materials/studies/umbra.webp', alt: 'A sweeping graphite fold with a grazing highlight fading into shadow' },
+  { name: 'Speculum', art: 'assets/materials/studies/speculum.webp', alt: 'A cropped silver curve carrying a luminous band of reflected light' },
+  { name: 'Penumbra', art: 'assets/materials/studies/penumbra.webp', alt: 'A soft smoked-glass contour fading into deep charcoal' },
+  { name: 'Alba', art: 'assets/materials/studies/alba.webp', alt: 'A cropped matte opal silhouette against a dark background' },
+  { name: 'Eidolon', art: 'assets/materials/studies/eidolon.webp', alt: 'A matte opalescent form stretched into two soft points against graphite' },
+  { name: 'Scribe', art: 'assets/materials/studies/scribe.webp', alt: 'A folded graphite ribbon with a narrow silver highlight' },
+  { name: 'Interstice', art: 'assets/materials/studies/interstice.webp', alt: 'Three suspended titanium planes separated by negative space' },
+  { name: 'Caustic', art: 'assets/materials/studies/caustic.webp', alt: 'A translucent asymmetric optical lens with soft silver reflections' },
 ] as const;
-
-export const formStudies = [
-  { name: 'Eidolon', file: 'eidolon.webp', art: 'assets/materials/studies/eidolon.webp', alt: 'A matte opalescent form stretched into two soft points against graphite' },
-  { name: 'Scribe', file: 'scribe.webp', art: 'assets/materials/studies/scribe.webp', alt: 'A folded graphite ribbon with a narrow silver highlight' },
-  { name: 'Interstice', file: 'interstice.webp', art: 'assets/materials/studies/interstice.webp', alt: 'Three suspended titanium planes separated by negative space' },
-  { name: 'Caustic', file: 'caustic.webp', art: 'assets/materials/studies/caustic.webp', alt: 'A translucent asymmetric optical lens with soft silver reflections' },
-] as const;
-
-export const earlierStudies = [
-  { name: 'Mercury', description: 'Polished silver with liquid reflections.', art: 'assets/materials/mercury-artwork.webp', thumb: 'assets/materials/mercury-thumbnail.webp', mark: 'assets/materials/fpe-mercury.png', filename: 'fpe-mercury.png' },
-  { name: 'Obsidian', description: 'Polished black surfaces with sharp highlights.', art: 'assets/materials/obsidian.webp', thumb: 'assets/materials/obsidian-thumbnail.webp', mark: 'assets/materials/fpe-obsidian.png', filename: 'fpe-obsidian.png' },
-  { name: 'Prismatic titanium', description: 'Folded titanium with iridescent reflections.', art: 'assets/materials/hero.webp', thumb: 'assets/materials/prismatic-titanium-thumbnail.webp', mark: 'assets/materials/fpe-titanium.png', filename: 'fpe-titanium.png' },
-  { name: 'Chromatic flux', description: 'Saturated color across curved surfaces.', art: 'assets/materials/chromatic-flux.webp', thumb: 'assets/materials/chromatic-flux-thumbnail.webp', mark: 'assets/materials/fpe-flux.png', filename: 'fpe-flux.png' },
-  { name: 'Diffraction', description: 'Spectral reflections on textured foil.', art: 'assets/materials/diffraction.webp', thumb: 'assets/materials/diffraction-thumbnail.webp', mark: 'assets/materials/fpe-foil.png', filename: 'fpe-foil.png' },
-  { name: 'Liquid optics', description: 'Transparent forms that refract light.', art: 'assets/materials/liquid-optics.webp', thumb: 'assets/materials/liquid-optics-thumbnail.webp', mark: 'assets/materials/fpe-optics.png', filename: 'fpe-optics.png' },
-];
 
 export const statuses = [
   { label: 'Draft', icon: 'M3 8h10', strong: false },
@@ -69,4 +57,9 @@ export const statuses = [
 export const installs = [
   { id: 'install-theme', title: 'FPE theme', command: 'npx shadcn@latest add ogfrench/fpe-design-system/fpe-theme', note: 'Review the changes before installing.' },
   { id: 'install-hero', title: 'FPE hero', command: 'npx shadcn@latest add ogfrench/fpe-design-system/fpe-hero', note: 'An optional hero section for React projects.' },
+];
+
+export const profiles = [
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/fpe-prevot', icon: 'M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z' },
+  { name: 'GitHub', href: 'https://github.com/ogfrench', icon: 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z' },
 ];

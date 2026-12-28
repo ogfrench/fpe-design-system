@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { earlierStudies, formStudies, materials, surfaceStudies } from './content';
+import { materials, studies } from './content';
 import { announce, prefersReducedMotion } from './feedback';
 
 export function Materials() {
@@ -30,7 +30,8 @@ export function Materials() {
   return (
     <section id="materials" tabIndex={-1} className="content-section section-wrap" aria-labelledby="materials-title">
       <div className="section-heading">
-        <h2 id="materials-title">Material studies</h2>
+        <h2 id="materials-title">Materials</h2>
+        <p>Six monochrome materials for hero images, covers and backgrounds.</p>
       </div>
       <div className="material-explorer">
         <div className="material-main">
@@ -43,9 +44,6 @@ export function Materials() {
               <p id="material-description">{selected.description}</p>
               <p className="material-use">Use for: {selected.use}</p>
             </div>
-            <a id="material-download" className="text-link" aria-label={`Download monogram: ${selected.name} (PNG)`} href={selected.mark} download={selected.filename}>
-              Download monogram <span aria-hidden="true">↓</span>
-            </a>
           </div>
         </div>
         <ToggleGroup className="material-options w-auto items-stretch gap-y-0 rounded-none" aria-label="Choose a material study" value={[selected.name]} onValueChange={(value) => select(value[0])}>
@@ -62,40 +60,18 @@ export function Materials() {
           ))}
         </ToggleGroup>
       </div>
-      {[
-        { title: 'Surface studies', id: 'surface-studies-title', studies: surfaceStudies },
-        { title: 'Form studies', id: 'form-studies-title', studies: formStudies },
-      ].map(({ title, id, studies }) => (
-        <section className="form-studies" aria-labelledby={id} key={id}>
-          <h3 id={id}>{title}</h3>
-          <div className="form-studies-grid">
-            {studies.map((study) => (
-              <figure className="form-study" key={study.file}>
-                <img src={study.art} alt={study.alt} width={1440} height={810} loading="lazy" decoding="async" />
-                <figcaption>
-                  <strong>{study.name}</strong>
-                  <a className="text-link study-download" href={study.art} download={study.file} aria-label={`Download ${study.name} artwork (WebP)`}><span aria-hidden="true">↓</span></a>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      ))}
-      <details className="material-archive">
-        <summary>Earlier studies</summary>
-        <p>Earlier experiments with color and reflections.</p>
-        <ul>
-          {earlierStudies.map((study) => (
-            <li key={study.name}>
-              <img src={study.art} alt={`${study.name} material artwork`} loading="lazy" decoding="async" />
-              <strong>{study.name}</strong>
-              <span>{study.description}</span>
-              <a className="text-link" href={study.mark} download={study.filename} aria-label={`Download monogram: ${study.name} (PNG)`}>Download monogram <span aria-hidden="true">↓</span></a>
-            </li>
+      <section className="studies" aria-labelledby="studies-title">
+        <h3 id="studies-title">More studies</h3>
+        <div className="studies-grid">
+          {studies.map((study) => (
+            <figure className="study" key={study.name}>
+              <img src={study.art} alt={study.alt} width={1440} height={810} loading="lazy" decoding="async" />
+              <figcaption>{study.name}</figcaption>
+            </figure>
           ))}
-        </ul>
-        <p className="material-note"><a className="text-link" href="https://github.com/ogfrench/fpe-design-system/tree/a3d779f8548e4fe1ca493d1eae55d3e6486a75ef/assets/materials">Browse the original artwork <span aria-hidden="true">↗</span></a></p>
-      </details>
+        </div>
+        <a className="text-link" href="https://github.com/ogfrench/fpe-design-system/tree/main/assets/materials">Get the artwork and monograms on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
     </section>
   );
 }
