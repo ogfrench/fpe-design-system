@@ -8,10 +8,11 @@ The final component is a **monthly release sequence**, not a patch indicator or 
 
 The same version must appear in all of:
 
-- `package.json`
+- `package.json` and `package-lock.json`
 - `tokens/fpe.tokens.json` (`#version`)
 - `plugins/chatgpt/plugin.json`
 - `plugins/claude/.claude-plugin/plugin.json`
+- `site/index.html` (`fpe-version` meta tag)
 - Generated source and plugin archive filenames
 - The account-hosted ChatGPT plugin release **once published**
 

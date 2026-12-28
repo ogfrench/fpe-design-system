@@ -102,10 +102,9 @@ test('logo downloads use tile-local color and public language is brand-agnostic'
   assert.match(html, /Use your own logo or monogram/);
   assert.match(html, /Download the plugins/);
   assert.doesNotMatch(html, /Download versioned plugin packages and checksums/);
-  assert.match(html, /<h2 id="materials-title">Material studies<\/h2><\/div>/);
+  assert.match(html, /<h2 id="materials-title">Materials<\/h2>/);
   assert.doesNotMatch(html, /shown with the FPE monogram as an example/);
   assert.match(read('site/Materials.tsx'), /src=\{selected\.art\}/);
-  assert.match(read('site/Materials.tsx'), /href=\{selected\.mark\}/);
 });
 test('reduced motion, semantic interaction and security build files exist',()=>{
   assert.match(read('css/fpe-motion.css'),/prefers-reduced-motion:\s*reduce/);
@@ -186,7 +185,6 @@ test('FPE palette keeps black, white and the original gradient stop without lega
   assert.ok(!/mint|lime/i.test(html + styles + theme + skill));
   assert.ok(!/eyebrow|art-ring|art-coordinate|terminal-dots|ticker|readiness/i.test(html));
   assert.match(theme, /--fpe-gradient-brand: linear-gradient\(/);
-  assert.ok(styles.includes('.hero-preview {'));
   assert.ok(!styles.includes('clip-path:polygon('));
   assert.equal(token.radius.base.$value, '4px');
   assert.equal(registry.items[0].cssVars.theme.radius, '4px');
@@ -204,8 +202,6 @@ test('IBM Plex loads explicitly and display typography remains readable', () => 
   assert.match(css, /\.section-heading h2 \{[^}]*line-height: var\(--fpe-leading-heading\)/);
   assert.doesNotMatch(css, /letter-spacing:\s*-(?:\.07|\.08|\.09|\.1)\d*em/);
   assert.doesNotMatch(html, /<h[12][^>]*>[^<]*<br\s*\/?>(?![\s\S]*$)/);
-  assert.match(html, /id="preview-action"/);
-  assert.match(html, /href="#components">View components<\/a>/);
 });
 
 test('FPE typography tokens are applied consistently to HTML and shadcn React specimens', () => {
@@ -238,6 +234,8 @@ test('every generated FPE page carries the correctly matched monochrome Françoi
     assert.match(footer, /class="h-\[\.65em\] w-auto shrink-0"/);
     assert.ok(footer.includes(`d="${master}"`), 'Credit uses the canonical brand geometry');
     assert.match(footer, /fill="currentColor"/);
+    const profiles = [...footer.matchAll(/<a href="([^"]+)" aria-label="([^"]+)"><svg[^>]*aria-hidden="true"[^>]*><path d="[^"]+"(?:\/>|><\/path>)<\/svg><\/a>/g)].map((m) => m.slice(1));
+    assert.deepEqual(profiles, [['https://www.linkedin.com/in/fpe-prevot', 'François on LinkedIn'], ['https://github.com/ogfrench', 'François on GitHub']]);
   }
   assert.match(read('site/styles.css'), /\.site-footer \{ color: var\(--muted-foreground\);/);
   assert.match(component, /export function FpeCredit/);
@@ -613,7 +611,6 @@ test('material research is recovered exactly and the hosted and offline examples
   const options = [...page.matchAll(/<button[^>]*\bmaterial-option\b[^>]*>/g)].map((m) => m[0]);
   assert.equal(options.length, 6);
   assert.equal(options.filter((tag) => tag.includes('aria-pressed="true"')).length, 1);
-  assert.match(page, /id="material-download"/);
   assert.doesNotMatch(page, /<video[^>]*\scontrols(?:=|\s|>)/);
   assert.match(page, /<video[^>]*preload="none"[^>]*width="1280" height="720"[^>]*motion-study-poster\.webp/);
   assert.match(read('site/styles.css'), /\.motion-feature video \{[^}]*width: 100%; height: auto;[^}]*aspect-ratio: 16\/9; object-fit: contain/);
@@ -657,21 +654,16 @@ test('every material study ships with art, thumbnail and monogram, and works off
   }
   assert.match(page, /src="assets\/materials\/monochrome\/liquid-silver\.webp"/);
   assert.doesNotMatch(offline, /assets\/materials\/monochrome\//);
-  assert.match(page, /<details class="material-archive"><summary>Earlier studies<\/summary>/);
-  assert.match(page, /id="form-studies-title">Form studies/);
-  assert.match(page, /id="surface-studies-title">Surface studies/);
-  const formFiles = ['eidolon.webp', 'scribe.webp', 'interstice.webp', 'caustic.webp', 'umbra.webp', 'speculum.webp', 'penumbra.webp', 'alba.webp'];
-  for (const file of formFiles) {
+  assert.match(page, /id="studies-title">More studies/);
+  const studyFiles = ['eidolon.webp', 'scribe.webp', 'interstice.webp', 'caustic.webp', 'umbra.webp', 'speculum.webp', 'penumbra.webp', 'alba.webp'];
+  for (const file of studyFiles) {
     const source = readFileSync(new URL('../assets/materials/studies/' + file, import.meta.url));
     assert.deepEqual(readFileSync(new URL('../dist/assets/materials/studies/' + file, import.meta.url)), source);
     assert.ok(offline.includes('data:image/webp;base64,' + source.toString('base64')));
-    assert.ok(page.includes(`href="assets/materials/studies/${file}" download="${file}"`));
-    const download = page.match(new RegExp(`<a class="text-link study-download" href="assets/materials/studies/${file.replace('.', '\\.')}" download="${file}" aria-label="Download [^"]+ artwork \\(WebP\\)">(<span aria-hidden="true">↓</span>)<\\/a>`));
-    assert.ok(download, `Arrow-only accessible download for ${file}`);
+    assert.ok(page.includes(`src="assets/materials/studies/${file}"`));
   }
-  assert.equal((page.match(/class="form-study"/g) ?? []).length, formFiles.length);
-  assert.match(read('site/styles.css'), /\.form-study img \{[^}]*aspect-ratio: 16\/9; object-fit: contain/);
-  assert.match(read('site/styles.css'), /\.form-study \.study-download \{[^}]*min-width: 44px/);
+  assert.equal((page.match(/class="study"/g) ?? []).length, studyFiles.length);
+  assert.match(read('site/styles.css'), /\.study img \{[^}]*aspect-ratio: 16\/9; object-fit: contain/);
   assert.doesNotMatch(offline, /assets\/materials\/studies\//);
 });
 
@@ -694,12 +686,25 @@ test('editorial navigation is clear, material frames are filled and motion is vi
   assert.doesNotMatch(page, /id="play-motion"/);
   assert.match(read('site/App.tsx'), /<Motion enabled=\{!reduced && !paused\}/);
   assert.match(read('site/Sections.tsx'), /observer\.observe\(film\.current\)/);
-  assert.doesNotMatch(page, /motion-grid is-playing/);
-  assert.doesNotMatch(css, /\.motion-(?:one|two|three) \{[^}]*infinite/);
+  assert.match(page, /<div class="motion-grid" id="motion-examples">/);
+  assert.equal((page.match(/class="motion-demo-stage [^"]+" aria-hidden="true"/g) ?? []).length, 3);
+  assert.doesNotMatch(css, /\.motion-[^{]*\{[^}]*infinite/);
+  for (const [name, time] of [['demo-stage', 'fast'], ['transition', 'slow'], ['expression', 'expressive']]) {
+    assert.match(css, new RegExp(`\\.motion-${name} \\{[^}]*--motion-time: var\\(--fpe-motion-${time}\\)`));
+  }
   assert.match(page, /class="example-art"[^>]*src="assets\/brand\/fpe-guide-cover\.webp"/);
   assert.match(css, /\.example-visual \{[^}]*aspect-ratio: 16\/9/);
   assert.match(css, /\.example-art \{[^}]*object-fit: cover/);
   assert.doesNotMatch(page, /<linearGradient/);
+});
+
+test('the landing page keeps one route to the material files and no stray demo links', () => {
+  const page = read('dist/index.html');
+  const section = (id) => page.match(new RegExp(`<section id="${id}"[\\s\\S]*?(?=<section id="|</main>)`))?.[0];
+  assert.doesNotMatch(section('components'), /<a |<details|role="status"/);
+  assert.deepEqual([...section('materials').matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]), ['https://github.com/ogfrench/fpe-design-system/tree/main/assets/materials']);
+  assert.doesNotMatch(section('materials'), /\sdownload=/);
+  assert.equal((page.match(/>Explore materials</g) ?? []).length, 1);
 });
 
 test('the built reference satisfies the style policy and keeps its public script and style paths', () => {
@@ -760,8 +765,6 @@ test('editorial navigation uses quiet text links without flattening functional b
   assert.match(read('site/Components.tsx'), /button-primary sample-button/);
   assert.match(read('site/Components.tsx'), /button-secondary sample-button/);
   assert.match(read('site/Components.tsx'), /button-text-action sample-button/);
-  assert.match(page, /<a class="text-link" href="#materials">Explore materials<\/a>/);
-  assert.match(page, /<a class="text-link" href="#components">View components<\/a>/);
   assert.doesNotMatch(read('site/Components.tsx'), /button-outline|button-ghost/);
   assert.match(css, /\.button-primary, \.button-secondary, \.button-text-action \{ min-height: 44px; min-width: 44px;[^}]*transition: none; \}/);
   assert.match(css, /\.button-text-action \{[^}]*text-decoration: underline/);

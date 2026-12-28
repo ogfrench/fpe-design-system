@@ -126,14 +126,17 @@ export function Motion({ enabled }: { enabled: boolean }) {
   useEffect(() => {
     const element = grid.current;
     if (!element || !enabled || !foreground || !gridVisible) return;
-    const play = () => {
-      element.classList.remove('is-playing');
-      void element.offsetWidth;
-      element.classList.add('is-playing');
+    let timer = 0;
+    const show = () => {
+      element.classList.remove('is-reset');
+      timer = window.setTimeout(reset, 2400);
     };
-    play();
-    const timer = window.setInterval(play, 4000);
-    return () => { window.clearInterval(timer); element.classList.remove('is-playing'); };
+    const reset = () => {
+      element.classList.add('is-reset');
+      timer = window.setTimeout(show, 900);
+    };
+    reset();
+    return () => { window.clearTimeout(timer); element.classList.remove('is-reset'); };
   }, [enabled, foreground, gridVisible]);
   useEffect(() => {
     const video = film.current;
@@ -146,11 +149,19 @@ export function Motion({ enabled }: { enabled: boolean }) {
       <section id="motion" tabIndex={-1} className="content-section section-wrap" aria-labelledby="motion-title">
         <div className="section-heading"><h2 id="motion-title">Motion</h2><p>Short animations for feedback, longer ones for transitions and visual effects.</p></div>
         <div ref={grid} className="motion-grid" id="motion-examples">
-          <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-one"></div></div><strong>Interaction</strong><span>160 ms · standard</span></div>
-          <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-two"></div></div><strong>Transition</strong><span>380 ms · emphasized</span></div>
-          <div className="motion-demo"><div className="motion-demo-stage"><div className="motion-object motion-three"></div></div><strong>Brand expression</strong><span>720 ms · emphasized</span></div>
+          <div className="motion-demo">
+            <div className="motion-demo-stage motion-interaction" aria-hidden="true"><div className="motion-switch"><i /></div></div>
+            <strong>Interaction</strong><span>160 ms · standard</span>
+          </div>
+          <div className="motion-demo">
+            <div className="motion-demo-stage motion-transition" aria-hidden="true"><div className="motion-window"><div className="motion-page"><i /><i /><i /></div><div className="motion-panel"><i /><i /><i /><i /></div></div></div>
+            <strong>Transition</strong><span>380 ms · emphasized</span>
+          </div>
+          <div className="motion-demo">
+            <div className="motion-demo-stage motion-expression" aria-hidden="true"><img src="assets/brand/fpe-mark-white.svg" alt="" width="117" height="100" /></div>
+            <strong>Brand expression</strong><span>720 ms · emphasized</span>
+          </div>
         </div>
-        <p className="motion-note">These examples play as you scroll and respect reduced-motion settings.</p>
         <figure className="motion-feature"><video ref={film} preload="none" loop muted playsInline width={1280} height={720} poster="assets/materials/monochrome/motion-study-poster.webp" aria-hidden="true"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Liquid silver</h3><p>Light and reflections across a moving silver surface.</p></figcaption></figure>
       </section>
   );
