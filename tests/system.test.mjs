@@ -235,7 +235,7 @@ test('every generated FPE page carries the correctly matched monochrome Françoi
     assert.ok(footer.includes(`d="${master}"`), 'Credit uses the canonical brand geometry');
     assert.match(footer, /fill="currentColor"/);
     const profiles = [...footer.matchAll(/<a href="([^"]+)" aria-label="([^"]+)"><svg[^>]*aria-hidden="true"[^>]*><path d="[^"]+"(?:\/>|><\/path>)<\/svg><\/a>/g)].map((m) => m.slice(1));
-    assert.deepEqual(profiles, [['https://github.com/ogfrench', 'François on GitHub']]);
+    assert.deepEqual(profiles, [['https://www.linkedin.com/in/fpe-prevot', 'François on LinkedIn'], ['https://github.com/ogfrench', 'François on GitHub']]);
   }
   assert.match(read('site/styles.css'), /\.site-footer \{ color: var\(--muted-foreground\);/);
   assert.match(component, /export function FpeCredit/);

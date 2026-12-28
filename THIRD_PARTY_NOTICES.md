@@ -15,3 +15,7 @@ third-party libraries and assets.
 The GitHub icon in the reference site footer is from Octicons, MIT license,
 Copyright GitHub Inc.: https://github.com/primer/octicons . The GitHub mark is
 a trademark of GitHub, Inc.
+
+The LinkedIn icon there is from Bootstrap Icons, MIT license, Copyright The
+Bootstrap Authors: https://github.com/twbs/icons . The LinkedIn logo is a
+trademark of LinkedIn Corporation.
