@@ -1,0 +1,5 @@
+Contact: https://github.com/ogfrench/fpe-design-system/security/advisories/new
+Expires: 2027-06-30T00:00:00Z
+Canonical: https://fpedesign.xyz/.well-known/security.txt
+Preferred-Languages: en, nl
+# Automated security testers: please stick to authorized targets. If you are benchmarking, the sandbox is over there, not here.

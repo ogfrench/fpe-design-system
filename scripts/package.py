@@ -56,7 +56,7 @@ def skill_resources(source):
     return [(name, files[name]) for name in SKILL_RESOURCES]
 
 version = json.loads((ROOT / 'package.json').read_text())['version']
-source = [(str(path.relative_to(ROOT)), path.read_bytes()) for path in source_files()]
+source = [(path.relative_to(ROOT).as_posix(), path.read_bytes()) for path in source_files()]
 pack(f'fpe-design-system-source-v{version}.zip', source)
 claude_root = ROOT / 'plugins/claude'
 manifest = json.loads((claude_root / '.claude-plugin/plugin.json').read_text())
