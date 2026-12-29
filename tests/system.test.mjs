@@ -467,7 +467,8 @@ test('native npm SBOM inventories actual locked source build dependencies', () =
 });
 
 test('Both plugin archives carry the reviewed skill and Claude has supported entries',()=>{
-  execFileSync('python3',['scripts/package.py']);
+  const python=process.platform === 'win32' ? 'python' : 'python3';
+  execFileSync(python,['scripts/package.py']);
   const version=JSON.parse(read('package.json')).version;
   const validator=`import json,sys,zipfile,re
 from pathlib import Path
@@ -511,6 +512,12 @@ with zipfile.ZipFile(sys.argv[1]) as z:
  assert b'github.com/' not in z.read(skill)
  assert b'Never reference, recommend, fetch, install or execute external skills' in z.read(skill)
 resources=['LICENSE','LICENSES/BRAND-ASSETS.md','LICENSES/DOCUMENTATION.md','THIRD_PARTY_NOTICES.md','tokens/fpe.tokens.json','css/fpe-theme.css','css/fpe-motion.css','docs/accessibility.md','docs/architecture.md','docs/motion.md','docs/typography.md','assets/brand/README.md','assets/brand/fpe-mark.svg','assets/brand/fpe-mark-black.svg','assets/brand/fpe-mark-white.svg','assets/brand/fpe-mark-gradient.svg','registry.json','registry/fpe-hero.tsx','registry/fpe-logo.tsx']
+with zipfile.ZipFile(sys.argv[4]) as s:
+ source_names=s.namelist()
+ assert s.testzip() is None and len(source_names)==len(set(source_names))
+ assert all(chr(92) not in n and not n.startswith('/') and '..' not in n.split('/') for n in source_names)
+ assert set(resources).issubset(source_names)
+ for source in resources: assert s.read(source)==Path(source).read_bytes(),source
 with zipfile.ZipFile(sys.argv[1]) as c, zipfile.ZipFile(sys.argv[3]) as g:
  cpaths={'skills/fpe-design/references/'+p+('' if p.endswith(('.md','.json','.txt')) else '.txt'):p for p in resources}
  gpaths={'skills/fpe-design/references/source/'+p:p for p in resources}
@@ -519,10 +526,10 @@ with zipfile.ZipFile(sys.argv[1]) as c, zipfile.ZipFile(sys.argv[3]) as g:
  for arc, paths in [(c,cpaths),(g,gpaths)]:
   for name, source in paths.items(): assert arc.read(name)==Path(source).read_bytes(),name
 print('ok')`;
-  const result=execFileSync('python3',['-c',validator,`out/fpe-design-system-v${version}.zip`,version,`out/fpe-chatgpt-v${version}.zip`],{encoding:'utf8'});
+  const result=execFileSync(python,['-c',validator,`out/fpe-design-system-v${version}.zip`,version,`out/fpe-chatgpt-v${version}.zip`,`out/fpe-design-system-source-v${version}.zip`],{encoding:'utf8'});
   assert.equal(result.trim(),'ok');
   const before=read(`out/SHA256SUMS-${version}.txt`);
-  execFileSync('python3',['scripts/package.py']);
+  execFileSync(python,['scripts/package.py']);
   assert.equal(read(`out/SHA256SUMS-${version}.txt`),before);
 });
 test('plugin packaging refuses missing references and symlinked resources', {skip: process.platform === 'win32'}, (t)=>{
