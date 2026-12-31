@@ -77,7 +77,7 @@ export function Header({ motionAvailable, motionPaused, onToggleMotion }: { moti
 
   return (
     <header ref={header} className={['site-header', hidden && 'is-hidden', overHero && 'is-over-hero'].filter(Boolean).join(' ')} onFocus={() => setHidden(false)}>
-      <a className="brand" href="#top" aria-label="François Prévot, home">
+      <a className="brand" href="#top" aria-label="FPE Design System, home">
         <img className="brand-mark" src="assets/brand/fpe-mark-white.svg" alt="" width="31" height="26" />
         <span>FPE</span>
       </a>
@@ -124,7 +124,7 @@ export function Header({ motionAvailable, motionPaused, onToggleMotion }: { moti
                   {label}
                 </a>
               ))}
-              <a href="https://github.com/ogfrench" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://github.com/ogfrench/fpe-design-system" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
               {motionAvailable && <Button variant="ghost" type="button" className="sheet-motion" id="motion-toggle" onClick={onToggleMotion}>{motionPaused ? 'Resume animations' : 'Pause animations'}</Button>}
             </nav>
           </SheetContent>

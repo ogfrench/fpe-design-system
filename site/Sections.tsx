@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { installs, logos, swatches, typeScale } from './content';
 import { announce } from './feedback';
+import { SilverDunes } from './SilverDunes';
 
 export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused: boolean; setPaused: (paused: boolean) => void }) {
   const visual = useRef<HTMLDivElement>(null);
@@ -42,11 +43,11 @@ export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused:
           <img className={`hero-art hero-static-poster${reduced ? ' is-visible' : ''}`} src="assets/brand/fpe-monolith-poster.webp" width="960" height="540" alt="" aria-hidden="true" />
         </div>
         <div className="hero-story section-wrap fpe-enter">
-          <h1 id="hero-title" className="personal-name">François<br />Prévot</h1>
-          <p className="hero-lead">Selected projects and visual studies.</p>
+          <h1 id="hero-title">FPE design system</h1>
+          <p className="hero-lead">A flexible design system for websites and digital products, built around typography, materials and motion.</p>
           <div className="hero-actions">
-            <a className="text-link editorial-primary" href="#work">Explore work</a>
-            <a className="text-link" href="#connect">Connect</a>
+            <a className="text-link editorial-primary" href="#materials">Explore materials</a>
+            <a className="text-link" href="#install">Get started</a>
           </div>
         </div>
       </section>
@@ -163,6 +164,7 @@ export function Motion({ enabled }: { enabled: boolean }) {
           </div>
         </div>
         <figure className="motion-feature"><video ref={film} preload="none" loop muted playsInline width={1280} height={720} poster="assets/materials/monochrome/motion-study-poster.webp" aria-hidden="true"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Liquid silver</h3><p>Light and reflections across a moving silver surface.</p></figcaption></figure>
+        <SilverDunes />
       </section>
   );
 }

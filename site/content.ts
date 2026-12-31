@@ -1,8 +1,10 @@
 export const sections = [
-  ['work', 'Work'],
-  ['materials', 'Studies'],
-  ['design-system', 'Design system'],
-  ['connect', 'Connect'],
+  ['foundations', 'Identity'],
+  ['materials', 'Materials'],
+  ['components', 'Components'],
+  ['motion', 'Motion'],
+  ['implementations', 'Examples'],
+  ['install', 'Get started'],
 ] as const;
 
 export const logos = [
@@ -26,12 +28,12 @@ export const typeScale = [
 ] as const;
 
 export const materials = [
-  { name: 'Liquid silver', description: 'Polished silver with soft reflections.', use: 'Hero images and introductions.', art: 'assets/materials/monochrome/liquid-silver.webp', thumb: 'assets/materials/monochrome/liquid-silver-thumbnail.webp' },
-  { name: 'Porcelain', description: 'Matte white ceramic under one raking light.', use: 'Product images and editorial covers.', art: 'assets/materials/monochrome/porcelain.webp', thumb: 'assets/materials/monochrome/porcelain-thumbnail.webp' },
-  { name: 'Silk', description: 'Folded fabric with a low satin sheen.', use: 'Backgrounds with text.', art: 'assets/materials/monochrome/silk.webp', thumb: 'assets/materials/monochrome/silk-thumbnail.webp' },
-  { name: 'Smoked glass', description: 'Translucent volume with bright edges.', use: 'Layered systems and overlays.', art: 'assets/materials/monochrome/smoked-glass.webp', thumb: 'assets/materials/monochrome/smoked-glass-thumbnail.webp' },
-  { name: 'Graphite', description: 'Brushed dark metal with a directional highlight.', use: 'Technical and engineering subjects.', art: 'assets/materials/monochrome/graphite.webp', thumb: 'assets/materials/monochrome/graphite-thumbnail.webp' },
-  { name: 'Pumice', description: 'Porous stone, rough and dry.', use: 'Physical textures and archival subjects.', art: 'assets/materials/monochrome/pumice.webp', thumb: 'assets/materials/monochrome/pumice-thumbnail.webp' },
+  { name: 'Liquid silver', description: 'Polished silver with soft reflections.', art: 'assets/materials/monochrome/liquid-silver.webp', thumb: 'assets/materials/monochrome/liquid-silver-thumbnail.webp' },
+  { name: 'Porcelain', description: 'Matte white ceramic under one raking light.', art: 'assets/materials/monochrome/porcelain.webp', thumb: 'assets/materials/monochrome/porcelain-thumbnail.webp' },
+  { name: 'Silk', description: 'Folded fabric with a low satin sheen.', art: 'assets/materials/monochrome/silk.webp', thumb: 'assets/materials/monochrome/silk-thumbnail.webp' },
+  { name: 'Smoked glass', description: 'Translucent volume with bright edges.', art: 'assets/materials/monochrome/smoked-glass.webp', thumb: 'assets/materials/monochrome/smoked-glass-thumbnail.webp' },
+  { name: 'Graphite', description: 'Brushed dark metal with a directional highlight.', art: 'assets/materials/monochrome/graphite.webp', thumb: 'assets/materials/monochrome/graphite-thumbnail.webp' },
+  { name: 'Pumice', description: 'Porous stone, rough and dry.', art: 'assets/materials/monochrome/pumice.webp', thumb: 'assets/materials/monochrome/pumice-thumbnail.webp' },
 ];
 
 export const studies = [
