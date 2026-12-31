@@ -329,11 +329,11 @@ test('default surface roles are neutral in both modes while the dark ground is c
 test('favicon, canonical and social metadata describe the default identity and point at built assets', () => {
   const page = read('dist/index.html');
   const meta = (key) => page.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`))?.[1];
-  assert.match(page, /<title>François Prévot \| FPE<\/title>/);
+  assert.match(page, /<title>FPE \| Design System<\/title>/);
   assert.match(page, /<link\s+rel="canonical" href="https:\/\/fpedesign\.xyz\/" \/>/);
   assert.match(page, /<link\s+rel="icon" href="assets\/brand\/fpe-favicon\.svg"/);
   assert.equal(meta('theme-color'), '#101012');
-  assert.equal(meta('description'), 'Selected projects and visual studies by François Prévot.');
+  assert.equal(meta('description'), 'A flexible design system for websites and digital products, built around typography, materials and motion.');
   assert.equal(meta('og:description'), meta('description'));
   assert.equal(meta('twitter:description'), meta('description'));
   assert.equal(meta('og:url'), 'https://fpedesign.xyz/');
@@ -679,13 +679,13 @@ test('editorial navigation is clear, material frames are filled and motion is vi
   const css = read('site/styles.css');
   const hero = page.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)?.[1];
   assert.ok(hero);
-  assert.match(hero, /href="#work">Explore work<\/a>/);
-  assert.match(hero, /href="#connect">Connect<\/a>/);
+  assert.match(hero, /href="#materials">Explore materials<\/a>/);
+  assert.match(hero, /href="#install">Get started<\/a>/);
   assert.doesNotMatch(hero, /[↗↘↓→]/);
   assert.match(css, /\.material-stage img \{[^}]*object-fit: cover/);
   assert.match(page, /id="theme-toggle"[^>]*aria-label="Switch to light theme"|aria-label="Switch to light theme"[^>]*id="theme-toggle"/);
   assert.match(page, /id="menu-toggle"/);
-  for (const id of ['top', 'main', 'work', 'design-system', 'connect', 'foundations', 'materials', 'components', 'motion', 'implementations', 'install']) {
+  for (const id of ['top', 'main', 'foundations', 'materials', 'components', 'motion', 'implementations', 'install']) {
     assert.ok(page.includes(`id="${id}"`), `anchor #${id}`);
   }
   assert.match(read('LICENSE'), /assets\/brand\/ and assets\/materials\//);
@@ -711,7 +711,7 @@ test('the landing page keeps one route to the material files and no stray demo l
   assert.doesNotMatch(section('components'), /<a |<details|role="status"/);
   assert.deepEqual([...section('materials').matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]), ['https://github.com/ogfrench/fpe-design-system/tree/main/assets/materials']);
   assert.doesNotMatch(section('materials'), /\sdownload=/);
-  assert.equal((page.match(/>Explore work</g) ?? []).length, 1);
+  assert.equal((page.match(/>Explore materials</g) ?? []).length, 1);
 });
 
 test('the built reference satisfies the style policy and keeps its public script and style paths', () => {
@@ -777,28 +777,27 @@ test('editorial navigation uses quiet text links without flattening functional b
   assert.match(css, /\.button-text-action \{[^}]*text-decoration: underline/);
 });
 
-test('personal showcase preserves current design reference, contact data and user-activated silent media', () => {
+
+test('product-first identity preserves credit and offers the approved silent film inside Motion', () => {
   const page = read('dist/index.html');
   const offline = read('dist/offline.html');
-  const work = page.match(/<section id="work"[\s\S]*?<\/section>/)?.[0];
-  const connect = page.match(/<section id="connect"[\s\S]*?<\/section>/)?.[0];
-  assert.ok(work && connect);
-  assert.match(page, /François<br\s*\/?>Prévot/);
-  assert.match(work, /A flexible design system for websites and digital products, built around typography, materials and motion\./);
-  assert.match(work, /href="https:\/\/github\.com\/ogfrench\/fpe-agentic-workflow"/);
-  assert.match(work, /id="silver-dunes"/);
-  assert.match(work, /aria-label="Play Silver Dunes silent film"/);
-  assert.doesNotMatch(work, /<video/);
-  assert.match(read('site/Showcase.tsx'), /opened \? \(/);
-  assert.match(read('site/Showcase.tsx'), /onClick=\{\(\) => setOpened\(true\)\}/);
-  assert.match(read('site/Showcase.tsx'), /controls muted autoPlay playsInline preload="none"/);
-  assert.match(read('site/Showcase.tsx'), /profiles\.map/);
-  assert.match(connect, /href="https:\/\/www\.linkedin\.com\/in\/fpe-prevot"/);
-  assert.match(connect, /href="https:\/\/github\.com\/ogfrench"/);
-  assert.doesNotMatch(page, /linkedin\.com\/in\/francois-prevot/);
-  for (const [id,label] of [['work','Work'],['materials','Studies'],['design-system','Design system'],['connect','Connect']]) {
-    assert.ok(page.includes('href="#' + id + '">' + label + '</a>'));
-  }
+  assert.match(page, /<h1 id="hero-title">FPE design system<\/h1>/);
+  assert.match(page, /<title>FPE \| Design System<\/title>/);
+  assert.doesNotMatch(page, /<section id="(?:work|design-system|connect)"|François<br\s*\/?>Prévot|fpe-showcase-social\.jpg/);
+  const motion = page.match(/<section id="motion"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(motion);
+  const figure = motion.match(/<figure class="motion-feature" id="silver-dunes"[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(figure);
+  assert.match(figure, /aria-label="Play Silver Dunes silent film"/);
+  assert.match(figure, /<h3>Silver Dunes<\/h3>/);
+  const install = page.match(/<section id="install"[\s\S]*?<\/section>/)?.[0];
+  assert.match(install, /id="agentic-workflow"/);
+  assert.match(install, /href="https:\/\/github\.com\/ogfrench\/fpe-agentic-workflow"/);
+  assert.match(install, /<h3>Agentic Workflow<\/h3>/);
+  assert.doesNotMatch(page, /Use for:|material-use|motion-film-meta|0:54/);
+  assert.doesNotMatch(figure, /<video/);
+  assert.match(read('site/SilverDunes.tsx'), /opened \? \(/);
+  assert.match(read('site/SilverDunes.tsx'), /controls muted autoPlay playsInline preload="none"/);
   for (const [file, type] of [['silver-dunes-v8-poster.webp', 'image/webp'], ['silver-dunes-v8-silent.mp4', 'video/mp4']]) {
     const source = readFileSync(new URL('../assets/brand/showcase/' + file, import.meta.url));
     assert.deepEqual(readFileSync(new URL('../dist/assets/brand/showcase/' + file, import.meta.url)), source);

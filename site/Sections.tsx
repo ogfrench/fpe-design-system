@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { installs, logos, swatches, typeScale } from './content';
 import { announce } from './feedback';
+import { SilverDunes } from './SilverDunes';
 
 export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused: boolean; setPaused: (paused: boolean) => void }) {
   const visual = useRef<HTMLDivElement>(null);
@@ -42,11 +43,11 @@ export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused:
           <img className={`hero-art hero-static-poster${reduced ? ' is-visible' : ''}`} src="assets/brand/fpe-monolith-poster.webp" width="960" height="540" alt="" aria-hidden="true" />
         </div>
         <div className="hero-story section-wrap fpe-enter">
-          <h1 id="hero-title" className="personal-name">François<br />Prévot</h1>
-          <p className="hero-lead">Selected projects and visual studies.</p>
+          <h1 id="hero-title">FPE design system</h1>
+          <p className="hero-lead">A flexible design system for websites and digital products, built around typography, materials and motion.</p>
           <div className="hero-actions">
-            <a className="text-link editorial-primary" href="#work">Explore work</a>
-            <a className="text-link" href="#connect">Connect</a>
+            <a className="text-link editorial-primary" href="#materials">Explore materials</a>
+            <a className="text-link" href="#install">Get started</a>
           </div>
         </div>
       </section>
@@ -163,6 +164,7 @@ export function Motion({ enabled }: { enabled: boolean }) {
           </div>
         </div>
         <figure className="motion-feature"><video ref={film} preload="none" loop muted playsInline width={1280} height={720} poster="assets/materials/monochrome/motion-study-poster.webp" aria-hidden="true"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Liquid silver</h3><p>Light and reflections across a moving silver surface.</p></figcaption></figure>
+        <SilverDunes />
       </section>
   );
 }
@@ -214,6 +216,13 @@ export function Install() {
         <a href="https://github.com/ogfrench/fpe-design-system#licensing"><strong>Licensing</strong><span>Code, documentation and brand rights ↗</span></a>
         <a href="https://github.com/ogfrench/fpe-design-system"><strong>Source</strong><span>Source code, tokens and documentation ↗</span></a>
       </div>
+      <article className="implementation-feature related-tool" id="agentic-workflow">
+        <a className="example-visual agent-tool-art" href="https://github.com/ogfrench/fpe-agentic-workflow" aria-label="Explore Agentic Workflow on GitHub">
+          <img className="example-art" src="assets/materials/studies/interstice.webp" alt="" width="1440" height="810" loading="lazy" decoding="async" />
+          <div className="agent-art" aria-hidden="true"><span>Read</span><i></i><span>Build</span><i></i><span>Verify</span></div>
+        </a>
+        <div className="example-copy"><h3>Agentic Workflow</h3><p>An open-source toolkit for building and maintaining software with AI agents, grounded in code and evidence.</p><div className="example-actions"><a className="text-link editorial-primary" href="https://github.com/ogfrench/fpe-agentic-workflow">Explore <span aria-hidden="true">↗</span></a></div></div>
+      </article>
     </section>
   );
 }

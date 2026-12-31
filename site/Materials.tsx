@@ -42,7 +42,6 @@ export function Materials() {
             <div aria-live="polite">
               <h3 id="material-name">{selected.name}</h3>
               <p id="material-description">{selected.description}</p>
-              <p className="material-use">Use for: {selected.use}</p>
             </div>
           </div>
         </div>
