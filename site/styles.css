@@ -644,23 +644,33 @@ input[type="checkbox"][aria-hidden="true"] { position: fixed; opacity: 0; pointe
   min-width: 44px;
   min-height: 44px;
   padding: 0;
-  border: 1px solid #ffffff52;
+  border: 0;
   border-radius: 50%;
-  background: #101012b8;
+  background: transparent;
   color: #fff;
   box-shadow: none;
   touch-action: manipulation;
+  transition: none;
 }
 .dunes-finale .dunes-control svg {
-  width: 17px;
-  height: 17px;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border: 1px solid #ffffff52;
+  border-radius: 50%;
+  background: #101012b8;
   flex: none;
   pointer-events: none;
 }
 .dunes-finale .dunes-control:hover {
+  background: transparent;
+  color: #fff;
+}
+.dunes-finale .dunes-control:hover svg,
+.dunes-finale .dunes-control:focus-visible svg {
   background: #101012e6;
   border-color: #ffffffa6;
-  color: #fff;
 }
 .dunes-finale .dunes-control:focus-visible {
   outline: 2px solid #fff;
@@ -668,13 +678,29 @@ input[type="checkbox"][aria-hidden="true"] { position: fixed; opacity: 0; pointe
   box-shadow: 0 0 0 6px #101012;
 }
 .dunes-finale .dunes-control:disabled {
-  opacity: .7;
   cursor: default;
+}
+.dunes-finale .dunes-control:disabled svg {
+  opacity: .7;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dunes-finale .dunes-control {
+    opacity: 0;
+  }
+  .dunes-finale .dunes-frame:hover .dunes-control,
+  .dunes-finale .dunes-control:focus-visible {
+    opacity: 1;
+  }
 }
 @media (forced-colors: active) {
   .dunes-finale .dunes-control {
-    background: ButtonFace;
     color: ButtonText;
+    opacity: 1;
+  }
+  .dunes-finale .dunes-control svg,
+  .dunes-finale .dunes-control:hover svg,
+  .dunes-finale .dunes-control:focus-visible svg {
+    background: ButtonFace;
     border-color: ButtonText;
   }
   .dunes-finale .dunes-control:focus-visible {

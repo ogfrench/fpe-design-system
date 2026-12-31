@@ -824,3 +824,17 @@ test('product-first identity preserves credit and places the approved silent fil
     assert.ok(!offline.includes('assets/brand/showcase/' + file));
   }
 });
+
+test('Silver Dunes playback controls preserve a large hit area but stay visually quiet', () => {
+  const css = read('site/styles.css');
+  const control = css.match(/\.dunes-finale \.dunes-control \{[^}]+\}/)?.[0];
+  const icon = css.match(/\.dunes-finale \.dunes-control svg \{[^}]+\}/)?.[0];
+  assert.ok(control && icon);
+  assert.match(control, /width: 44px;[\s\S]*height: 44px;[\s\S]*min-width: 44px;[\s\S]*min-height: 44px;/);
+  assert.match(control, /background: transparent;/);
+  assert.doesNotMatch(control, /opacity: 0/);
+  assert.match(icon, /width: 28px;[\s\S]*height: 28px;/);
+  assert.match(css, /@media \(hover: hover\) and \(pointer: fine\) \{\s*\.dunes-finale \.dunes-control \{\s*opacity: 0;\s*\}\s*\.dunes-finale \.dunes-frame:hover \.dunes-control,\s*\.dunes-finale \.dunes-control:focus-visible \{\s*opacity: 1;/);
+  assert.match(css, /\.dunes-finale \.dunes-control:focus-visible \{\s*outline: 2px solid #fff;/);
+  assert.match(css, /@media \(forced-colors: active\) \{\s*\.dunes-finale \.dunes-control \{\s*color: ButtonText;\s*opacity: 1;/);
+});
