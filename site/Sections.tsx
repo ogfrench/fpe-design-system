@@ -216,6 +216,13 @@ export function Install() {
         <a href="https://github.com/ogfrench/fpe-design-system#licensing"><strong>Licensing</strong><span>Code, documentation and brand rights ↗</span></a>
         <a href="https://github.com/ogfrench/fpe-design-system"><strong>Source</strong><span>Source code, tokens and documentation ↗</span></a>
       </div>
+      <article className="implementation-feature related-tool" id="agentic-workflow">
+        <a className="example-visual agent-tool-art" href="https://github.com/ogfrench/fpe-agentic-workflow" aria-label="Explore Agentic Workflow on GitHub">
+          <img className="example-art" src="assets/materials/studies/interstice.webp" alt="" width="1440" height="810" loading="lazy" decoding="async" />
+          <div className="agent-art" aria-hidden="true"><span>Read</span><i></i><span>Build</span><i></i><span>Verify</span></div>
+        </a>
+        <div className="example-copy"><h3>Agentic Workflow</h3><p>An open-source toolkit for building and maintaining software with AI agents, grounded in code and evidence.</p><div className="example-actions"><a className="text-link editorial-primary" href="https://github.com/ogfrench/fpe-agentic-workflow">Explore <span aria-hidden="true">↗</span></a></div></div>
+      </article>
     </section>
   );
 }

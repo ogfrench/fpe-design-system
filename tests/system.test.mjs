@@ -790,6 +790,10 @@ test('product-first identity preserves credit and offers the approved silent fil
   assert.ok(figure);
   assert.match(figure, /aria-label="Play Silver Dunes silent film"/);
   assert.match(figure, /<h3>Silver Dunes<\/h3>/);
+  const install = page.match(/<section id="install"[\s\S]*?<\/section>/)?.[0];
+  assert.match(install, /id="agentic-workflow"/);
+  assert.match(install, /href="https:\/\/github\.com\/ogfrench\/fpe-agentic-workflow"/);
+  assert.match(install, /<h3>Agentic Workflow<\/h3>/);
   assert.doesNotMatch(page, /Use for:|material-use|motion-film-meta|0:54/);
   assert.doesNotMatch(figure, /<video/);
   assert.match(read('site/SilverDunes.tsx'), /opened \? \(/);

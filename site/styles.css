@@ -256,6 +256,10 @@ h1 { max-width: 11ch; font-size: clamp(58px, 6.25vw, 106px); }
 .adoption-links a { display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--border); }
 .adoption-links a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .adoption-links span { font-size: 13px; color: var(--muted-foreground); }
+.related-tool { margin-top: 40px; }
+.agent-tool-art .example-art { opacity: .48; }
+.agent-art { position: absolute; z-index: 1; left: 10%; right: 10%; top: 50%; display: flex; align-items: center; justify-content: center; gap: 12px; font: 500 clamp(12px, 1vw, 15px)/1.5 var(--fpe-font-mono); }
+.agent-art i { display: block; width: clamp(20px, 5vw, 85px); height: 1px; background: #d3d5d9; }
 @media (max-width: 850px) {
   .site-header .main-nav { display: none; }
   .site-header .menu-toggle { display: inline-flex; }
