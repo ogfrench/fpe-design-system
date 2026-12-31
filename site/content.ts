@@ -1,10 +1,8 @@
 export const sections = [
-  ['foundations', 'Identity'],
-  ['materials', 'Materials'],
-  ['components', 'Components'],
-  ['motion', 'Motion'],
-  ['implementations', 'Examples'],
-  ['install', 'Get started'],
+  ['work', 'Work'],
+  ['materials', 'Studies'],
+  ['design-system', 'Design system'],
+  ['connect', 'Connect'],
 ] as const;
 
 export const logos = [
