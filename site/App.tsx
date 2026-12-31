@@ -7,6 +7,7 @@ import { toasts } from './feedback';
 import { Header } from './Header';
 import { Materials } from './Materials';
 import { Examples, Foundations, Hero, Install, Motion } from './Sections';
+import { SelectedWork, Connect, DesignSystemIntro } from './Showcase';
 
 export function App() {
   const [reduced, setReduced] = useState(true);
@@ -25,12 +26,15 @@ export function App() {
         <Header motionAvailable={!reduced} motionPaused={paused} onToggleMotion={() => setPaused((value) => !value)} />
         <main id="main" tabIndex={-1}>
           <Hero reduced={reduced} paused={paused} setPaused={setPaused} />
-          <Foundations />
+          <SelectedWork />
           <Materials />
+          <DesignSystemIntro />
+          <Foundations />
           <Components />
           <Motion enabled={!reduced && !paused} />
           <Examples />
           <Install />
+          <Connect />
         </main>
         <footer className="site-footer section-wrap">
           <FpeCredit />

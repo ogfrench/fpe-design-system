@@ -42,11 +42,11 @@ export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused:
           <img className={`hero-art hero-static-poster${reduced ? ' is-visible' : ''}`} src="assets/brand/fpe-monolith-poster.webp" width="960" height="540" alt="" aria-hidden="true" />
         </div>
         <div className="hero-story section-wrap fpe-enter">
-          <h1 id="hero-title">FPE design system</h1>
-          <p className="hero-lead">A flexible design system for websites and digital products, built around typography, materials and motion.</p>
+          <h1 id="hero-title" className="personal-name">François<br />Prévot</h1>
+          <p className="hero-lead">Selected projects and visual studies.</p>
           <div className="hero-actions">
-            <a className="text-link editorial-primary" href="#materials">Explore materials</a>
-            <a className="text-link" href="#install">Get started</a>
+            <a className="text-link editorial-primary" href="#work">Explore work</a>
+            <a className="text-link" href="#connect">Connect</a>
           </div>
         </div>
       </section>
