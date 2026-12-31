@@ -802,7 +802,20 @@ test('product-first identity preserves credit and places the approved silent fil
   assert.match(dunes, /!reduced && !paused && visible && foreground/);
   assert.match(dunes, /if \(eligible\) setActivated\(true\)/);
   assert.match(dunes, /activated && !reduced \? \(/);
-  assert.match(dunes, /controls muted playsInline preload="none"/);
+  const dunesVideo = dunes.match(/<video\b[\s\S]*?\/>/)?.[0];
+  assert.ok(dunesVideo, 'Silver Dunes must retain its video');
+  assert.doesNotMatch(dunesVideo, /\s(?:controls|autoPlay|loop)(?=\s|=|\/?>)/i);
+  assert.match(dunesVideo, /\smuted\b/);
+  assert.match(dunesVideo, /\splaysInline\b/);
+  assert.match(dunesVideo, /preload="none"/);
+  assert.match(dunesVideo, /silver-dunes-v8-silent\.mp4/);
+  assert.match(dunes, /<Button\b[\s\S]*?className="dunes-control"[\s\S]*?aria-label=\{label\}[\s\S]*?onClick=\{toggle\}/);
+  for (const action of ['Pause', 'Play', 'Replay']) assert.ok(dunes.includes(`${action} Silver Dunes`));
+  assert.match(dunes, /onEnded=\{/);
+  assert.match(dunes, /element\.currentTime = 0/);
+  assert.match(dunes, /new IntersectionObserver\(/);
+  assert.match(dunes, /document\.addEventListener\('visibilitychange'/);
+  assert.doesNotMatch(dunes, /onPause=\{[\s\S]*?setManualPaused\(true\)/);
   assert.match(dunes, /if \(!eligible \|\| manualPaused\) element.pause\(\)/);
   for (const [file, type] of [['silver-dunes-v8-poster.webp', 'image/webp'], ['silver-dunes-v8-silent.mp4', 'video/mp4']]) {
     const source = readFileSync(new URL('../assets/brand/showcase/' + file, import.meta.url));
