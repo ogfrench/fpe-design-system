@@ -778,7 +778,7 @@ test('editorial navigation uses quiet text links without flattening functional b
 });
 
 
-test('product-first identity preserves credit and offers the approved silent film inside Motion', () => {
+test('product-first identity preserves credit and places the approved silent film last, without visible context', () => {
   const page = read('dist/index.html');
   const offline = read('dist/offline.html');
   assert.match(page, /<h1 id="hero-title">FPE design system<\/h1>/);
@@ -786,18 +786,24 @@ test('product-first identity preserves credit and offers the approved silent fil
   assert.doesNotMatch(page, /<section id="(?:work|design-system|connect)"|François<br\s*\/?>Prévot|fpe-showcase-social\.jpg/);
   const motion = page.match(/<section id="motion"[\s\S]*?<\/section>/)?.[0];
   assert.ok(motion);
-  const figure = motion.match(/<figure class="motion-feature" id="silver-dunes"[\s\S]*?<\/figure>/)?.[0];
+  assert.doesNotMatch(motion, /id="silver-dunes"/);
+  const figure = page.match(/<figure class="dunes-finale section-wrap" id="silver-dunes"[\s\S]*?<\/figure>/)?.[0];
   assert.ok(figure);
-  assert.match(figure, /aria-label="Play Silver Dunes silent film"/);
-  assert.match(figure, /<h3>Silver Dunes<\/h3>/);
+  assert.match(figure, /alt="Layered silver dunes receding into a glimmering sky"/);
+  assert.doesNotMatch(figure, /<figcaption|<h[1-6]|<p>|<button|<span/);
+  assert.match(page, /id="silver-dunes"[\s\S]*?<\/figure><\/main><footer/);
   const install = page.match(/<section id="install"[\s\S]*?<\/section>/)?.[0];
   assert.match(install, /id="agentic-workflow"/);
   assert.match(install, /href="https:\/\/github\.com\/ogfrench\/fpe-agentic-workflow"/);
   assert.match(install, /<h3>Agentic Workflow<\/h3>/);
   assert.doesNotMatch(page, /Use for:|material-use|motion-film-meta|0:54/);
   assert.doesNotMatch(figure, /<video/);
-  assert.match(read('site/SilverDunes.tsx'), /opened \? \(/);
-  assert.match(read('site/SilverDunes.tsx'), /controls muted autoPlay playsInline preload="none"/);
+  const dunes = read('site/SilverDunes.tsx');
+  assert.match(dunes, /!reduced && !paused && visible && foreground/);
+  assert.match(dunes, /if \(eligible\) setActivated\(true\)/);
+  assert.match(dunes, /activated && !reduced \? \(/);
+  assert.match(dunes, /controls muted playsInline preload="none"/);
+  assert.match(dunes, /if \(!eligible \|\| manualPaused\) element.pause\(\)/);
   for (const [file, type] of [['silver-dunes-v8-poster.webp', 'image/webp'], ['silver-dunes-v8-silent.mp4', 'video/mp4']]) {
     const source = readFileSync(new URL('../assets/brand/showcase/' + file, import.meta.url));
     assert.deepEqual(readFileSync(new URL('../dist/assets/brand/showcase/' + file, import.meta.url)), source);

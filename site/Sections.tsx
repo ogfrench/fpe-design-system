@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { installs, logos, swatches, typeScale } from './content';
 import { announce } from './feedback';
-import { SilverDunes } from './SilverDunes';
 
 export function Hero({ reduced, paused, setPaused }: { reduced: boolean; paused: boolean; setPaused: (paused: boolean) => void }) {
   const visual = useRef<HTMLDivElement>(null);
@@ -164,7 +163,6 @@ export function Motion({ enabled }: { enabled: boolean }) {
           </div>
         </div>
         <figure className="motion-feature"><video ref={film} preload="none" loop muted playsInline width={1280} height={720} poster="assets/materials/monochrome/motion-study-poster.webp" aria-hidden="true"><source src="assets/materials/monochrome/motion-study.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption><h3>Liquid silver</h3><p>Light and reflections across a moving silver surface.</p></figcaption></figure>
-        <SilverDunes />
       </section>
   );
 }
